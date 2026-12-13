@@ -1,6 +1,7 @@
 # 大会実績。管理画面「大会実績」から編集できます（新しいものを上に）。
 # draft: true の行は公開サイトに出ません（確認がとれたら外す）。
-note: 2020〜2025年の結果は、Xのアーカイブから追加します。
+# 2021年度以降の多くは競技車両の車歴から、2019年度以前は旧ホームページ（Wix）から移したもの。
+note: 2020〜2025年度は競技車両の車歴をもとに掲載しています。抜けている大会は、Xの投稿から順次追加します。
 items:
   - year: "2026"
     event: 全日本学生ジムカーナ選手権大会
@@ -12,12 +13,90 @@ items:
     category: 男子個人
     result: 1位 神永、4位 保坂、6位 高橋
     source: manual
-  - year: "20XX"
+  - year: "2026"
     event: 全関東学生ジムカーナ選手権大会
-    category: ""
+    category: 団体（旧規定の部）
     result: 優勝
-    draft: true
-    todo: 年度と団体/個人を確認
+    source: manual
+  - year: "2026"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人（旧規定の部）
+    result: 優勝
+    source: manual
+  - year: "2025"
+    event: 新人ジムカーナ選手権大会（2026年2月）
+    category: 3年生ローパワーの部 個人
+    result: 1位・2位・5位
+    source: manual
+  - year: "2025"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 優勝
+    source: manual
+  - year: "2025"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人
+    result: 最高4位
+    source: manual
+  - year: "2024"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 団体
+    result: 4位
+    source: manual
+  - year: "2024"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 個人
+    result: 最高5位
+    source: manual
+  - year: "2023"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 男子団体
+    result: 4位
+    source: manual
+  - year: "2023"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 男子個人
+    result: 最高7位
+    source: manual
+  - year: "2023"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 女子団体
+    result: 優勝
+    source: manual
+  - year: "2023"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 女子個人
+    result: 優勝
+    source: manual
+  - year: "2022"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子団体
+    result: 3位
+    source: manual
+  - year: "2022"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子個人
+    result: 最高3位
+    source: manual
+  - year: "2022"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 女子個人
+    result: 13位
+    source: manual
+  - year: "2021"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子団体
+    result: 4位
+    source: manual
+  - year: "2021"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子個人
+    result: 最高4位
+    source: manual
+  - year: "2021"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 女子団体
+    result: 3位
     source: manual
   - year: "2019"
     event: 全日本学生ジムカーナ選手権大会
@@ -33,4 +112,94 @@ items:
     event: 全関東学生ジムカーナ選手権大会
     category: 団体
     result: 優勝
+    source: manual
+  - year: "2019"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人
+    result: 準優勝（2位）
+    source: manual
+  - year: "2018"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 個人
+    result: 準優勝（2位）
+    source: manual
+  - year: "2018"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 団体
+    result: 7位（31団体中）
+    source: manual
+  - year: "2018"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 8位（22団体中）
+    source: manual
+  - year: "2018"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人
+    result: 最高18位
+    source: manual
+  - year: "2018"
+    event: 全日本エコドライブチャンピオンシップ
+    category: 総合
+    result: 23位／59（学生の部 10位／33）
+    source: manual
+  - year: "2017"
+    event: 全日本エコドライブチャンピオンシップ
+    category: 総合
+    result: 32位／58（学生の部 20位／35）
+    source: manual
+  - year: "2016"
+    event: 全関東学生ジムカーナ選手権大会
+    category: オープン参加
+    result: 整備不備のためオープン枠で出場
+    source: manual
+  - year: "2015"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 8位
+    source: manual
+  - year: "2012"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人
+    result: 3位
+    source: manual
+  - year: "2012"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 4位
+    source: manual
+  - year: "2018"
+    event: 全関東運転競技選手権大会（フィギュア）
+    category: 男子団体
+    result: 13位／13校
+    draft: true
+    todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
+    source: manual
+  - year: "2017"
+    event: 全関東運転競技選手権大会（フィギュア）
+    category: 男子団体
+    result: 11位／12校（数十年ぶりの出場）
+    draft: true
+    todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
+    source: manual
+  - year: "2019"
+    event: 新人ジムカーナ選手権大会
+    category: 参加
+    result: 富士スピードウェイで開催。1年はロードスター、2年は個人車で参加
+    draft: true
+    todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
+    source: manual
+  - year: "2018"
+    event: 新人ジムカーナ選手権大会
+    category: 参加
+    result: ツインリンクもてぎで開催。1年はロードスター、2年は個人車の計7台で参加
+    draft: true
+    todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
+    source: manual
+  - year: "2017"
+    event: 新人ジムカーナ選手権大会
+    category: 参加
+    result: ツインリンクもてぎで開催。ロードスターをオールペン＆MT換装して参加
+    draft: true
+    todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
     source: manual

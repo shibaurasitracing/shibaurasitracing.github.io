@@ -34,3 +34,28 @@ img{max-width:100%}
 /* リンクだけのフォーム案内 */
 .form .actions{display:flex;flex-wrap:wrap;gap:12px}
 .form p{margin:0}
+
+/* 車両カードの「愛称・用途」と開閉式のスペック・車歴 */
+.car-meta{font-size:13px;color:var(--ink-2);line-height:1.7}
+.car-detail{font-size:14px;line-height:1.9}
+.car-detail summary{cursor:pointer;color:var(--ink-2);font-size:13px;letter-spacing:.06em;padding-block:4px}
+.car-detail h4{font-size:13px;font-weight:600;letter-spacing:.08em;margin:14px 0 4px}
+.car-detail ul{margin:0;padding-left:1.2em}
+.car-detail .car-text p{margin:10px 0 0}
+.cars.retired .name{font-size:16px}
+
+/* よくある質問・年間行事・活動場所・関連リンク */
+.faq{margin:24px 0 0;max-width:720px}
+.faq dt{font-weight:600;margin-top:28px;letter-spacing:.04em}
+.faq dd{margin:8px 0 0}
+.faq dd p{margin:0 0 10px}
+.license{max-width:40em}
+.license p{margin:0 0 1.1em}
+.links-group{margin:0 0 8px}
+.links-list{list-style:none;margin:0;padding:0;max-width:720px}
+.links-list li{padding-block:12px;border-bottom:1px solid var(--line-soft)}
+.links-list li:first-child{border-top:1px solid var(--line-soft)}
+.links-list a{font-weight:600}
+.links-list p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.lead h3{margin-top:40px}
+.facts dd{overflow-wrap:anywhere;min-width:0}

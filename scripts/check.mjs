@@ -68,7 +68,7 @@ for (const r of data("results.yml").items ?? []) {
 }
 for (const c of data("cars.yml").items ?? []) {
   if (c.draft) add("非公開", `車両 ${c.maker} ${c.name}（draft）${c.todo ? "：" + c.todo : ""}`);
-  else if (!c.photo) add("写真", `車両 ${c.maker} ${c.name} の写真が未設定です。`);
+  else if (!c.photo && c.status !== "retired") add("写真", `車両 ${c.maker} ${c.name} の写真が未設定です。`);
 }
 for (const y of data("members.yml").years ?? [])
   for (const m of y.members ?? []) {

@@ -9,13 +9,18 @@ url: ""
 # true の間は検索エンジンに載せません。公開の準備ができたら false にする
 noindex: true
 contact:
-  # 部の共有メールアドレス。未入力の間は、サイトにメールアドレスを表示しません
-  email: ""
+  # 部活に関する質問用のメールアドレス（旧ホームページに掲載のもの）。未入力の間は、サイトにメールアドレスを表示しません
+  email: shibaurasitracing@gmail.com
+  # 企業様など学生以外の方の連絡先（旧ホームページに掲載のもの）。空ならサイトに出しません
+  email_corp: sit_hankuracchi@yahoo.co.jp
+  address_zip: "〒337-8570"
+  address: 埼玉県さいたま市見沼区深作307 芝浦工業大学 第三学生クラブハウス棟
 sns:
   x: https://x.com/sit_r
   instagram: https://www.instagram.com/sit_racing/
   # 部のYouTubeチャンネルのURL。未入力ならフッターにアイコンを出しません
-  youtube: ""
+  youtube: https://www.youtube.com/channel/UC4Se6yMplyHD0AwkmRHrNrw
+  facebook: https://www.facebook.com/shibauraracing/
 forms:
   # Googleフォームの「送信者に表示されるリンク」。未入力の間は「準備中」と表示します
   join_url: ""

@@ -6,6 +6,7 @@ title: 入部希望
   <h2>入部希望 {% include "edit-tag.njk" %}</h2>
   <div class="lead">
     <p>{{ join.lead }}</p>
+    {%- if join.visit %}<p>{{ join.visit }}</p>{% endif %}
   </div>
   <div class="form">
     {%- if site.forms.join_url %}
@@ -15,4 +16,23 @@ title: 入部希望
     {%- endif %}
     <p class="privacy">{{ join.privacy }}</p>
   </div>
+
+  {%- if faq.items %}
+  <h3 id="faq">よくあるご質問</h3>
+  <p class="lead">{{ faq.lead }}</p>
+  <dl class="faq">
+    {%- for f in faq.items %}
+    <dt>{{ f.q }}</dt>
+    <dd>{{ f.a | markdown | safe }}</dd>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+
+  {%- if faq.license %}
+  <h3 id="license">{{ faq.license.title }}</h3>
+  <div class="license">
+    {{ faq.license.text | markdown | safe }}
+    <p class="note">{{ faq.license.note }}</p>
+  </div>
+  {%- endif %}
 </div>

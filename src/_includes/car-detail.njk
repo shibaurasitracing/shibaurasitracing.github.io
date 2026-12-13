@@ -1,0 +1,10 @@
+{#- 車両カードの下の「愛称・用途・スペック・車歴」。呼び出し側で c をセットしてから include する -#}
+{%- if c.nickname or c.role %}<span class="car-meta">{% if c.nickname %}愛称：{{ c.nickname }}{% endif %}{% if c.nickname and c.role %}　{% endif %}{% if c.role %}{{ c.role }}{% endif %}</span>{% endif %}
+{%- if c.specs or c.history or c.text %}
+<details class="car-detail">
+  <summary>スペック・車歴</summary>
+  {%- if c.specs %}<h4>スペック</h4><ul>{% for x in c.specs %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  {%- if c.history %}<h4>車歴</h4><ul>{% for x in c.history %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  {%- if c.text %}<div class="car-text">{{ c.text | markdown | safe }}</div>{% endif %}
+</details>
+{%- endif %}

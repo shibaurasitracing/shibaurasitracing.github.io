@@ -28,6 +28,9 @@ export default function (eleventyConfig) {
       .map((y) => ({ year: y.year, members: (y.members || []).filter((m) => dev || (!m.draft && m.consent === true)) }))
       .filter((y) => y.members.length)
   );
+  // 配列から「項目 key が val のもの」「val でないもの」だけを取り出す
+  eleventyConfig.addFilter("where", (items, key, val) => (items || []).filter((it) => it[key] === val));
+  eleventyConfig.addFilter("whereNot", (items, key, val) => (items || []).filter((it) => it[key] !== val));
   eleventyConfig.addFilter("markdown", (s) => md.render(String(s || "")));
   // 改行だけを <br> にする（HTMLはエスケープ）。{{ x | br | safe }} で使う
   eleventyConfig.addFilter("br", (s) =>

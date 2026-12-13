@@ -53,7 +53,10 @@ collections:
             label: 連絡先
             widget: object
             fields:
-              - { name: email, label: 部の共有メールアドレス（空のままならサイトに表示しない）, widget: string, required: false }
+              - { name: email, label: 部活の質問用メールアドレス（空のままならサイトに表示しない）, widget: string, required: false }
+              - { name: email_corp, label: 企業・学外の方向けメールアドレス（空なら表示しない）, widget: string, required: false }
+              - { name: address_zip, label: 郵便番号, widget: string, required: false }
+              - { name: address, label: 所在地, widget: string, required: false }
           - name: sns
             label: SNS
             widget: object
@@ -61,6 +64,7 @@ collections:
               - { name: x, label: X のURL, widget: string, required: false }
               - { name: instagram, label: Instagram のURL, widget: string, required: false }
               - { name: youtube, label: YouTube チャンネルのURL, widget: string, required: false }
+              - { name: facebook, label: Facebook ページのURL, widget: string, required: false }
           - name: forms
             label: Googleフォーム
             widget: object
@@ -110,6 +114,63 @@ collections:
               - { name: label, label: 項目名, widget: string }
               - { name: value, label: 内容, widget: string }
               - { name: todo, label: 要確認メモ（開発中の画面だけに出る）, widget: string, required: false }
+          - name: place
+            label: 活動場所
+            widget: object
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 説明, widget: text }
+              - { name: address, label: 住所, widget: string }
+          - { name: schedule_note, label: 一年の流れの説明文, widget: text, required: false }
+          - name: schedule
+            label: 一年の流れ
+            widget: list
+            fields:
+              - { name: month, label: 月, widget: string }
+              - { name: event, label: 行事（複数は／で区切る）, widget: string }
+          - name: competitions
+            label: 出場する競技
+            widget: list
+            fields:
+              - { name: name, label: 競技名, widget: string }
+              - { name: note, label: ひとこと（例：現在は休止中）, widget: string, required: false }
+              - { name: text, label: 説明（空行で段落が分かれる）, widget: text }
+
+      - name: faq
+        label: よくある質問・免許について（入部希望ページ）
+        file: src/_data/faq.yml
+        fields:
+          - { name: lead, label: 質問欄の前文, widget: text }
+          - name: items
+            label: 質問と回答
+            widget: list
+            fields:
+              - { name: q, label: 質問, widget: string }
+              - { name: a, label: "回答（空行で段落が分かれる。リンクは [文字](../about/) の形）", widget: text }
+          - name: license
+            label: 免許について
+            widget: object
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 本文（空行で段落が分かれる）, widget: markdown }
+              - { name: note, label: 注記（情報の時期など）, widget: string, required: false }
+
+      - name: links
+        label: 関連リンク（部について ページ）
+        file: src/_data/links.yml
+        fields:
+          - name: groups
+            label: グループ
+            widget: list
+            fields:
+              - { name: title, label: グループ名, widget: string }
+              - name: items
+                label: リンク
+                widget: list
+                fields:
+                  - { name: name, label: 名前, widget: string }
+                  - { name: url, label: URL, widget: string }
+                  - { name: text, label: 説明, widget: text, required: false }
 
       - name: sponsors
         label: 協賛のお願い
@@ -151,6 +212,7 @@ collections:
         file: src/_data/join.yml
         fields:
           - { name: lead, label: 案内文, widget: text }
+          - { name: visit, label: 見学の案内文, widget: text, required: false }
           - { name: privacy, label: 個人情報の扱い, widget: text }
 
   - name: results
@@ -187,6 +249,12 @@ collections:
             fields:
               - { name: maker, label: メーカー（英字）, widget: string }
               - { name: name, label: 車名・型式, widget: string }
+              - { name: nickname, label: 愛称, widget: string, required: false }
+              - { name: role, label: 用途・状況（例：練習車、引退）, widget: string, required: false }
+              - { name: status, label: 区分, widget: select, options: [{ label: 現役, value: current }, { label: 引退, value: retired }], default: current }
+              - { name: specs, label: スペック, widget: list, required: false, field: { name: spec, label: 項目, widget: string } }
+              - { name: history, label: 車歴, widget: list, required: false, field: { name: line, label: 1行, widget: string } }
+              - { name: text, label: 紹介文（空行で段落が分かれる）, widget: text, required: false }
               - { name: photo, label: 写真, widget: image, required: false }
               - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
               - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }

@@ -13,4 +13,46 @@ title: 部について
     <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if dev and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
     {%- endfor %}
   </dl>
+
+  {%- if about.schedule %}
+  <h3>一年の流れ</h3>
+  <p class="note" style="margin:0 0 8px;max-width:40em">{{ about.schedule_note }}</p>
+  <dl class="facts" style="margin-top:12px">
+    {%- for m in about.schedule %}
+    <div><dt>{{ m.month }}</dt><dd>{{ m.event }}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+
+  {%- if about.competitions %}
+  <h3>出場する競技</h3>
+  {%- for c in about.competitions %}
+  <div class="lead" style="margin-top:28px">
+    <p style="margin:0"><b>{{ c.name }}</b>{% if c.note %}<span class="note" style="margin-left:1em">{{ c.note }}</span>{% endif %}</p>
+    {{ c.text | markdown | safe }}
+  </div>
+  {%- endfor %}
+  {%- endif %}
+
+  {%- if about.place %}
+  <h3>{{ about.place.title }}</h3>
+  <div class="lead">
+    {{ about.place.text | markdown | safe }}
+    <p class="note" style="margin-top:0">{{ about.place.address }}</p>
+  </div>
+  {%- endif %}
+
+  {%- if links.groups %}
+  <h3>関連リンク</h3>
+  {%- for g in links.groups %}
+  <div class="links-group">
+    <p style="margin:28px 0 8px;font-weight:600">{{ g.title }}</p>
+    <ul class="links-list">
+      {%- for l in g.items %}
+      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+  {%- endif %}
 </div>

@@ -1,0 +1,68 @@
+# 関連リンク（部について ページの下に出ます）。管理画面「関連リンク」から編集できます。
+# 旧ホームページ（Wix）の LINK・PHOTO・BLOG ページの内容を移したもの。
+groups:
+  - title: 協力・協賛
+    items:
+      - name: 株式会社あたた
+        url: https://atata-clinic.co.jp/
+        text: 鍼灸マッサージを中心とした介護事業のほか、介護法人向けの中古車販売・管理などを手がけていらっしゃる企業様です。当部の活動をサポートしていただいています。
+      - name: タイヤガーデン・グランドスラム
+        url: https://www.y-yokohama.com/tire-garden/about/
+        text: スカラシップ制度を通じてヨコハマタイヤを供給いただいています。
+      - name: 株式会社アルファ
+        url: http://www.ms-alpha.co.jp/
+        text: ジムカーナにめっぽう強いショップです。RIGIDブランドでブレーキパッドなどを販売し、本庄サーキットで行われるSGS（Super Gymkhana Series）の主催もしています。当部では部品や消耗品の購入をしています。
+  - title: 練習・走行会の場所
+    items:
+      - name: 宝台樹スキー場
+        url: https://hodaigi.jp/
+        text: 2026年夏合宿で使用させていただきました。夏期に使用されないスキー場の駐車場をお借りしてジムカーナをすることができます。
+      - name: 浅間台スポーツランド
+        url: http://www.asamadai-sl.sakura.ne.jp/
+        text: ジムカーナの練習で使わせていただいています。
+      - name: 桶川スポーツランド
+        url: http://osl.in/
+        text: 以前は夏の走行会をここで行っていました。部員・OBがOSLジムカーナに出場していたりもします。
+      - name: 茨城中央サーキット
+        url: http://clear.la.coocan.jp/
+        text: 車楽祭様主催の走行会でよくお世話になっています。2面に分かれたコースが特徴です。
+  - title: 連盟・関係団体
+    items:
+      - name: 全日本学生自動車連盟
+        url: https://www.ajsaa-alljapan.org/
+        text: 当部が加盟している学生連盟です。各大会の主催をしています。
+      - name: 全日本学生自動車連盟 関東支部
+        url: https://www.ajsaa-kantou.org/
+        text: 上記連盟の関東支部です。当部もこの関東支部に属しています。
+      - name: 車楽祭（しゃらくさい）
+        url: http://sharakusai.blogspot.jp/
+        text: 当部OBも所属するモータースポーツクラブです。
+      - name: 芝浦工業大学
+        url: https://www.shibaura-it.ac.jp/
+        text: 当部の所属する大学のページです。
+  - title: 活動の記録（旧ホームページ・外部サイト）
+    items:
+      - name: シャブログ（FC2ブログ）
+        url: http://hankuracchi.blog12.fc2.com/
+        text: ガレージで起こった出来事やイベントの報告をまとめた活動日誌です。最近はXでの投稿が主です。
+      - name: 旧ホームページ（〜2016年度）
+        url: http://sitsyabu.web.fc2.com/index.html
+        text: 2016年度までのホームページです。引退した車両の一覧や2017年度以前の写真もあります。
+      - name: 2019年度 夏本合宿（Googleフォト）
+        url: https://photos.app.goo.gl/dP3ZUsfj8t4JxTT97
+        text: 9月11〜16日、妙高杉ノ原スキー場。
+      - name: 2017年度 春本合宿（Googleフォト）
+        url: https://photos.app.goo.gl/cmDkj2kCsby9bDq73
+        text: 2月14〜16日、筑波サーキットジムカーナ場。
+      - name: 2017年度 夏本合宿（Googleフォト）
+        url: https://goo.gl/photos/sKyfmfofbjCsbNwS9
+        text: 8月28日〜9月1日、妙高杉ノ原スキー場。
+      - name: 全日本エコドライブチャンピオンシップ2017（Googleフォト）
+        url: https://goo.gl/photos/syaHppEvqSRJBsPN7
+        text: 鈴鹿サーキットにて。
+      - name: 2017年度 新歓カート（Googleフォト）
+        url: https://photos.google.com/share/AF1QipMLea039iE9Yv0vPQnvK_TSbxxhm8uanRe9LvLG9dVdp4SUBryhPDt_GpBrih9PnA?key=SElyUmlwV2g4SWZRT05hVkRXMnBQTXZfazdoQ3VR
+        text: 4月29日、クイック羽生にて。
+      - name: 2017年新人ジムカーナ選手権大会（Googleフォト）
+        url: https://photos.google.com/share/AF1QipN_wd49S31FtqNhDlXSf1_pZD4L6Nf7iUlMWu0SxrcUYMefDScGjQy-5VpR7unWQg?key=eDZSRGdyRC1vY2s5YlBUQTNyMm1EbndkM1FmbE5R
+        text: ツインリンクもてぎ 南コースにて。
