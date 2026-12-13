@@ -72,7 +72,9 @@ _inbox/          Xアーカイブや元写真の置き場。Git管理外（.giti
 
 デザイン（色・フォント・レイアウト）は試作版から変えない決まりです。`style.css` は直さず、足す指定は `extra.css` に書いてください。
 
-## 4. 初回セットアップ（★未実施）
+## 4. 初回セットアップ
+
+**2026-12-13 時点の状態**：GitHub のリポジトリ `niida920214/sit-r-site`（公開）に push 済みで、GitHub Pages で `https://niida920214.github.io/sit-r-site/` に公開されています（`noindex` のため検索には載りません）。未了は下の 4〜6 です。1〜3 は完了。部の Organization に移す場合は、移したあと `src/admin/config.yml` の `repo:` を書き換えてください。
 
 1. **GitHub**：部の共有メールでアカウントを作り、Organization を作る（管理者は2〜3人）。Organization 内に**公開**リポジトリを作る。
 2. このフォルダの中身をそのリポジトリに push する（`node_modules/`、`_site/`、`_inbox/` は `.gitignore` で除外済み）。
