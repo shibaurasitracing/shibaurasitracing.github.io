@@ -109,4 +109,4 @@ GitHub・Instagram・Facebookページ・Behold・Google フォームはすべ�
 - 写真は `src/assets/uploads/`（WebP）。元データはローカルの `_inbox/wix-site/images/`（Git 管理外）。
 - 引退車両は新飯田さんが sit-r-inside にまとめた「歴代活躍車両」から移したもの。
 - 旧サイトの部員名簿（2016〜2019年度入学）は、本人の同意が取れるまで載せていません（`_inbox/wix-site/html/` にだけ保存）。
-- 旧サイトの Staff Only（パスワード付き）は取り込めていません。
+- 旧サイトの Staff Only（パスワード付き）は、内部ページとして別途LINEで周知済みのため、新サイトには載せません（リンクも置いていません）。
