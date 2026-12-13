@@ -29,7 +29,7 @@
 <a class="skip" href="#main">本文へ</a>
 <header class="site-header">
   <div class="in">
-    <a class="logo" href="{{ '/' | url }}"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></a>
+    <a class="logo" href="{{ '/' | url }}"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="logo-text"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></span></a>
     <nav aria-label="メインメニュー">
       <ul class="menu">
         {%- for item in nav %}
@@ -46,7 +46,7 @@
 
 <footer>
   <div class="in">
-    <a class="logo" href="{{ '/' | url }}"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></a>
+    <a class="logo" href="{{ '/' | url }}"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="logo-text"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></span></a>
     <div class="icons">
       {%- if site.sns.x %}
       <a href="{{ site.sns.x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg></a>

@@ -77,3 +77,9 @@ img{max-width:100%}
 
 .emblem{max-width:260px}
 .emblem img{display:block;width:100%;height:auto}
+
+/* ロゴ横の部のマーク */
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo .mark{display:block;height:48px;width:auto;flex:none}
+footer .logo .mark{height:36px}
+@media (max-width:520px){.logo{gap:9px}.logo .mark{height:40px}}
