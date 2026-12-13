@@ -8,3 +8,5 @@ Thumbs.db
 _site_prod/
 .cache/
 .claude/
+# 元写真の置き場（圧縮前の素材は公開リポジトリに入れない）
+写真/
