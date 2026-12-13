@@ -135,6 +135,28 @@ collections:
               - { name: name, label: 競技名, widget: string }
               - { name: note, label: ひとこと（例：現在は休止中）, widget: string, required: false }
               - { name: text, label: 説明（空行で段落が分かれる）, widget: text }
+              - name: photos
+                label: 写真
+                widget: list
+                required: false
+                fields:
+                  - { name: file, label: 写真, widget: image }
+                  - { name: alt, label: 写真の説明, widget: string }
+          - name: emblem
+            label: エンブレム
+            widget: object
+            required: false
+            fields:
+              - { name: file, label: 画像, widget: image }
+              - { name: alt, label: 画像の説明, widget: string }
+              - { name: text, label: 説明文, widget: string, required: false }
+          - name: gallery
+            label: ガレージと走行会の写真
+            widget: list
+            required: false
+            fields:
+              - { name: file, label: 写真, widget: image }
+              - { name: alt, label: 写真の説明, widget: string }
 
       - name: faq
         label: よくある質問・免許について（入部希望ページ）
@@ -171,6 +193,45 @@ collections:
                   - { name: name, label: 名前, widget: string }
                   - { name: url, label: URL, widget: string }
                   - { name: text, label: 説明, widget: text, required: false }
+
+      - name: photos
+        label: 写真（写真ページ・部員の愛車）
+        file: src/_data/photos.yml
+        fields:
+          - name: sections
+            label: 写真の区分
+            widget: list
+            fields:
+              - { name: id, label: 区分ID（半角英数）, widget: string }
+              - { name: title, label: 見出し, widget: string }
+              - name: items
+                label: 写真
+                widget: list
+                fields:
+                  - { name: file, label: 写真, widget: image }
+                  - { name: alt, label: 写真の説明（読み上げ用）, widget: string }
+          - name: carsByYear
+            label: 部員の愛車（入学年度別。名前は載せない）
+            widget: list
+            fields:
+              - { name: year, label: 入学年度, widget: string }
+              - name: items
+                label: 写真
+                widget: list
+                fields:
+                  - { name: file, label: 写真（ナンバープレートは隠す）, widget: image }
+                  - { name: alt, label: 写真の説明, widget: string }
+
+      - name: news
+        label: 旧ホームページの更新履歴
+        file: src/_data/news.yml
+        fields:
+          - name: items
+            label: 履歴
+            widget: list
+            fields:
+              - { name: date, label: 日付, widget: string }
+              - { name: text, label: 内容, widget: string }
 
       - name: sponsors
         label: 協賛のお願い
@@ -247,11 +308,26 @@ collections:
             label: 車両
             widget: list
             fields:
-              - { name: maker, label: メーカー（英字）, widget: string }
+              - { name: id, label: ページ名用ID（半角英数とハイフン。例 dc2）, widget: string }
+              - { name: maker, label: メーカー（英字）, widget: string, required: false }
               - { name: name, label: 車名・型式, widget: string }
               - { name: nickname, label: 愛称, widget: string, required: false }
-              - { name: role, label: 用途・状況（例：練習車、引退）, widget: string, required: false }
+              - { name: role, label: 用途・状況（例：練習車）, widget: string, required: false }
               - { name: status, label: 区分, widget: select, options: [{ label: 現役, value: current }, { label: 引退, value: retired }], default: current }
+              - { name: period, label: 活躍時期（引退車）, widget: string, required: false }
+              - { name: end, label: 最後（廃車・引退など）, widget: string, required: false }
+              - { name: ord, label: 引退車の並び順の年（新しい順）, widget: number, required: false }
+              - { name: small, label: 写真が小さい切り出し画像（旧サイトの古い車）, widget: boolean, default: false, required: false }
+              - { name: photos, label: 追加の写真, widget: list, required: false, field: { name: photo, label: 写真, widget: image } }
+              - name: old
+                label: 旧ホームページ（FC2）での紹介
+                widget: object
+                required: false
+                fields:
+                  - { name: title, label: 見出し, widget: string }
+                  - { name: kind, label: 種別, widget: string, required: false }
+                  - { name: photo, label: 写真, widget: image, required: false }
+                  - { name: lines, label: 特徴, widget: list, required: false, field: { name: line, label: 1行, widget: string } }
               - { name: specs, label: スペック, widget: list, required: false, field: { name: spec, label: 項目, widget: string } }
               - { name: history, label: 車歴, widget: list, required: false, field: { name: line, label: 1行, widget: string } }
               - { name: text, label: 紹介文（空行で段落が分かれる）, widget: text, required: false }

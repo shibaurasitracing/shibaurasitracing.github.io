@@ -1,0 +1,42 @@
+---
+layout: base.njk
+title: 競技車両
+---
+{%- set carList = cars.items | pub(dev) %}
+{%- set currentCars = carList | whereNot("status", "retired") %}
+{%- set retiredCars = carList | where("status", "retired") %}
+<div class="container page">
+  <h2>競技車両 {% include "edit-tag.njk" %}</h2>
+  <p class="lead">我が部の競技車両たちです。各車のページで、スペック・車歴・紹介を見られます。</p>
+
+  <h3>現役の車両</h3>
+  <ul class="cars">
+    {%- for c in currentCars %}
+    {%- set ph_src = c.photo %}{% set ph_alt = c.maker + " " + c.name %}{% set ph_tone = c.tone %}{% set ph_caption = "写真" %}
+    <li><a class="car-link" href="{{ ('/cars/' + c.id + '/') | url }}">{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span></a>{% if c.nickname or c.role %}<span class="car-meta">{% if c.nickname %}愛称：{{ c.nickname }}{% endif %}{% if c.nickname and c.role %}／{% endif %}{{ c.role }}</span>{% endif %}{% if dev and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}{% if dev and c | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- if cars.note %}<p class="note">{{ cars.note }}</p>{% endif %}
+
+  <h3 style="margin-top:72px">引退した車両</h3>
+  <p class="lead">歴代の活躍車両です（新しい順）。</p>
+  <ul class="cars retired">
+    {%- for c in retiredCars %}
+    {%- if not c.small %}
+    {%- set ph_src = c.photo %}{% set ph_alt = (c.maker + " " + c.name) | trim %}{% set ph_tone = c.tone %}{% set ph_caption = "写真" %}
+    <li><a class="car-link" href="{{ ('/cars/' + c.id + '/') | url }}">{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span></a><span class="car-meta">{% if c.nickname %}愛称：{{ c.nickname }}／{% endif %}{{ c.end }}</span></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+
+  <h3 style="margin-top:56px">さらに昔の車両</h3>
+  <p class="lead">旧ホームページ（FC2）に載っていた、2012年ごろまでの車両です。</p>
+  <ul class="cars retired older">
+    {%- for c in retiredCars %}
+    {%- if c.small %}
+    {%- set ph_src = c.photo %}{% set ph_alt = c.name %}{% set ph_tone = "" %}{% set ph_caption = "写真" %}
+    <li><a class="car-link" href="{{ ('/cars/' + c.id + '/') | url }}">{% include "photo.njk" %}<span class="name">{{ c.name }}</span></a><span class="car-meta">{{ c.role }}／{{ c.end }}</span></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</div>

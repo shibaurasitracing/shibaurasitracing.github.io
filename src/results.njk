@@ -17,4 +17,9 @@ title: 大会実績
   {%- if results.note %}
   <p class="note">{{ results.note }}</p>
   {%- endif %}
+
+  <h3>大会の写真</h3>
+  {%- set gallery = photos.sections | sec("results") %}
+  {% include "gallery.njk" %}
+  <p class="note"><a href="{{ '/photos/' | url }}">写真をすべて見る ›</a></p>
 </div>

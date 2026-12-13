@@ -4,7 +4,7 @@ title: お問い合わせ
 ---
 <div class="container page">
   <h2>お問い合わせ</h2>
-  <div class="lead"><p>取材やその他のお問い合わせは、{% if site.contact.email %}下記のメールアドレス、または{% endif %}X・InstagramのDMからご連絡ください。協賛については<a href="{{ '/support/' | url }}#sponsor-form">協賛のお願い</a>のフォームをご利用ください。</p></div>
+  <div class="lead"><p>取材やその他のお問い合わせは、{% if site.contact.email %}下記のメールアドレス、または{% endif %}X・InstagramのDMからご連絡ください。協賛については<a href="{{ '/support/' | url }}#sponsor-form">協賛のお願い</a>のフォームをご利用ください。ガレージの見学はいつでも歓迎しています（活動している日をお知らせします）。</p></div>
   {%- if site.contact.email %}
   <dl class="facts">
     <div><dt>部活への質問・見学</dt><dd style="font-family:var(--latin);font-size:18px"><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>
@@ -14,11 +14,20 @@ title: お問い合わせ
     {%- if site.contact.address %}
     <div><dt>所在地</dt><dd>{{ site.contact.address_zip }} {{ site.contact.address }}</dd></div>
     {%- endif %}
-    {%- if site.sns.facebook %}
-    <div><dt>Facebook</dt><dd><a href="{{ site.sns.facebook }}" target="_blank" rel="noopener">{{ site.sns.facebook }}</a></dd></div>
-    {%- endif %}
   </dl>
   {%- elif dev %}
   <p style="font-family:var(--latin);font-size:18px">（メールアドレス）<span class="todo">部の共有アドレスを site.yml の contact.email に設定</span></p>
   {%- endif %}
+
+  <h3>SNS</h3>
+  <dl class="facts" style="margin-top:0">
+    {%- if site.sns.x %}<div><dt>X</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>　日々の活動記録や大会結果、更には中の人が行った車イベントなどなど様々な内容をゆる〜くつぶやきます。質問や見学希望などもお気軽にこのアカウントまでご連絡ください。</dd></div>{% endif %}
+    {%- if site.sns.instagram %}<div><dt>Instagram</dt><dd><a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">@sit_racing</a></dd></div>{% endif %}
+    {%- if site.sns.youtube %}<div><dt>YouTube</dt><dd><a href="{{ site.sns.youtube }}" target="_blank" rel="noopener">公式チャンネル</a>　PVや走行動画を掲載していく予定です。</dd></div>{% endif %}
+    {%- if site.sns.facebook %}<div><dt>Facebook</dt><dd><a href="{{ site.sns.facebook }}" target="_blank" rel="noopener">公式ページ</a>　活動報告やイベント予告などをこちらでも行っていきます。</dd></div>{% endif %}
+    <div><dt>BBS</dt><dd><a href="http://hannkuracchi.bbs.fc2.com/" target="_blank" rel="noopener">メイン掲示板（外部サーバ・FC2）</a></dd></div>
+  </dl>
+  {%- set gallery = photos.sections | sec("more") | where("alt", "エンジンを吊って作業する部員") %}
+  {% include "gallery.njk" %}
+  <p class="note" style="margin-top:32px"><a href="{{ '/links/' | url }}">リンク・旧ホームページ ›</a></p>
 </div>

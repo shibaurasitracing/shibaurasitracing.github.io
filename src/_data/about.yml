@@ -68,15 +68,66 @@ competitions:
       ジムカーナはモータースポーツの登竜門とも言われ、初心者からプロドライバーまでが参加できる競技です。カートコースや広い舗装スペースにパイロンを立てて作ったコースを、クルマでアタックします。スキーのスラロームのような競技です。
 
       学生大会としては、全日本学生自動車連盟が主催する全日本学生ジムカーナ選手権大会があります。ただし、この全国大会へ出場するには、5月に行われる全関東学生ジムカーナ選手権大会で上位に入らなければなりません。そのため当部では、全国大会優勝を目指して日々練習を行い、腕を磨いています。
+    photos:
+      - file: /assets/uploads/photos/gym-1.webp
+        alt: スライドしながらコーナーを曲がるDC2
+      - file: /assets/uploads/photos/gym-2.webp
+        alt: ジムカーナを走るEKシビック
+      - file: /assets/uploads/photos/gym-3.webp
+        alt: 白煙を上げて旋回するロードスター
+      - file: /assets/uploads/photos/gym-4.webp
+        alt: 走行中のEKシビックの車内のドライバー
+      - file: /assets/uploads/photos/gym-5.webp
+        alt: ジムカーナ会場のコースと大会の準備
   - name: 軽自動車5時間耐久レース（K-CAR 5hours Endurance Race）
     note: 年によって参加
     text: |
       学生自動車連盟の中で唯一、レース形式のモータースポーツです。軽自動車を使い、オフロードサーキットを5時間走り続けます。比較的低速でのレースになりますが、非常に楽しい競技の一つです。芝浦工大自動車部では時々参加しています。
+    photos:
+      - file: /assets/uploads/photos/kcar-1.webp
+        alt: ダート路面を走る軽自動車
+      - file: /assets/uploads/photos/kcar-2.webp
+        alt: 軽自動車6時間耐久レースのコースを走るEKシビック
   - name: フィギュア（FIGURE）
     note: 運転競技選手権大会
     text: |
       教習所を利用し、切り返しや駐車、狭路などの日ごろの日常運転の正確さを競う競技です。大学自動車部の中で最も歴史があり、一番安全でありながら最も奥深い競技です。芝浦工大自動車部では2017年に数十年ぶりに参加しました。知識も腕も、まだまだこれからの競技です。
+    photos:
+      - file: /assets/uploads/photos/figure-1.webp
+        alt: フィギュア競技の会場を走る車
+      - file: /assets/uploads/photos/figure-2.webp
+        alt: フィギュア競技に出場する車
   - name: ダートトライアル（DART TRIAL）
     note: 現在は出場を休止中
     text: |
       簡単に言えばオフロード版のジムカーナ、またはラリーのSSを行うような競技です。土煙を上げながら駆け抜ける車は圧巻ですが、横転して車両がダメに……ということもしばしば。芝浦工大自動車部でも車両が大破してしまい、ジムカーナに集中するため、現在は活動していない競技です。
+    photos:
+      - file: /assets/uploads/photos/dirt-1.webp
+        alt: ダートコースを走る車
+      - file: /assets/uploads/photos/dirt-2.webp
+        alt: ダートトライアルの車（古い写真）
+      - file: /assets/uploads/photos/dirt-3.webp
+        alt: ダートトライアルの練習風景（古い写真）
+gallery:
+  - file: /assets/uploads/photos/about-course.webp
+    alt: ジムカーナ会場のコースと見守る人たち
+  - file: /assets/uploads/photos/about-kart.webp
+    alt: 新歓カート大会のようす
+  - file: /assets/uploads/photos/about-kart-2.webp
+    alt: カートレースのようす
+  - file: /assets/uploads/photos/about-garage-1.webp
+    alt: シルバーのロードスターを囲んで整備する部員
+  - file: /assets/uploads/photos/about-driver.webp
+    alt: 競技用スーツを着たドライバー
+  - file: /assets/uploads/photos/about-circle.webp
+    alt: 走行会でパイロンの輪に並ぶ車たち
+  - file: /assets/uploads/photos/about-run.webp
+    alt: 走行会で並んで走る2台
+  - file: /assets/uploads/photos/about-garage-2.webp
+    alt: 車の下にもぐって整備する部員
+  - file: /assets/uploads/photos/about-garage-3.webp
+    alt: 整備中の車が並ぶガレージ
+emblem:
+  file: /assets/uploads/photos/emblem.webp
+  alt: SCUDERIA S.I.T. のエンブレム
+  text: 当部（SCUDERIA S.I.T.）のエンブレムです。旧ホームページのヘッダーにも使っていました。

@@ -1,9 +1,11 @@
 # 部の競技車両。管理画面「競技車両」から編集できます。
-# 内容は旧ホームページ（sit-syabu.wixsite.com）の CAR ページ（2026年時点）を移したもの。
-# status: retired の車は「引退した車両」に出ます（写真なしの一覧）。
-note: ""
+# 現役の7台は旧ホームページ(sit-syabu.wixsite.com)の CAR ページ、
+# 「引退した車両」は新飯田さんがまとめた sit-r-inside の「歴代活躍車両」(旧Wix＋さらに古いFC2サイトの引退車両)から移したもの。
+# status: retired は「引退した車両」に出ます。small: true の写真は旧サイトの小さな切り出し画像です。
+note: ''
 items:
-  - maker: Honda
+  - id: dc2
+    maker: Honda
     name: インテグラ タイプR（DC2）
     nickname: 黒インテ
     role: 大会車両（2026年度で勇退）
@@ -32,9 +34,12 @@ items:
       B16AにスワップしたEK4に代わり購入した大会車両。チャンピオンシップホワイト勢を撲滅すべく、トヨタのダークグリーンマイカに全塗装とカッティングシートでデザインを一新。我が部のサラブレッド。
 
       2026年度の全日本で、個人優勝を含む選手全員の入賞、団体優勝という最高の結果を残して勇退。記録にも記憶にも残る試合車となった。
-    photo: ""
+    photo: /assets/uploads/cars/dc2.webp
     tone: dark
-  - maker: Suzuki
+    photos:
+      - /assets/uploads/cars/dc2-2.webp
+  - id: swift-yellow
+    maker: Suzuki
     name: スイフトスポーツ（ZC32S／黄）
     nickname: 黄スポ
     role: 大会車両（2027年度より実戦投入予定）
@@ -50,9 +55,11 @@ items:
       2026年度からの新規定移行（ジムカーナは2029年度まで移行期間）のため、試合車として導入したスイスポ。みんな大好きキモオタイエローから、実戦導入に向けカラーリング予定である。
 
       全日本ジムカーナ（学生のじゃないほう）に出ていたPN車両だけあってかなり速い。2027年度より実戦投入予定。
-    photo: ""
+    photo: /assets/uploads/cars/kisupo.webp
     tone: warm
-  - maker: Suzuki
+    photos: []
+  - id: swift-silver
+    maker: Suzuki
     name: スイフトスポーツ（ZC32S／銀）
     nickname: 銀スポ
     role: 練習車
@@ -65,9 +72,11 @@ items:
       - 2025年度 新人戦 3年生ローパワーの部 個人1位・2位
     text: |
       新規定に向け、練習車として購入。堂々と貼ってあるDUNLOPステッカーはハッタリ……。セッティングを試行錯誤しています。
-    photo: ""
+    photo: /assets/uploads/cars/ginsupo.webp
     tone: cool
-  - maker: Suzuki
+    photos: []
+  - id: swift-atata
+    maker: Suzuki
     name: スイフトスポーツ（ZC32S／あたた）
     nickname: あたた
     role: 練習車（株式会社あたた様よりスポンサード）
@@ -80,9 +89,11 @@ items:
       - 2026年度 整備合宿でLSDを装備し、続く夏合宿からデビュー
     text: |
       練習車として、株式会社あたた様よりスポンサードしていただいているスイスポ。部車で唯一ナンバー付きで、人員や荷物なども輸送できる。
-    photo: ""
-    tone: ""
-  - maker: Toyota
+    photo: /assets/uploads/cars/atata.webp
+    tone: ''
+    photos: []
+  - id: vitz
+    maker: Toyota
     name: ヴィッツ TRD Sports M（NCP91）
     nickname: ヴィッツ
     role: 練習車
@@ -96,12 +107,14 @@ items:
       何しても壊れないことでおなじみ1NZ-FEを搭載。ちょっとレアなTRD仕様車で、エキマニとマフラーが専用品。Vitz RS比9psアップらしいが、それでも公称119馬力。
 
       過走行でミッションがやばい。零1000チャンバーでいい音する。最近バンパーを踏み潰した。1年生の10月くらいから2年生くらいの練習車。
-    photo: ""
+    photo: /assets/uploads/cars/vitz.webp
     tone: warm
-  - maker: Mazda
+    photos: []
+  - id: demio
+    maker: Mazda
     name: デミオ 15MB（DJLFS）
     nickname: デミオ、ミオ
-    role: ""
+    role: ''
     status: current
     specs:
       - φ60ビッグスロットル＋専用ECU
@@ -113,9 +126,11 @@ items:
       NDロードスターと同じエンジンを積む、モータースポーツベース車（Motorsport BaseでMB）。リアがドラムブレーキなのでポテンシャルは高いが、ドラシャの細さがちょっと怖い。
 
       ソウルレッドのボディと、前オーナーがブラックアウトしたルーフが合わさってかっこいい。
-    photo: ""
+    photo: /assets/uploads/cars/demio.webp
     tone: cool
-  - maker: Mazda
+    photos: []
+  - id: carol
+    maker: Mazda
     name: キャロル（HB24S）
     nickname: キャロル
     role: 1年生の練習車
@@ -130,94 +145,165 @@ items:
       2025年夏にひょっこり現れた練習車。1年生が最初に扱う車で、整備も運転もまずはここから。エアコン、オーディオ、ABSなどの余計なものは取っ払ったバトルマシン。
 
       外装では、フロントバンパーをカットしたほか、ハンマー叩き出しのオーバーフェンダーなどが特徴。2026年度、パイプでマフラーを自作。（画像は導入当初のもので、現在の姿とは異なります）
-    photo: ""
+    photo: /assets/uploads/cars/carol.webp
     tone: dark
-  # ---- 引退した車両 ----
-  - maker: Honda
+    photos: []
+  - id: ek4
+    maker: Honda
     name: シビック SiR（EK4）
     nickname: EKシビック
-    role: 引退（2026年にDC2の部品取りとなり廃車）
+    role: ''
     status: retired
+    period: 2010年〜廃車（廃車の年は未確認）
+    end: 廃車（DC2の部品取り）
+    ord: 2026
     specs:
       - B16A
-      - CUSCO Type RS 1way LSD
-      - TEIN車高調 Type HA
+      - CUSCO TypeRS 1way LSD
+      - TEIN車高調 TypeHA
       - 7点式ロールケージ
       - フロントワイドフェンダー化加工
       - その他改造多数
     history:
       - 2010年 当部に導入
-      - 2012年 B18Cにスワップ。同年 全関東学生ジムカーナ 個人3位・団体4位
-      - 2015年 全関東学生ジムカーナ 団体8位
+      - 2012年 B18Cにスワップ
+      - 同年 全関東学生ジムカーナ 個人3位 団体4位
+      - 2015年 全関東ジムカーナ 団体8位
       - 2017年 B16Aにスワップ
-    text: |
-      老朽化してきたEGシビックに代わり投入された元ジムカーナ試合車両。2017年度末にDC2と入れ替わりに練習車になる。もともと載っていたB16はDB8に搭載し、DC2（DB8）用のB18Cをスワップして搭載。シンプルながらカッコイイデザインとは裏腹に、様々な改造を施している。
+    text: |-
+      老朽化してきたEGシビックに代わり投入された元ジムカーナ試合車両。
 
-      2016年にB18Cが故障。その後、ブローしたと判断し17年夏に元のB16Aエンジンに戻す。2026年追記：DC2の部品取りになり廃車に。
-    photo: ""
-    tone: ""
-  - maker: Honda
+      2017年度末にDC2と入れ替わりに練習車になる。
+
+      もともと載っていたB16はDB8に搭載し、DC2（DB8)用のB18Cをスワップして搭載。
+
+      シンプルながらカッコイイデザインとは裏腹に、様々な改造を施している。
+
+      2016年にB18Cが故障。その後、ブローしたと判断し17年夏に元のB16Aエンジンに戻す。
+
+      【2026年追記】DC2の部品取りになり廃車に。
+    old:
+      title: EK4 シビック
+      kind: ジムカーナ大会車両
+      lines:
+        - B18Cに換装
+        - 多数改造点あり（極秘？）
+        - 現在不調につき修理中
+      photo: /assets/uploads/cars/old-ek4-old.webp
+    photo: /assets/uploads/cars/ek4.webp
+    photos:
+      - /assets/uploads/cars/ek4-2.webp
+    tone: ''
+  - id: eg6
+    maker: Honda
     name: シビック SiR（EG6）
     nickname: EGシビック
-    role: 引退
+    role: ''
     status: retired
+    period: 10年以上活躍（2016年度に全関東学生ジムカーナ出場）
+    end: 引退
+    ord: 2017
     specs:
       - B16A
-      - CUSCO Type RS 1way LSD
+      - CUSCO TypeRS 1way LSD
       - TEIN車高調
       - 6点式ロールケージ
       - リアクォーターガラス埋め
       - その他改造多数
     history:
       - 2016年度 全関東学生ジムカーナ 出場（オープン）
-    text: |
-      おそらく部内で最高齢？ 2年生以上がジムカーナ練習に使用していた車両。2016年度は不調のEKに代わり全関東学生ジムカーナにエントリーするも、残念ながらオープン枠での参加に。故障を直そうとすると故障が増えるわが部のご老体。
+    text: |-
+      おそらく部内で最高齢？2年生以上がジムカーナ練習に使用する車両。
 
-      もともとは試合車なので10年以上我が部でジムカーナ用車両として活躍し、DC2のおじいちゃん的存在だった。
-    photo: ""
-    tone: ""
-  - maker: Mazda
+      2016年度は不調のEKに代わり全関東学生ジムカーナにエントリーするも、残念ながらオープン枠での参加に。
+
+      故障を直そうとすると故障が増えるわが部のご老体。
+
+      もともとは試合車なので10年以上我が部でジムカーナ用車両として活躍しており、現在はDC2のおじいちゃん的存在に。
+
+      今年の合宿でもまだ活躍してくれるのか・・・？
+    old:
+      title: EG6 シビック
+      kind: ジムカーナ練習車両
+      lines:
+        - 元のエンジンに戻しました。
+        - TEIN車高調
+        - 他改造点多数
+      photo: /assets/uploads/cars/old-eg6-old.webp
+    photo: /assets/uploads/cars/eg6.webp
+    photos:
+      - /assets/uploads/cars/eg6-2.webp
+    tone: ''
+  - id: nb8c
+    maker: Mazda
     name: ロードスター（NB8C Sr.1）
     nickname: NB
-    role: 引退（クラッシュにより廃車）
+    role: ''
     status: retired
+    period: 2017年〜廃車（クラッシュ。年は未確認）
+    end: 廃車（クラッシュ）
+    ord: 2026
     specs:
-      - BP-ZE（1.8L）
+      - BP-ZE(1.8L)
       - HKS 5点式ロールケージ＋ドアバー
       - マルハBCダンパー
       - 重ステ
-      - エアコン機構なし
+      - エアコン機構無し
       - 2型流用大径ブレーキ（リア）
       - 軽量化多数
+      - 他改造多数
     history:
-      - 2017年 導入（戦歴は特になし）
-    text: |
-      1年生が練習で使用する車両。NAロド2台の老朽化も考え2017年に導入。もともとはOBが所属するチームの方の車だったため、かなり手が加えられている。
+      - 特になし
+    text: |-
+      1年生が練習で使用する車両。NAロド2台の老朽化も考え2017年に導入。
 
-      内装付きの快適仕様の割には、シビックとも十分張り合える実力をもっている。17万キロ超と部内で最も走行距離が多いのにもかかわらず一番元気かもしれない一台。2026年追記：クラッシュにより廃車になりました。
-    photo: ""
-    tone: ""
-  - maker: Subaru
+      もともとはOBが所属するチームの方の車だったため、かなり手が加えられておりこれからが期待。
+
+      内装付きの快適仕様の割には、シビックとも十分張り合える実力をもっている。
+
+      17万キロ超と部内で最も走行距離が多いのにもかかわらず一番元気かもしれない一台。
+
+      【2026年追記】クラッシュにより廃車になりました
+    photo: /assets/uploads/cars/nb8c.webp
+    photos:
+      - /assets/uploads/cars/nb8c-2.webp
+    tone: ''
+  - id: vivio-gin
+    maker: Subaru
     name: ヴィヴィオ（銀）
     nickname: 銀ヴィヴィオ、たけのこ号
-    role: 引退
+    role: ''
     status: retired
+    period: 2018年ごろ 準備中（走らず）
+    end: 引退
+    ord: 2018
     specs:
-      - フルバケットシート
+      - フルバケシート
       - 軽6耐用改造
     history:
-      - 戦歴なし
-    text: |
-      横転したPIAAヴィヴィオにかわり準備していたヴィヴィオ。数年間駐車場で木と同化していたのでたけのこ号とも言われている。洗ったらすごくきれいになりました（部内比）。ただし、キャブの調子が悪くまともに走りません……。
-    photo: ""
-    tone: ""
-  - maker: Eunos
+      - なし
+    text: |-
+      横転したPIAAヴィヴィオにかわり絶賛準備中のヴィヴィオ。
+
+      数年間駐車場で木と同化していたのでたけのこ号とも言われている。
+
+      洗ったらすごくきれいになりました（部内比）。
+
+      ただし、キャブの調子が悪くまともに走りません…
+    photo: /assets/uploads/cars/vivio-gin.webp
+    photos: []
+    tone: ''
+  - id: na8c
+    maker: Eunos
     name: ロードスター（NA8C）
     nickname: 緑ロド（旧黄ロド）
-    role: 引退（2022年のクラッシュにより廃車）
+    role: ''
     status: retired
+    period: 2010年〜2022年（ドラパレでクラッシュ）
+    end: 廃車（ドラパレでクラッシュ）
+    ord: 2022
     specs:
-      - BP-ZE（1.8L）マツダスピードエンジン
+      - BP-ZE(1.8L) マツダスピードエンジン
       - NB用6MT換装
       - 4点式ロールケージ
       - オールペン（2回目）
@@ -226,62 +312,390 @@ items:
       - 2010年 当部に導入
       - 2011年 オレンジにオールペン
       - 2013年 BP-ZEへ換装
-      - 2017年 緑にオールペン／ジムカーナ新人戦 出場
+      - 2017年 緑にオールペン
+      - 2017年 ジムカーナ新人戦 出場
       - 2018年 ジムカーナ新人戦 出場
       - 2022年 ドラパレにてクラッシュ
-    text: |
-      1年生が練習で使用する車両。もともとNA6CE（1.6L）だったものをエンジンからブレーキまで1.8Lに換装し、実質NA8Cに。2017年度新人戦に出場するために16年春の整備合宿で6MTの換装とオールペン・ラッピングを決行。缶スプレー塗装を2回重ねているため早速塗装が……。
+    text: |-
+      1年生が練習で使用する車両。
 
-      2026年追記：ドラパレでクラッシュし、廃車に。エンジンなどは再び移植されました。
-    photo: ""
-    tone: ""
-  - maker: Honda
+      もともとNA6CE（1.6L）だったものをエンジンからブレーキまで1.8Lに換装し、実質NA8Cに。
+
+      2017年度新人戦に出場するために16年春の整備合宿で6MTの換装とオールペン・ラッピングを決行。缶スプレー塗装を2回重ねているため早速塗装が……。
+
+      でもまだまだ活躍してくれそうです。
+
+      【2026年追記】ドラパレでクラッシュし、廃車に。エンジンなどは再び移植されました。
+    old:
+      title: NA6CE 改 NA8C ロードスター（緑〈旧白→黄〉）
+      kind: ジムカーナ練習車両（1年生用）
+      lines:
+        - オールペン済（2回目）
+        - 1.8Lモデルに換装
+        - 5MT→NB用6MT
+        - 4点式ロールケージ
+        - 他改造点多数
+      photo: /assets/uploads/cars/old-na8c-old.webp
+    photo: /assets/uploads/cars/na8c.webp
+    photos:
+      - /assets/uploads/cars/na8c-2.webp
+    tone: ''
+  - id: db8
+    maker: Honda
     name: インテグラ タイプR セダン（DB8）
     nickname: インテR
-    role: 引退
+    role: ''
     status: retired
+    period: 2012年〜（エンジン無しで引退。年は未確認）
+    end: 引退（エンジンなし）
+    ord: 2017
     specs:
-      - B16A（EK4スワップ）
+      - B16A (EK4スワップ)
       - 機械式LSD
       - 零1000 エアクリ
       - 7点式ロールケージ
       - その他改造多数
     history:
       - 2012年 B16Aにスワップ
-    text: |
-      ジムカーナ練習用車両。本来なら試合車でもいいはずのインテRがなぜ練習車かというと、希少な4枚ドアのタイプRセダンだから。本来搭載していたB18CをEK4に奪われ（その後ブロー）、更に乗せ換えたB16AもEK4に積みなおしたため、エンジンがない状態に……。7点式ロールケージが入っているため、できればエンジンを探してきたい。
+    text: |-
+      ジムカーナ練習用車両。本来なら試合車でもいいはずのインテRがなぜ練習車かというと希少な4枚ドアのタイプRセダン。
 
-      ちなみにインテグラの神様が住み着いているらしい……。
-    photo: ""
-    tone: ""
-  - maker: Eunos
+      本来搭載していたB18CをEK4に奪われ（その後ブロー）、更に乗せ換えたB16AもEK4に積みなおしたため現状エンジンがありません…　7点式ロールケージが入っているため出来ればエンジンを探してきたいですね…
+
+      ちなみにインテグラの神様が住み着いているらしい…
+    old:
+      title: DB8 インテグラ TypeRセダン
+      kind: ジムカーナ練習車両
+      lines:
+        - 機械式デフ
+        - エアクリ：零１０００
+        - Recaroセミバケ
+        - 車高調
+      photo: /assets/uploads/cars/old-db8-old.webp
+    photo: /assets/uploads/cars/db8.webp
+    photos:
+      - /assets/uploads/cars/db8-2.webp
+    tone: ''
+  - id: na6ce
+    maker: Eunos
     name: ロードスター（NA6CE）
     nickname: 赤ロド
-    role: 引退（2019年時点で不動車）
+    role: ''
     status: retired
+    period: 〜2019年（不動車）。導入年は未確認
+    end: 引退（不動車）
+    ord: 2019
     specs:
-      - B6-ZE（1.6L）
+      - B6-ZE ( 1.6L )
       - 5点＋サイドロールケージ
       - 全長調整式車高調
       - その他改造あり
     history:
-      - 戦歴は特になし
-      - 2017年 整備合宿でミッションを載せ換え
-    text: |
-      一年用ジムカーナ練習車その2。こちらは純粋な1.6Lモデルのまま。ただ各所が退役した黒ロドの部品と交換されており、黒ロドなのか赤ロドなのか……。ロードスター勢では部車歴最年長ですが、故障も少なく生き残っていた。2019年現在、この車は不動車になってしまいました。
-    photo: ""
-    tone: ""
-  - maker: Subaru
+      - 特になし
+    text: |-
+      一年用ジムカーナ練習車その２。こちらは純粋な1.6Lモデルのまま。ただ各所が退役した黒ロドの部品と交換されており、黒ロドなのか赤ロドなのか…。ロードスター勢では部車歴最年長ですが故障も少なく生き残ってます。
+
+      17年整備合宿でミッションを乗せ換えまだまだ元気に走れます。
+
+      19年現在、こちらの車は不動車になってしまいました.....
+    old:
+      title: NA6CE ロードスター（赤）
+      kind: ジムカーナ練習車両（1年生用）
+      lines:
+        - 果たして赤なのか黒なのか…
+        - 4点式+サイドロールケージ
+        - 全長式車高調
+        - 他改造点多数
+      photo: /assets/uploads/cars/old-na6ce-old.webp
+    photo: /assets/uploads/cars/na6ce.webp
+    photos:
+      - /assets/uploads/cars/na6ce-2.webp
+    tone: ''
+  - id: vivio-piaa
+    maker: Subaru
     name: ヴィヴィオ（PIAA）
     nickname: PIAAヴィヴィオ
-    role: 引退（2018年のダートラ横転により廃車）
+    role: ''
     status: retired
+    period: 2011年〜2018年
+    end: 廃車（ダートラで横転）
+    ord: 2018
     specs:
-      - フルバケットシート
+      - フルバケシート
       - 軽6耐用改造
     history:
-      - 2011年度 軽六時間耐久レース 学生一般の部 6位
-    text: |
-      全学連関東支部が主催する、軽六時間耐久レース用の試合車両。グループAシビックのPIAAカラーをモチーフにした塗装がカッコイイ一台。近年は丸和オートランドの走行会でたまに走らせたりもしていた。2018年にダートラで横転してしまい、廃車になっている。
-    photo: ""
-    tone: ""
+      - 2011年度 軽六時間耐久レース 学生一般の部6位
+    text: |-
+      全学連関東支部が主催する、軽六時間耐久レース用の試合車両。グループAシビックのPIAAカラーをモチーフにした塗装がカッコイイ一台。近年は丸和オートランドの走行会でたまに走らせたりもしています。
+
+      18年にダートラで横転してしまい、廃車になっております.....。
+
+      只今、新しいヴィヴィオを創意制作中！
+    old:
+      title: ヴィヴィオ
+      kind: 軽6耐大会車両
+      lines:
+        - PIAAカラー
+        - ダート用チューン
+      photo: /assets/uploads/cars/old-vivio-piaa-old.webp
+    photo: /assets/uploads/cars/vivio-piaa.webp
+    photos:
+      - /assets/uploads/cars/vivio-piaa-2.webp
+    tone: ''
+  - id: na6-aka
+    maker: ''
+    name: NA6ロードスター（赤）
+    nickname: ''
+    role: ジムカーナ練習車両（1年生用）
+    status: retired
+    period: 2010年ごろ退役（年は推定）
+    end: 退役
+    ord: 2010
+    text: |-
+      黒とどっちが部品取り・・・？
+      チューニング車両
+      ロールケージ
+      軽量化
+      車高調
+      給排気
+      フルバケットシート
+      etc...
+    photo: /assets/uploads/cars/old-na6-aka.webp
+    small: true
+    tone: ''
+  - id: eg6-kuro
+    maker: ''
+    name: EG6（黒）
+    nickname: ''
+    role: ジムカーナ大会車両
+    status: retired
+    period: 〜2010年（春合宿でブロー・退役）
+    end: 退役（部品取り）
+    ord: 2010
+    text: |-
+      ボディーの劣化のため退役
+      部品取り車に
+      エンジンは赤EGに載せ変え！
+      →'10春合宿にてブロー
+    photo: /assets/uploads/cars/old-eg6-kuro.webp
+    small: true
+    tone: ''
+  - id: ae101
+    maker: ''
+    name: AE101
+    nickname: ''
+    role: 走行会用車両
+    status: retired
+    period: 〜2010年（練習会で横転・退役）
+    end: 退役（横転）
+    ord: 2010
+    text: '''10練習会にて横転したため退役。'
+    photo: /assets/uploads/cars/old-ae101.webp
+    small: true
+    tone: ''
+  - id: na6-gin
+    maker: ''
+    name: NA6ロードスター（銀）
+    nickname: ''
+    role: ジムカーナ練習車両（1年生用）
+    status: retired
+    period: 2010年ごろ退役（年は推定）
+    end: 退役（部品取り）
+    ord: 2010
+    text: |-
+      ウォーターポンプ＆デフ破損のため退役
+      部品取り車に
+    photo: /assets/uploads/cars/old-na6-gin.webp
+    small: true
+    tone: ''
+  - id: rps13
+    maker: ''
+    name: RPS13
+    nickname: ''
+    role: 走行会用車両
+    status: retired
+    period: 〜2010年度（廃車）
+    end: 廃車（'10年度）
+    ord: 2010
+    text: |-
+      最終的に部品取り車にされました……
+      '10年度に廃車
+    photo: /assets/uploads/cars/old-rps13.webp
+    small: true
+    tone: ''
+  - id: vivio-16
+    maker: ''
+    name: ヴィヴィオ
+    nickname: ''
+    role: 軽6耐大会車両
+    status: retired
+    period: 〜2009年度（軽6耐で力尽きる）
+    end: 引退（'09年度）
+    ord: 2009
+    text: '''09年度軽6耐に力尽きました'
+    photo: /assets/uploads/cars/old-vivio-16.webp
+    small: true
+    tone: ''
+  - id: eg6-fw
+    maker: ''
+    name: EG6
+    nickname: ''
+    role: ジムカーナ練習車両
+    status: retired
+    period: 2009年ごろ引退（年は推定）
+    end: 引退
+    ord: 2009
+    text: 軽量フライホイールで超速レスポンス！
+    photo: /assets/uploads/cars/old-eg6-fw.webp
+    small: true
+    tone: ''
+  - id: ep82-dtr
+    maker: ''
+    name: EP82
+    nickname: ''
+    role: ダートトライアル大会車両
+    status: retired
+    period: 〜2009年（練習会で事故死）
+    end: 事故死（'09練習会）
+    ord: 2009
+    text: |-
+      オレンジのグラフィックがイイ！
+      '09練習会にて事故死
+    photo: /assets/uploads/cars/old-ep82-dtr.webp
+    small: true
+    tone: ''
+  - id: ep82-prac
+    maker: ''
+    name: EP82
+    nickname: ''
+    role: ダートトライアル練習車両
+    status: retired
+    period: 〜2009年（練習中に転倒死）
+    end: 転倒死（'09練習中）
+    ord: 2009
+    text: |-
+      転がり屋さん
+      '09練習中転倒死
+    photo: /assets/uploads/cars/old-ep82-prac.webp
+    small: true
+    tone: ''
+  - id: eg4
+    maker: ''
+    name: EG4改EG6
+    nickname: ''
+    role: ジムカーナ練習車両
+    status: retired
+    period: 〜2008年（夏合宿で死亡）
+    end: 死亡（'08夏合宿）
+    ord: 2008
+    text: |-
+      VTEC移植！
+      残念ながら'08夏合宿で死亡
+    photo: /assets/uploads/cars/old-eg4.webp
+    small: true
+    tone: ''
+  - id: vivio-momo
+    maker: ''
+    name: ヴィヴィオ（桃ちゃん）
+    nickname: ''
+    role: 軽6耐大会車両
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 廃車（転がって）
+    ord: 2007
+    text: 転がって廃車に……
+    photo: /assets/uploads/cars/old-vivio-momo.webp
+    small: true
+    tone: ''
+  - id: vivio-amazon
+    maker: ''
+    name: ヴィヴィオ（あまぞん）
+    nickname: ''
+    role: 軽6耐大会車両
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 横転
+    ord: 2007
+    text: こいつも転がりました
+    photo: /assets/uploads/cars/old-vivio-amazon.webp
+    small: true
+    tone: ''
+  - id: na-kyuaka
+    maker: ''
+    name: NAロードスター（旧赤）
+    nickname: ''
+    role: ジムカーナ練習車両
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 部品取りに
+    ord: 2007
+    text: 部品取りになりました……哀れ
+    photo: /assets/uploads/cars/old-na-kyuaka.webp
+    small: true
+    tone: ''
+  - id: ef3
+    maker: ''
+    name: EF3
+    nickname: ''
+    role: ジムカーナ練習車両
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 引退（ブレーキ故障中）
+    ord: 2007
+    text: ブレーキ故障中
+    photo: /assets/uploads/cars/old-ef3.webp
+    small: true
+    tone: ''
+  - id: kp61-cafe
+    maker: ''
+    name: KP61（カフェ）
+    nickname: ''
+    role: ジムカーナ練習車両（1年生用）
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 引退
+    ord: 2007
+    photo: /assets/uploads/cars/old-kp61-cafe.webp
+    small: true
+    tone: ''
+  - id: kp61-86
+    maker: ''
+    name: KP61（ハチロク仕様）
+    nickname: ''
+    role: ジムカーナ練習車両（1年生用）
+    status: retired
+    period: 年は未確認（2008年より前と思われる）
+    end: 引退
+    ord: 2007
+    text: ナンバープレートはオイルの缶より作成
+    photo: /assets/uploads/cars/old-kp61-86.webp
+    small: true
+    tone: ''
+  - id: serubo
+    maker: ''
+    name: セルボ
+    nickname: ''
+    role: 軽6耐大会車両
+    status: retired
+    period: 2012年ごろ（旧サイトで「我が部の競技車達」だった時期）
+    end: 引退
+    ord: 2012
+    text: ダート用チューン
+    photo: /assets/uploads/cars/old-serubo.webp
+    small: true
+    tone: ''
+  - id: vivio-red
+    maker: ''
+    name: ヴィヴィオ（赤白）
+    nickname: ''
+    role: 軽6耐大会車両
+    status: retired
+    period: 2012年ごろ（旧サイトで「我が部の競技車達」だった時期）
+    end: 引退
+    ord: 2012
+    text: |-
+      ダート用チューン
+      温湿度計
+    photo: /assets/uploads/cars/old-vivio-red.webp
+    small: true
+    tone: ''

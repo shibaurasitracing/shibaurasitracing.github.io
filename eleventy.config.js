@@ -31,6 +31,8 @@ export default function (eleventyConfig) {
   // 配列から「項目 key が val のもの」「val でないもの」だけを取り出す
   eleventyConfig.addFilter("where", (items, key, val) => (items || []).filter((it) => it[key] === val));
   eleventyConfig.addFilter("whereNot", (items, key, val) => (items || []).filter((it) => it[key] !== val));
+  // 写真の区分（photos.yml の sections）から、id が合うものの写真リストを返す
+  eleventyConfig.addFilter("sec", (secs, id) => ((secs || []).find((s) => s.id === id) || { items: [] }).items);
   eleventyConfig.addFilter("markdown", (s) => md.render(String(s || "")));
   // 改行だけを <br> にする（HTMLはエスケープ）。{{ x | br | safe }} で使う
   eleventyConfig.addFilter("br", (s) =>

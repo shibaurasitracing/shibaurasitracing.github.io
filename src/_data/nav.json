@@ -1,8 +1,38 @@
 [
-  { "label": "ホーム", "url": "/" },
-  { "label": "部について", "url": "/about/" },
-  { "label": "大会実績", "url": "/results/" },
-  { "label": "部員・車両", "url": "/members/" },
-  { "label": "協賛のお願い", "url": "/support/" },
-  { "label": "入部希望", "url": "/join/" }
+  {
+    "label": "ホーム",
+    "url": "/"
+  },
+  {
+    "label": "部について",
+    "url": "/about/"
+  },
+  {
+    "label": "競技車両",
+    "url": "/cars/"
+  },
+  {
+    "label": "部員紹介",
+    "url": "/members/"
+  },
+  {
+    "label": "大会実績",
+    "url": "/results/"
+  },
+  {
+    "label": "写真",
+    "url": "/photos/"
+  },
+  {
+    "label": "よくある質問",
+    "url": "/faq/"
+  },
+  {
+    "label": "協賛のお願い",
+    "url": "/support/"
+  },
+  {
+    "label": "入部希望",
+    "url": "/join/"
+  }
 ]

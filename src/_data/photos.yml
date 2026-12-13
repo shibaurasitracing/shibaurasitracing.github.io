@@ -1,0 +1,208 @@
+# 写真の一覧。管理画面「写真」から追加・並べ替えできます。
+# 旧ホームページ(Wix)の写真をすべて移したもの。ナンバープレートが読めるものは簡易ぼかし済み。
+sections:
+  - id: home
+    title: ホームのスライドショー（旧ホームページより）
+    items:
+      - file: /assets/uploads/photos/home-hero.webp
+        alt: SCUDERIA S.I.T. のロゴが入ったDC2のドアとヘルメットのドライバー
+      - file: /assets/uploads/photos/home-garage.webp
+        alt: ガレージでDC2を囲む部員の集合写真
+      - file: /assets/uploads/photos/home-podium.webp
+        alt: 表彰台の上位入賞者3人
+      - file: /assets/uploads/photos/home-dc2.webp
+        alt: サーキットを走るDC2
+      - file: /assets/uploads/photos/home-tent.webp
+        alt: 大会会場のテントの前の部員の集合写真
+      - file: /assets/uploads/photos/home-thanks.webp
+        alt: 全日本学生ジムカーナ選手権 個人1位・4位・6位、団体1位の報告画像
+      - file: /assets/uploads/photos/home-dc2-team.webp
+        alt: DC2と部員の集合写真
+      - file: /assets/uploads/photos/home-133.webp
+        alt: DC2のゼッケン133のアップ
+  - id: results
+    title: 大会の写真
+    items:
+      - file: /assets/uploads/photos/result-1.webp
+        alt: DC2と3人のドライバー
+      - file: /assets/uploads/photos/result-2.webp
+        alt: 賞状を持つ3人のドライバーとDC2
+      - file: /assets/uploads/photos/result-3.webp
+        alt: 走行する緑のロードスター
+      - file: /assets/uploads/photos/result-4.webp
+        alt: サーキットのホームストレートとピット
+      - file: /assets/uploads/photos/result-5.webp
+        alt: ジムカーナを走るDC2
+      - file: /assets/uploads/photos/result-6.webp
+        alt: 雨の路面を走るハッチバック
+      - file: /assets/uploads/photos/result-7.webp
+        alt: 駐車場に並ぶ競技車両
+      - file: /assets/uploads/photos/result-8.webp
+        alt: ジムカーナを走るホンダ フィット
+      - file: /assets/uploads/photos/result-9.webp
+        alt: 旋回する緑のロードスター
+      - file: /assets/uploads/photos/result-10.webp
+        alt: DC2のリアビューと部員
+  - id: garage
+    title: ガレージ・走行会・カート
+    items:
+      - file: /assets/uploads/photos/faq-ek4.webp
+        alt: ピットでEKシビックのタイヤを交換する部員
+      - file: /assets/uploads/photos/about-course.webp
+        alt: ジムカーナ会場のコースと見守る人たち
+      - file: /assets/uploads/photos/about-kart.webp
+        alt: 新歓カート大会のようす
+      - file: /assets/uploads/photos/about-kart-2.webp
+        alt: カートレースのようす
+      - file: /assets/uploads/photos/about-garage-1.webp
+        alt: シルバーのロードスターを囲んで整備する部員
+      - file: /assets/uploads/photos/about-driver.webp
+        alt: 競技用スーツを着たドライバー
+      - file: /assets/uploads/photos/about-circle.webp
+        alt: 走行会でパイロンの輪に並ぶ車たち
+      - file: /assets/uploads/photos/about-run.webp
+        alt: 走行会で並んで走る2台
+      - file: /assets/uploads/photos/about-garage-2.webp
+        alt: 車の下にもぐって整備する部員
+      - file: /assets/uploads/photos/about-garage-3.webp
+        alt: 整備中の車が並ぶガレージ
+  - id: competitions
+    title: 競技の写真（ジムカーナ・軽耐久・フィギュア・ダートトライアル）
+    items:
+      - file: /assets/uploads/photos/gym-1.webp
+        alt: スライドしながらコーナーを曲がるDC2
+      - file: /assets/uploads/photos/gym-2.webp
+        alt: ジムカーナを走るEKシビック
+      - file: /assets/uploads/photos/gym-3.webp
+        alt: 白煙を上げて旋回するロードスター
+      - file: /assets/uploads/photos/gym-4.webp
+        alt: 走行中のEKシビックの車内のドライバー
+      - file: /assets/uploads/photos/gym-5.webp
+        alt: ジムカーナ会場のコースと大会の準備
+      - file: /assets/uploads/photos/kcar-1.webp
+        alt: ダート路面を走る軽自動車
+      - file: /assets/uploads/photos/kcar-2.webp
+        alt: 軽自動車6時間耐久レースのコースを走るEKシビック
+      - file: /assets/uploads/photos/figure-1.webp
+        alt: フィギュア競技の会場を走る車
+      - file: /assets/uploads/photos/figure-2.webp
+        alt: フィギュア競技に出場する車
+      - file: /assets/uploads/photos/dirt-1.webp
+        alt: ダートコースを走る車
+      - file: /assets/uploads/photos/dirt-2.webp
+        alt: ダートトライアルの車（古い写真）
+      - file: /assets/uploads/photos/dirt-3.webp
+        alt: ダートトライアルの練習風景（古い写真）
+  - id: album
+    title: 合宿・イベントの写真
+    items:
+      - file: /assets/uploads/photos/album-camp.webp
+        alt: 旅館の前での部員の集合写真
+      - file: /assets/uploads/photos/album-edc.webp
+        alt: 全日本エコドライブチャンピオンシップ2017の会場
+      - file: /assets/uploads/photos/album-garage.webp
+        alt: ガレージの前に並ぶ練習車とジャッキ
+      - file: /assets/uploads/photos/album-carrier.webp
+        alt: 車両運搬用のキャリアカー
+      - file: /assets/uploads/photos/album-kart.webp
+        alt: カートに乗る人たち
+      - file: /assets/uploads/photos/album-na.webp
+        alt: 走行する緑のロードスター
+      - file: /assets/uploads/photos/album-banner.webp
+        alt: 旧ホームページのヘッダー画像「体育会自動車部」
+  - id: diary
+    title: シャブログ（活動日誌）の写真
+    items:
+      - file: /assets/uploads/photos/diary-1.webp
+        alt: 車の塗装作業をする部員
+      - file: /assets/uploads/photos/diary-2.webp
+        alt: ボンネットを開けて整備する銀色のインプレッサ
+      - file: /assets/uploads/photos/diary-3.webp
+        alt: DC2の前に並ぶ3人のドライバー
+  - id: more
+    title: そのほか（リンク・お問い合わせページの写真、免許の運搬車）
+    items:
+      - file: /assets/uploads/photos/license-1.webp
+        alt: 積載する車両を載せた平ボディのトラック
+      - file: /assets/uploads/photos/license-2.webp
+        alt: 競技車両を積んだ平ボディのトラック
+      - file: /assets/uploads/photos/link-1.webp
+        alt: コースを走るEKシビック
+      - file: /assets/uploads/photos/contact-1.webp
+        alt: エンジンを吊って作業する部員
+      - file: /assets/uploads/photos/contact-2.webp
+        alt: EKシビックと部員の集合写真
+      - file: /assets/uploads/photos/contact-3.webp
+        alt: 夕焼けの会場に並ぶ競技車両
+  - id: members
+    title: 部員募集・OB
+    items:
+      - file: /assets/uploads/photos/members-hero.webp
+        alt: 「新入部員募集中！ 速くなろう。」の部員募集画像
+      - file: /assets/uploads/photos/ob-group.webp
+        alt: OB・現役の集合写真
+carsByYear:
+  - year: '2016'
+    items:
+      - file: /assets/uploads/members/2016-1.webp
+        alt: ホンダ フィットでジムカーナを走る
+      - file: /assets/uploads/members/2016-2.webp
+        alt: 赤いアルファロメオ 156
+      - file: /assets/uploads/members/2016-3.webp
+        alt: 紅葉の中のミニバン
+      - file: /assets/uploads/members/2016-4.webp
+        alt: 夜の駐車場の黒いスポーツカー
+      - file: /assets/uploads/members/2016-5.webp
+        alt: 青いスバル BRZ
+      - file: /assets/uploads/members/2016-6.webp
+        alt: 白いセダンのフロント
+  - year: '2017'
+    items:
+      - file: /assets/uploads/members/2017-1.webp
+        alt: 白いオープンスポーツ
+      - file: /assets/uploads/members/2017-2.webp
+        alt: 青いボディのアップ
+      - file: /assets/uploads/members/2017-3.webp
+        alt: 夜桜とフォルクスワーゲン ポロ
+      - file: /assets/uploads/members/2017-4.webp
+        alt: 白い三菱 ランサーエボリューション
+      - file: /assets/uploads/members/2017-5.webp
+        alt: 白いカローラ フィールダー
+      - file: /assets/uploads/members/2017-6.webp
+        alt: 青いスカイライン GT-R（R32）
+      - file: /assets/uploads/members/2017-7.webp
+        alt: ホンダ CR-Z
+      - file: /assets/uploads/members/2017-8.webp
+        alt: トンネルを走る白いセダン
+      - file: /assets/uploads/members/2017-9.webp
+        alt: 黒いロードスター
+      - file: /assets/uploads/members/2017-10.webp
+        alt: サーキットを走る白いシルビア
+  - year: '2018'
+    items:
+      - file: /assets/uploads/members/2018-1.webp
+        alt: 駐車場の青いアルファロメオ 147
+      - file: /assets/uploads/members/2018-2.webp
+        alt: 銀色のスバル インプレッサ
+      - file: /assets/uploads/members/2018-3.webp
+        alt: インプレッサのヘッドライト
+      - file: /assets/uploads/members/2018-4.webp
+        alt: 夜のロードスター
+      - file: /assets/uploads/members/2018-5.webp
+        alt: 青いスバル インプレッサ WRX
+      - file: /assets/uploads/members/2018-6.webp
+        alt: リフトアップしたジムニーのリア
+      - file: /assets/uploads/members/2018-7.webp
+        alt: 三菱 ランサーエボリューションX
+      - file: /assets/uploads/members/2018-8.webp
+        alt: 桜並木の白いスバル WRX
+      - file: /assets/uploads/members/2018-9.webp
+        alt: 黒いトヨタ ランドクルーザーのリア
+  - year: '2019'
+    items:
+      - file: /assets/uploads/members/2019-1.webp
+        alt: 夕日の前の白いミニバン
+      - file: /assets/uploads/members/2019-2.webp
+        alt: 白いトヨタ 86 のリア
+      - file: /assets/uploads/members/2019-3.webp
+        alt: 白いスカイライン GT-R（R34）のフロント

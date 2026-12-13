@@ -26,12 +26,12 @@ title: 部について
 
   {%- if about.competitions %}
   <h3>出場する競技</h3>
-  {%- for c in about.competitions %}
-  <div class="lead" style="margin-top:28px">
-    <p style="margin:0"><b>{{ c.name }}</b>{% if c.note %}<span class="note" style="margin-left:1em">{{ c.note }}</span>{% endif %}</p>
-    {{ c.text | markdown | safe }}
-  </div>
-  {%- endfor %}
+  <ul class="plain">
+    {%- for c in about.competitions %}
+    <li><b>{{ c.name }}</b>{% if c.note %}（{{ c.note }}）{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  <p class="note"><a href="{{ '/competitions/' | url }}">競技紹介のページで詳しく見る ›</a></p>
   {%- endif %}
 
   {%- if about.place %}
@@ -42,17 +42,22 @@ title: 部について
   </div>
   {%- endif %}
 
-  {%- if links.groups %}
-  <h3>関連リンク</h3>
-  {%- for g in links.groups %}
-  <div class="links-group">
-    <p style="margin:28px 0 8px;font-weight:600">{{ g.title }}</p>
-    <ul class="links-list">
-      {%- for l in g.items %}
-      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
-      {%- endfor %}
-    </ul>
-  </div>
-  {%- endfor %}
+  {%- if about.emblem %}
+  <h3>エンブレム</h3>
+  <div class="emblem"><img src="{{ about.emblem.file }}" alt="{{ about.emblem.alt }}"><p class="note" style="margin:12px 0 0">{{ about.emblem.text }}</p></div>
   {%- endif %}
+
+  {%- if about.gallery and about.gallery.length %}
+  <h3>ガレージと走行会の写真</h3>
+  {%- set gallery = about.gallery %}
+  {% include "gallery.njk" %}
+  {%- endif %}
+
+  <h3>あわせて読む</h3>
+  <ul class="plain">
+    <li><a href="{{ '/competitions/' | url }}">競技紹介</a></li>
+    <li><a href="{{ '/license/' | url }}">免許について</a></li>
+    <li><a href="{{ '/faq/' | url }}">よくあるご質問</a></li>
+    <li><a href="{{ '/links/' | url }}">リンク（関係団体・旧ホームページ）</a></li>
+  </ul>
 </div>

@@ -59,3 +59,21 @@ img{max-width:100%}
 .links-list p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
 .lead h3{margin-top:40px}
 .facts dd{overflow-wrap:anywhere;min-width:0}
+
+/* 写真の並び・車両ページ */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:18px 0 0;padding:0}
+.gallery li{min-width:0}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gallery{grid-template-columns:minmax(0,1fr)}}
+.car-link{display:grid;gap:6px;text-decoration:none;color:inherit}
+.car-link:hover .name{text-decoration:underline;text-underline-offset:4px}
+.cars .car-meta{display:block}
+.cars.older{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+.cars.older .name{font-size:14px}
+@media (max-width:860px){.cars.older{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.car-hero{max-width:720px;margin-top:8px}
+.car-old{max-width:360px}
+.plain{margin:0;padding-left:1.2em;line-height:2}
+
+.emblem{max-width:260px}
+.emblem img{display:block;width:100%;height:auto}

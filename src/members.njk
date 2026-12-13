@@ -1,41 +1,17 @@
 ---
 layout: base.njk
-title: 部員・車両
+title: 部員紹介
 scripts:
   - /assets/js/members.js
 ---
-{%- set carList = cars.items | pub(dev) %}
 {%- set yearList = members.years | pubYears(dev) %}
 <div class="container page">
-  {%- if not carList.length and not yearList.length %}
-  <h2>部員・車両</h2>
-  <p class="lead">ただいま準備中です。</p>
-  {%- endif %}
-
-  {%- set currentCars = carList | whereNot("status", "retired") %}
-  {%- set retiredCars = carList | where("status", "retired") %}
-  {%- if currentCars.length %}
-  <h2>部の競技車両 {% include "edit-tag.njk" %}</h2>
-  <ul class="cars">
-    {%- for c in currentCars %}
-    {%- set ph_src = c.photo %}{% set ph_alt = c.maker + " " + c.name %}{% set ph_tone = c.tone %}{% set ph_caption = "写真" %}
-    <li>{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span>{% include "car-detail.njk" %}{% if dev and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}{% if dev and c | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</li>
-    {%- endfor %}
-  </ul>
-  {%- if cars.note %}<p class="note">{{ cars.note }}</p>{% endif %}
-  {%- endif %}
-
-  {%- if retiredCars.length %}
-  <h3 style="margin-top:72px">引退した車両</h3>
-  <ul class="cars retired">
-    {%- for c in retiredCars %}
-    <li><span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span>{% include "car-detail.njk" %}</li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
+  <h2>部員紹介 {% include "edit-tag.njk" %}</h2>
+  <p class="lead">旧ホームページの部員紹介はXに移行しました。このページには、掲載に同意した部員だけを載せています。</p>
+  {%- set gallery = photos.sections | sec("members") | where("alt", "「新入部員募集中！ 速くなろう。」の部員募集画像") %}
+  {% include "gallery.njk" %}
 
   {%- if yearList.length %}
-  {% if carList.length %}<h3 style="margin-top:72px">部員紹介 {% include "edit-tag.njk" %}</h3>{% else %}<h2>部員紹介 {% include "edit-tag.njk" %}</h2>{% endif %}
   {%- if yearList.length > 1 %}
   <div class="year-tabs" role="group" aria-label="年度">
     {%- for y in yearList %}
@@ -62,6 +38,22 @@ scripts:
     </ul>
   </div>
   {%- endfor %}
-  {%- if members.note %}<p class="note">{{ members.note }}</p>{% endif %}
   {%- endif %}
+  {%- if members.note %}<p class="note">{{ members.note }}</p>{% endif %}
+
+  <h3 style="margin-top:72px">部員の愛車</h3>
+  <p class="lead">旧ホームページの部員紹介に載っていた、部員の愛車の写真です（入学年度別・名前は載せていません）。</p>
+  {%- for y in photos.carsByYear %}
+  {%- if y.items.length %}
+  <p class="year-heading" style="display:block">{{ y.year }}年度入学</p>
+  {%- set gallery = y.items %}
+  {% include "gallery.njk" %}
+  {%- endif %}
+  {%- endfor %}
+
+  <h3 style="margin-top:72px">OB・OG</h3>
+  {%- set gallery = photos.sections | sec("members") | where("alt", "OB・現役の集合写真") %}
+  {% include "gallery.njk" %}
+  <p class="note">OB・OGの名簿「元老院」は、旧ホームページ（FC2）にあります：<a href="http://sitsyabu.web.fc2.com/genrou.html" target="_blank" rel="noopener">元老院（旧ホームページ）</a></p>
+  <p class="note"><a href="{{ '/cars/' | url }}">競技車両はこちら ›</a></p>
 </div>

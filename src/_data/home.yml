@@ -1,9 +1,8 @@
 # ホームの文章と写真。管理画面「ホーム」から編集できます。
 hero:
   catch: 魂で走れ。
-  # トップ写真（「魂で走れ。」の元画像）。例: /assets/uploads/hero.jpg  未設定の間は暗いグラデーション
-  image: ""
-  alt: コックピットの選手と「魂で走れ。」の文字
+  image: /assets/uploads/photos/home-hero.webp
+  alt: SCUDERIA S.I.T. のロゴが入ったDC2のドアとヘルメットのドライバー
 blocks:
   - title: 部について
     text: |
@@ -13,8 +12,8 @@ blocks:
       週末はジムカーナの走行会と大会へ。
     button: 詳細
     link: /about/
-    photo: ""
-    caption: 写真：ガレージでの整備
+    photo: /assets/uploads/photos/home-garage.webp
+    caption: ガレージでDC2を囲む部員の集合写真
     tone: cool
   - title: 大会実績
     text: |
@@ -24,8 +23,8 @@ blocks:
       日本一を掴みました。
     button: 詳細
     link: /results/
-    photo: ""
-    caption: 写真：表彰式
+    photo: /assets/uploads/photos/home-podium.webp
+    caption: 表彰台の上位入賞者3人
     tone: warm
   - title: 協賛のお願い
     text: |
@@ -35,8 +34,8 @@ blocks:
       企業・団体の皆さまを募集しています。
     button: 詳細
     link: /support/
-    photo: ""
-    caption: 写真：部の競技車両
+    photo: /assets/uploads/photos/home-dc2.webp
+    caption: サーキットを走るDC2
     tone: dark
   - title: 部員募集
     text: |
@@ -46,6 +45,6 @@ blocks:
       一緒に日本一を目指しませんか。
     button: 入部希望はこちら
     link: /join/
-    photo: ""
-    caption: 写真：部員の集合写真
-    tone: ""
+    photo: /assets/uploads/photos/home-tent.webp
+    caption: 大会会場のテントの前の部員の集合写真
+    tone: ''

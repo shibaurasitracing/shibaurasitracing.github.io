@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: 免許について
+---
+<div class="container page">
+  <h2>{{ faq.license.title }} {% include "edit-tag.njk" %}</h2>
+  <div class="license">
+    {{ faq.license.text | markdown | safe }}
+    <p class="note">{{ faq.license.note }}</p>
+  </div>
+  {%- set gallery = photos.sections | sec("more") | where("alt", "競技車両を積んだ平ボディのトラック") %}
+  {% include "gallery.njk" %}
+  {%- set gallery2 = photos.sections | sec("more") | where("alt", "積載する車両を載せた平ボディのトラック") %}
+  {%- if gallery2.length %}
+  <ul class="gallery" style="margin-top:16px"><li><div class="photo has-img"><img src="{{ gallery2[0].file }}" alt="{{ gallery2[0].alt }}"></div></li></ul>
+  {%- endif %}
+  <p class="note" style="margin-top:40px"><a href="{{ '/faq/' | url }}">← よくあるご質問へ</a></p>
+</div>

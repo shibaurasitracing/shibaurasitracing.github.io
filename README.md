@@ -99,3 +99,14 @@ Behold の再連携の手順、アカウント管理のルールは [HANDOFF.md]
 ## 6. アカウント管理（旧サイトの二の舞を防ぐ）
 
 GitHub・Instagram・Facebookページ・Behold・Google フォームはすべて部の共有メールで登録し、管理者は2〜3人にします。ログイン情報と2段階認証のバックアップコードは、担当全員が見られる場所に保管します。担当交代のときは HANDOFF.md とこの README を渡してください。
+
+
+## 旧ホームページ(Wix)からの移行（2026-12-13）
+
+旧サイト sit-syabu.wixsite.com/home の内容と写真を、同じ構造（ホーム／Q&A／車両／部について／部員／大会／写真／リンク／お問い合わせ）で移しました。
+
+- ページ：`/cars/`（現役・引退・さらに昔の車両と、各車の個別ページ）、`/photos/`、`/faq/`、`/license/`、`/competitions/`、`/links/`。部員は `/members/`。
+- 写真は `src/assets/uploads/`（WebP）。元データはローカルの `_inbox/wix-site/images/`（Git 管理外）。
+- 引退車両は新飯田さんが sit-r-inside にまとめた「歴代活躍車両」から移したもの。
+- 旧サイトの部員名簿（2016〜2019年度入学）は、本人の同意が取れるまで載せていません（`_inbox/wix-site/html/` にだけ保存）。
+- 旧サイトの Staff Only（パスワード付き）は取り込めていません。

@@ -1,0 +1,8 @@
+{#- 写真の並び。呼び出し側で gallery（[{file, alt}]）を set してから include する -#}
+{%- if gallery and gallery.length %}
+<ul class="gallery">
+  {%- for g in gallery %}
+  <li><div class="photo has-img"><img src="{{ g.file }}" alt="{{ g.alt }}"></div></li>
+  {%- endfor %}
+</ul>
+{%- endif %}

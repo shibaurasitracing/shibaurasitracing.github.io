@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: リンク
+---
+<div class="container page">
+  <h2>リンク {% include "edit-tag.njk" %}</h2>
+  <p class="lead">この部に関係のある団体・個人の皆様のホームページです。</p>
+  {%- set gallery = photos.sections | sec("more") | where("alt", "コースを走るEKシビック") %}
+  {% include "gallery.njk" %}
+  {%- for g in links.groups %}
+  {%- if 'Googleフォト' not in g.title %}
+  <div class="links-group">
+    <p style="margin:36px 0 8px;font-weight:600;font-size:18px;letter-spacing:.06em">{{ g.title }}</p>
+    <ul class="links-list">
+      {%- for l in g.items %}
+      {%- if 'Googleフォト' not in l.name %}
+      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  {%- endfor %}
+
+  <h3>旧ホームページの更新履歴</h3>
+  <p class="note" style="margin-top:0">2017〜2019年に旧ホームページ（Wix）のトップに載っていたお知らせです。</p>
+  <dl class="facts">
+    {%- for n in news.items %}
+    <div><dt>{{ n.date }}</dt><dd>{{ n.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+  <p class="note" style="margin-top:28px">部員・OB専用ページ（Staff Only）は、旧ホームページ内のパスワード付きページです：<a href="https://sit-syabu.wixsite.com/home/ob" target="_blank" rel="noopener">旧ホームページ Staff Only</a></p>
+</div>

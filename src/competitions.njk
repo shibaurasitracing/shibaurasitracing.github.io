@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: 競技紹介
+---
+<div class="container page">
+  <h2>競技紹介 {% include "edit-tag.njk" %}</h2>
+  <p class="lead">当部が出場している競技の紹介です。</p>
+  {%- set gym = photos.sections | sec("competitions") %}
+  {%- for c in about.competitions %}
+  <h3>{{ c.name }}</h3>
+  <div class="lead">
+    {% if c.note %}<p class="note" style="margin-top:0">{{ c.note }}</p>{% endif %}
+    {{ c.text | markdown | safe }}
+  </div>
+  {%- set gallery = c.photos | default([]) %}
+  {% include "gallery.njk" %}
+  {%- endfor %}
+  <p class="note" style="margin-top:40px"><a href="{{ '/about/' | url }}">← 部についてへ</a> ／ <a href="{{ '/results/' | url }}">大会実績へ</a></p>
+</div>

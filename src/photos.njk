@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: 写真
+---
+<div class="container page">
+  <h2>写真 {% include "edit-tag.njk" %}</h2>
+  <p class="lead">旧ホームページに載っていた写真を、すべてここに集めています。合宿・イベントのアルバムは外部のGoogleフォトにあります。</p>
+
+  {%- for s in photos.sections %}
+  {%- if s.items.length %}
+  <h3>{{ s.title }}</h3>
+  {%- set gallery = s.items %}
+  {% include "gallery.njk" %}
+  {%- endif %}
+  {%- endfor %}
+
+  {%- set albums = links.groups | where("title", "活動の記録（旧ホームページ・外部サイト）") %}
+  {%- if albums.length %}
+  <h3>アルバム（Googleフォト）</h3>
+  <ul class="links-list">
+    {%- for l in albums[0].items %}
+    {%- if 'Googleフォト' in l.name %}
+    <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>

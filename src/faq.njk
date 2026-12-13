@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: よくある質問
+---
+<div class="container page">
+  <h2>よくあるご質問 {% include "edit-tag.njk" %}</h2>
+  <p class="lead">{{ faq.lead }}</p>
+  {%- set gallery = photos.sections | sec("garage") | where("alt", "ピットでEKシビックのタイヤを交換する部員") %}
+  {% include "gallery.njk" %}
+  <dl class="faq">
+    {%- for f in faq.items %}
+    <dt>{{ f.q }}</dt>
+    <dd>{{ f.a | markdown | safe }}</dd>
+    {%- endfor %}
+  </dl>
+  <p class="note" style="margin-top:40px"><a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/join/' | url }}">入部希望はこちら</a> ／ <a href="{{ '/contact/' | url }}">お問い合わせ</a></p>
+</div>

@@ -1,0 +1,54 @@
+---
+layout: base.njk
+pagination:
+  data: carPages
+  size: 1
+  alias: car
+permalink: "cars/{{ car.id }}/index.html"
+eleventyComputed:
+  title: "{{ car.name }}"
+---
+{%- set ci = car.id %}
+<div class="container page">
+  <p class="note" style="margin:0 0 18px"><a href="{{ '/cars/' | url }}">← 競技車両の一覧へ</a></p>
+  <h2>{% if car.maker %}<span class="maker" style="display:block;font-size:15px;margin-bottom:6px">{{ car.maker }}</span>{% endif %}{{ car.name }}</h2>
+  <dl class="facts" style="margin-top:0">
+    {%- if car.nickname %}<div><dt>愛称</dt><dd>{{ car.nickname }}</dd></div>{% endif %}
+    {%- if car.role %}<div><dt>用途</dt><dd>{{ car.role }}</dd></div>{% endif %}
+    {%- if car.period %}<div><dt>活躍時期</dt><dd>{{ car.period }}</dd></div>{% endif %}
+    {%- if car.end %}<div><dt>最後</dt><dd>{{ car.end }}</dd></div>{% endif %}
+  </dl>
+
+  <div class="car-hero">
+    {%- set ph_src = car.photo %}{% set ph_alt = (car.maker + " " + car.name) | trim %}{% set ph_tone = car.tone %}{% set ph_caption = "写真" %}
+    {% include "photo.njk" %}
+  </div>
+  {%- if car.photos and car.photos.length %}
+  {%- set gallery = [] %}
+  <ul class="gallery" style="margin-top:20px">
+    {%- for p in car.photos %}
+    <li><div class="photo has-img"><img src="{{ p }}" alt="{{ (car.maker + ' ' + car.name) | trim }}"></div></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if car.specs %}
+  <h3>スペック</h3>
+  <ul class="plain">{% for x in car.specs %}<li>{{ x }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {%- if car.history %}
+  <h3>車歴</h3>
+  <ul class="plain">{% for x in car.history %}<li>{{ x }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {%- if car.text %}
+  <h3>この車について</h3>
+  <div class="lead">{{ car.text | markdown | safe }}</div>
+  {%- endif %}
+  {%- if car.old %}
+  <h3>旧ホームページでの紹介</h3>
+  <p class="note" style="margin-top:0">{{ car.old.title }}／{{ car.old.kind }}</p>
+  {%- set ph_src = car.old.photo %}{% set ph_alt = car.old.title %}{% set ph_tone = "" %}{% set ph_caption = "写真" %}
+  <div class="car-old">{% include "photo.njk" %}</div>
+  <ul class="plain">{% for x in car.old.lines %}<li>{{ x }}</li>{% endfor %}</ul>
+  {%- endif %}
+</div>
