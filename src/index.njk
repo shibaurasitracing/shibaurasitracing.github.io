@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: ""
+---
+<div class="hero{% if home.hero.image %} has-img{% endif %}">
+  {%- if home.hero.image %}
+  <img src="{{ home.hero.image }}" alt="{{ home.hero.alt }}">
+  {%- elif dev %}
+  <span class="ph-note">ここにInstagram投稿「魂で走れ。」の元画像が入ります（home.yml の hero.image）</span>
+  {%- endif %}
+  <h1>{{ home.hero.catch }}</h1>
+  <div class="team"><b>{{ site.team }}</b><span>{{ site.team_en }}</span></div>
+</div>
+
+<div class="container page" style="padding-bottom:0">
+  {%- set pvId = site.embeds.pv_youtube_id %}
+  <div class="feed-row{% if not pvId and not dev %} single{% endif %}">
+    <div>
+      <h2 class="latin">Instagram</h2>
+      {%- if site.embeds.instagram_html %}
+      {{ site.embeds.instagram_html | safe }}
+      {%- elif dev %}
+      <div class="grid3">
+        <div class="photo warm">大会後の集合写真</div>
+        <div class="photo">表彰式</div>
+        <div class="photo dark">新入部員募集</div>
+        <div class="photo cool">走行会</div>
+        <div class="photo">整備</div>
+        <div class="photo warm">合宿</div>
+      </div>
+      {%- endif %}
+      <div class="foot"><a class="btn" href="{{ site.sns.instagram }}" target="_blank" rel="noopener">@sit_racing を見る <span class="chev">›</span></a></div>
+      {%- if dev and not site.embeds.instagram_html %}<p class="note" style="text-align:center">Beholdの埋め込みコードを site.yml の embeds.instagram_html に貼ると、最新投稿が自動表示されます。<span class="todo">未設定</span></p>{% endif %}
+    </div>
+    {%- if pvId or dev %}
+    <div>
+      <h2>紹介PV</h2>
+      {%- if pvId %}
+      <iframe class="pv-frame" src="https://www.youtube-nocookie.com/embed/{{ pvId | urlencode }}" title="紹介PV" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      {%- else %}
+      <div class="pv"><span class="play">▶</span><span>部のYouTube動画を埋め込みます（site.yml の embeds.pv_youtube_id）</span></div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+
+  {%- for b in home.blocks %}
+  {%- set ph_src = b.photo %}{% set ph_alt = b.caption %}{% set ph_tone = b.tone %}{% set ph_caption = b.caption %}
+  <div class="alt{% if loop.index0 % 2 == 1 %} rev{% endif %}">
+    <div class="txt">
+      <h2>{{ b.title }}</h2>
+      <p>{{ b.text | br | safe }}</p>
+      <a class="btn" href="{{ b.link | url }}">{{ b.button }} <span class="chev">›</span></a>
+    </div>
+    {% include "photo.njk" %}
+  </div>
+  {%- endfor %}
+</div>

@@ -1,0 +1,31 @@
+# 部員紹介（年度別）。管理画面「部員紹介」から編集できます。
+# 本人の同意（consent: true）がある人だけ公開サイトに出ます。載せるのはニックネーム・役職学年・愛車・担当・ひとこと・写真だけ。
+# 学籍番号・住所・個人SNS・ナンバープレートは載せないこと。
+note: 名前はニックネーム可です。写真と掲載内容は、本人の同意を得たものだけを載せています。
+years:
+  - year: "2026"
+    members:
+      - nickname: 例：シュウ
+        role: 主将・4年
+        car: 例：ホンダ シビック（EK9）
+        area: 例：足回り
+        comment: 例：全日本連覇します。
+        photo: ""
+        tone: dark
+        consent: false
+      - nickname: 例：タカ
+        role: 整備長・3年
+        car: 例：マツダ ロードスター（NA）
+        area: 例：エンジン
+        comment: 例：オイル交換なら任せて。
+        photo: ""
+        tone: warm
+        consent: false
+      - nickname: 例：ミナ
+        role: 渉外・2年
+        car: 例：なし（部車で練習中）
+        area: 例：SNS・広報
+        comment: 例：写真撮ってます！
+        photo: ""
+        tone: cool
+        consent: false

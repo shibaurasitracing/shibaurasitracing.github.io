@@ -1,0 +1,56 @@
+---
+layout: base.njk
+title: 部員・車両
+scripts:
+  - /assets/js/members.js
+---
+{%- set carList = cars.items | pub(dev) %}
+{%- set yearList = members.years | pubYears(dev) %}
+<div class="container page">
+  {%- if not carList.length and not yearList.length %}
+  <h2>部員・車両</h2>
+  <p class="lead">ただいま準備中です。</p>
+  {%- endif %}
+
+  {%- if carList.length %}
+  <h2>部の競技車両 {% include "edit-tag.njk" %}</h2>
+  <ul class="cars">
+    {%- for c in carList %}
+    {%- set ph_src = c.photo %}{% set ph_alt = c.maker + " " + c.name %}{% set ph_tone = c.tone %}{% set ph_caption = "写真" %}
+    <li>{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span>{% if dev and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}{% if dev and c | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- if cars.note %}<p class="note">{{ cars.note }}</p>{% endif %}
+  {%- endif %}
+
+  {%- if yearList.length %}
+  {% if carList.length %}<h3 style="margin-top:72px">部員紹介 {% include "edit-tag.njk" %}</h3>{% else %}<h2>部員紹介 {% include "edit-tag.njk" %}</h2>{% endif %}
+  {%- if yearList.length > 1 %}
+  <div class="year-tabs" role="group" aria-label="年度">
+    {%- for y in yearList %}
+    <button type="button" data-year="{{ y.year }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ y.year }}</button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- for y in yearList %}
+  <div class="year-panel" data-year="{{ y.year }}">
+    {%- if yearList.length > 1 %}<p class="year-heading">{{ y.year }}年度</p>{% endif %}
+    <ul class="members">
+      {%- for m in y.members %}
+      {%- set ph_src = m.photo %}{% set ph_alt = m.nickname %}{% set ph_tone = m.tone %}{% set ph_caption = "本人の写真（掲載同意者のみ）" %}
+      <li>
+        {% include "photo.njk" %}
+        <div class="who"><b>{{ m.nickname }}</b><small>{{ m.role }}</small>{% if dev and m | notPub %}<span class="todo">同意なし・公開サイトには出ません</span>{% endif %}</div>
+        <dl>
+          {%- if m.car %}<div><dt>愛車</dt><dd>{{ m.car }}</dd></div>{% endif %}
+          {%- if m.area %}<div><dt>担当</dt><dd>{{ m.area }}</dd></div>{% endif %}
+          {%- if m.comment %}<div><dt>ひとこと</dt><dd>{{ m.comment }}</dd></div>{% endif %}
+        </dl>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+  {%- if members.note %}<p class="note">{{ members.note }}</p>{% endif %}
+  {%- endif %}
+</div>

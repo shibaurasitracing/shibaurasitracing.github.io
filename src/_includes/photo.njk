@@ -1,0 +1,7 @@
+{#- 写真ボックス。呼び出し側で ph_src / ph_alt / ph_tone / ph_caption を set してから include する。
+    写真が未設定なら試作版と同じ色の箱（公開サイトでは文字なし、開発中だけ説明文つき） -#}
+{%- if ph_src -%}
+<div class="photo has-img {{ ph_tone }}"><img src="{{ ph_src }}" alt="{{ ph_alt }}"></div>
+{%- else -%}
+<div class="photo {{ ph_tone }}" aria-hidden="true">{% if dev %}{{ ph_caption }}{% endif %}</div>
+{%- endif -%}

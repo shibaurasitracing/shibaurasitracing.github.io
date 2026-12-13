@@ -1,0 +1,27 @@
+# サイト全体の設定。管理画面「サイト設定」から編集できます。
+name_ja: 芝浦工業大学体育会自動車部
+name_en: Shibaura Institute of Technology Automobile Club
+team: SCUDERIA S.I.T.
+team_en: SHIBAURA INSTITUTE OF TECHNOLOGY AUTOMOBILE CLUB
+description: 芝浦工業大学体育会自動車部（SIT-R／SCUDERIA S.I.T.）の公式サイト。2026年全日本学生ジムカーナ選手権大会で男子団体・男子個人優勝。部の紹介、大会実績、協賛のお願い、部員募集。
+# 公開URL（https:// から。末尾スラッシュなし）。決まったら入れる。sitemap.xml と OGP に使います
+url: ""
+# true の間は検索エンジンに載せません。公開の準備ができたら false にする
+noindex: true
+contact:
+  # 部の共有メールアドレス。未入力の間は、サイトにメールアドレスを表示しません
+  email: ""
+sns:
+  x: https://x.com/sit_r
+  instagram: https://www.instagram.com/sit_racing/
+  # 部のYouTubeチャンネルのURL。未入力ならフッターにアイコンを出しません
+  youtube: ""
+forms:
+  # Googleフォームの「送信者に表示されるリンク」。未入力の間は「準備中」と表示します
+  join_url: ""
+  sponsor_url: ""
+embeds:
+  # Behold の管理画面でコピーした埋め込みコードをそのまま貼る。未入力ならInstagram写真欄は出さず、リンクだけ表示
+  instagram_html: ""
+  # 紹介PVのYouTube動画ID（https://www.youtube.com/watch?v=【ここ】）。未入力ならPV欄は出しません
+  pv_youtube_id: ""

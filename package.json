@@ -1,0 +1,23 @@
+{
+  "name": "sit-r-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "芝浦工業大学体育会自動車部（SIT-R / SCUDERIA S.I.T.）公式サイト",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node scripts/check.mjs",
+    "check:images": "node scripts/check.mjs --images-only"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@sveltia/cms": "^5.6.4",
+    "js-yaml": "^5.5.1",
+    "markdown-it": "^15.0.3"
+  }
+}

@@ -1,0 +1,172 @@
+/* 山岳部サイトに合わせた、ライト固定のデザイン */
+:root{
+  color-scheme:light;
+  --bg:#F7F7F7; --paper:#FFFFFF; --ink:#1E1B2E; --ink-2:#4B4858; --line:#9A98A3; --line-soft:#D9D8DD;
+  --photo-a:#3B4252; --photo-b:#8C93A3;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --latin:"EB Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--serif);font-size:16px;line-height:2;letter-spacing:.06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ヘッダー */
+.site-header .in{max-width:1180px;margin-inline:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.logo{text-decoration:none;display:inline-block;line-height:1.15}
+.logo .ja{display:block;font-size:26px;font-weight:500;letter-spacing:.02em}
+.logo .en{display:block;font-family:var(--latin);font-size:12.5px;letter-spacing:0;border-top:1px solid var(--ink);padding-top:2px;margin-top:3px}
+.menu{display:flex;gap:6px 28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{font-size:16px;letter-spacing:.1em;text-underline-offset:5px}
+.menu a[aria-current="page"]{text-decoration-thickness:2px}
+
+/* ヒーロー */
+.hero{position:relative;height:clamp(320px,50vw,580px);overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 70%,rgba(255,255,255,.10),transparent 45%),
+    radial-gradient(circle at 72% 40%,rgba(140,150,170,.35),transparent 30%),
+    linear-gradient(160deg,#0F1117 0%,#262A33 55%,#3E424C 100%)}
+.hero h1{position:absolute;right:clamp(28px,10vw,140px);top:clamp(24px,5vw,56px);margin:0;writing-mode:vertical-rl;color:#fff;font-weight:600;font-size:clamp(34px,5.4vw,64px);letter-spacing:.3em;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero .team{position:absolute;left:clamp(20px,5vw,60px);bottom:clamp(20px,4vw,44px);color:#fff}
+.hero .team b{display:block;font-family:var(--latin);font-style:italic;font-weight:500;font-size:clamp(26px,4.4vw,52px);letter-spacing:.06em;line-height:1.1}
+.hero .team span{display:block;font-family:var(--latin);font-size:clamp(10px,1.2vw,13px);letter-spacing:.18em;opacity:.85}
+.hero .ph-note{position:absolute;left:clamp(20px,5vw,60px);top:14px;font-size:12px;color:rgba(255,255,255,.7);letter-spacing:.04em}
+
+/* 共通 */
+.container{max-width:1080px;margin-inline:auto;padding-inline:20px}
+.page{padding-block:72px 40px}
+h2{font-weight:500;font-size:clamp(28px,3.4vw,36px);letter-spacing:.08em;line-height:1.4;margin:0 0 28px}
+h2.latin{font-family:var(--latin);font-weight:400;letter-spacing:0}
+h3{font-weight:600;font-size:20px;letter-spacing:.1em;margin:52px 0 18px}
+p{margin:0 0 1em}
+.lead{max-width:40em}
+.catch{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:.12em;line-height:1.7;margin:0 0 28px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;min-width:150px;justify-content:center;padding:6px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:15px;letter-spacing:.14em;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
+.btn .chev{font-size:12px}
+.note{font-size:13px;color:var(--ink-2);margin-top:18px}
+.todo{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.02em;line-height:1.6;color:#9A3412;background:#FFF1E6;border:1px dashed #C2410C;padding:0 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.edit{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;line-height:1.6;color:#1D4ED8;background:#EEF3FF;border:1px solid #93B4F5;padding:0 6px;margin-left:8px;vertical-align:4px;white-space:nowrap;letter-spacing:.02em}
+
+/* 写真プレースホルダー */
+.photo{position:relative;aspect-ratio:4/3;max-width:100%;background:linear-gradient(160deg,var(--photo-a),var(--photo-b));display:flex;align-items:flex-end;padding:10px 12px;color:rgba(255,255,255,.9);font-size:12px;letter-spacing:.04em;line-height:1.5}
+.photo.warm{background:linear-gradient(160deg,#4A4E5C,#B59373)}
+.photo.cool{background:linear-gradient(160deg,#2F4A5E,#9FB3C2)}
+.photo.dark{background:linear-gradient(160deg,#1F2430,#6A7080)}
+
+/* フィード＋PV */
+.feed-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-block:0 40px}
+.feed-row h2{text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid3 .photo{aspect-ratio:1;font-size:11px}
+.pv{aspect-ratio:16/9;max-width:100%;background:#1F2430;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px}
+.pv .play{width:58px;height:58px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;font-size:18px;padding-left:4px}
+.feed-row .foot{text-align:center;margin-top:22px}
+
+/* 交互ブロック */
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:56px}
+.alt .txt{display:flex;flex-direction:column}
+.alt .txt .btn{align-self:center;margin-top:28px}
+.alt.rev .photo{order:-1}
+.alt p{font-size:15.5px;line-height:2.2}
+
+/* 表・一覧 */
+.facts{margin:32px 0 0;max-width:720px}
+.facts div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line-soft)}
+.facts div:first-child{border-top:1px solid var(--line-soft)}
+.facts dt{color:var(--ink-2)}
+.facts dd{margin:0}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line-soft);font-weight:400}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+td.y{font-family:var(--latin);font-size:17px;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;max-width:760px}
+.list li{padding-block:16px;border-bottom:1px solid var(--line-soft)}
+.list li:first-child{border-top:1px solid var(--line-soft)}
+.list b{font-weight:600;display:block}
+.list span{font-size:14.5px;color:var(--ink-2)}
+
+/* 車両・部員 */
+.cars,.members{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 22px;list-style:none;margin:0;padding:0}
+.cars li,.members li{display:grid;gap:6px;align-content:start}
+.cars .name{font-size:17px}
+.maker{font-family:var(--latin);font-size:14px;color:var(--ink-2);letter-spacing:.04em}
+.members .photo{aspect-ratio:1}
+.members .who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.members .who b{font-size:18px;font-weight:600}
+.members .who small{font-size:13px;color:var(--ink-2)}
+.members dl{margin:0;font-size:14px;line-height:1.9}
+.members dl div{display:grid;grid-template-columns:4.5em 1fr;gap:8px}
+.members dt{color:var(--ink-2)}
+.members dd{margin:0}
+.year-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.year-tabs button{font-family:var(--latin);font-size:16px;background:transparent;border:1px solid var(--line-soft);color:var(--ink-2);padding:2px 14px;cursor:pointer}
+.year-tabs button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+
+/* 協賛 */
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 0}
+.kv div{padding:22px 18px;border-left:1px solid var(--line-soft)}
+.kv div:first-child{border-left:0}
+.kv b{display:block;font-size:26px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.kv span{font-size:13px;color:var(--ink-2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--paper);border:1px solid var(--line-soft);padding:24px 22px;display:grid;gap:8px;align-content:start}
+.plan h4{margin:0;font-size:18px;font-weight:600;letter-spacing:.1em}
+.plan .price{font-family:var(--latin);font-size:15px;color:var(--ink-2)}
+.plan ul{margin:6px 0 0;padding-left:1.1em;font-size:14.5px;line-height:1.9}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px;font-size:14.5px;line-height:1.9}
+.steps li::before{content:"STEP " counter(s);display:block;font-family:var(--latin);font-size:13px;letter-spacing:.14em;color:var(--ink-2)}
+.steps b{display:block;font-size:16px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.logos div{aspect-ratio:3/1.4;border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--ink-2)}
+
+/* フォーム */
+.form{background:var(--paper);border:1px solid var(--line-soft);padding:clamp(20px,4vw,40px);display:grid;gap:22px;max-width:760px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-size:15px;font-weight:600}
+.field .req{font-family:system-ui,sans-serif;font-size:11px;color:#fff;background:var(--ink);padding:0 6px;margin-left:8px;vertical-align:2px;font-weight:400}
+.field .hint{font-size:13px;color:var(--ink-2);font-weight:400}
+.field input[type=text],.field input[type=email],.field select,.field textarea{font:inherit;font-size:15px;letter-spacing:.02em;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%;border-radius:0}
+.field textarea{min-height:110px;resize:vertical}
+fieldset.field{border:0;padding:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.checks label{font-weight:400;display:inline-flex;gap:6px;align-items:center}
+.form .privacy{font-size:13px;color:var(--ink-2);line-height:1.9;border-top:1px solid var(--line-soft);padding-top:16px}
+.form .done{font-size:15px;padding:12px 14px;border:1px solid var(--ink);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* フッター */
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:28px 22px}
+footer .in{max-width:1180px;margin-inline:auto;padding-inline:20px;display:grid;justify-items:center;gap:14px}
+footer .logo .ja{font-size:18px}
+footer .logo .en{font-size:9.5px}
+.icons{display:flex;gap:22px;align-items:center}
+.icons a{display:grid;place-items:center;width:28px;height:28px}
+.icons svg{width:22px;height:22px;fill:var(--ink)}
+.copy{font-size:11px;color:var(--ink-2);justify-self:end;letter-spacing:.04em}
+
+@media (max-width:860px){
+  .feed-row,.alt{grid-template-columns:1fr;gap:28px}
+  .alt.rev .photo{order:0}
+  .alt{padding-block:36px}
+  .cars,.members,.plans{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .logo .ja{font-size:21px}
+  .menu{gap:4px 16px}
+  .menu a{font-size:14px;letter-spacing:.06em}
+  .cars,.members,.plans,.steps,.two{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .kv div{border-left:0;border-top:1px solid var(--line-soft)}
+  .kv div:first-child{border-top:0}
+  .facts div{grid-template-columns:1fr;gap:2px}
+  .copy{justify-self:center}
+}

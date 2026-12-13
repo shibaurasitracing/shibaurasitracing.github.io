@@ -1,0 +1,73 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { load as loadYaml } from "js-yaml";
+import markdownIt from "markdown-it";
+import eleventyImage, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+
+// GitHub Pages のプロジェクトサイト（https://org.github.io/repo/）では PATH_PREFIX=/repo/ を渡す。
+// 独自ドメインやローカルでは未指定（"/"）でよい。
+const pathPrefix = process.env.PATH_PREFIX || "/";
+const md = markdownIt({ html: false, breaks: true, linkify: true });
+
+export default function (eleventyConfig) {
+  // 編集用データは YAML（管理画面もこの形式で保存する）
+  eleventyConfig.addDataExtension("yml,yaml", (contents) => loadYaml(contents));
+
+  // 開発モード（npm run dev）だけ「要確認」「管理画面で編集可」タグや下書きを表示する。
+  // npm run build（公開用）では出さない。
+  eleventyConfig.addGlobalData("dev", () => process.env.ELEVENTY_RUN_MODE !== "build");
+
+  // 本番では下書き(draft)と掲載同意のない(consent: false)項目を除く
+  eleventyConfig.addFilter("pub", (items, dev) =>
+    (items || []).filter((it) => dev || (!it.draft && it.consent !== false))
+  );
+  eleventyConfig.addFilter("notPub", (it) => Boolean(it && (it.draft || it.consent === false)));
+  // 年度ごとの部員のうち、公開できるものがある年度だけ返す
+  eleventyConfig.addFilter("pubYears", (years, dev) =>
+    (years || [])
+      .map((y) => ({ year: y.year, members: (y.members || []).filter((m) => dev || (!m.draft && m.consent === true)) }))
+      .filter((y) => y.members.length)
+  );
+  eleventyConfig.addFilter("markdown", (s) => md.render(String(s || "")));
+  // 改行だけを <br> にする（HTMLはエスケープ）。{{ x | br | safe }} で使う
+  eleventyConfig.addFilter("br", (s) =>
+    String(s || "").trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
+  );
+
+  // 画像：<img src="/assets/uploads/xxx.jpg"> と書くだけで、公開時に WebP・長辺1600px以下に変換される
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp"],
+    widths: [800, 1600],
+    urlPath: pathPrefix.replace(/\/?$/, "/") + "assets/img/",
+    outputDir: "_site/assets/img/",
+    failOnError: true,
+    htmlOptions: {
+      imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 860px) 100vw, 1080px" },
+    },
+  });
+
+  eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
+  eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/@sveltia/cms/dist": "admin/cms" });
+
+  // 管理画面(Sveltia CMS)の配信物から、使わない sourcemap と ES module 版を取り除く（約34MB→約5MB）
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const root = path.join(dir.output, "admin", "cms");
+    const walk = async (d) => {
+      for (const e of await fs.readdir(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) await walk(p);
+        else if (e.name.endsWith(".map") || e.name.endsWith(".mjs")) await fs.rm(p);
+      }
+    };
+    await walk(root).catch(() => {});
+  });
+
+  return {
+    dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
+    pathPrefix,
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}

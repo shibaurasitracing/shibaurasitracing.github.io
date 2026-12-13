@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: 大会実績
+---
+<div class="container page">
+  <h2>大会実績 {% if dev %}<span class="edit">管理画面で編集可・Instagramから自動追加</span>{% endif %}</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>年度</th><th>大会</th><th>部門</th><th>結果</th></tr></thead>
+      <tbody>
+        {%- for r in results.items | pub(dev) %}
+        <tr><td class="y">{{ r.year }}</td><td>{{ r.event }}</td><td>{{ r.category }}</td><td>{{ r.result }}{% if dev and r.todo %}<span class="todo">{{ r.todo }}</span>{% endif %}{% if dev and r | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  {%- if results.note %}
+  <p class="note">{{ results.note }}</p>
+  {%- endif %}
+</div>

@@ -1,0 +1,36 @@
+# 大会実績。管理画面「大会実績」から編集できます（新しいものを上に）。
+# draft: true の行は公開サイトに出ません（確認がとれたら外す）。
+note: 2020〜2025年の結果は、Xのアーカイブから追加します。
+items:
+  - year: "2026"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子団体
+    result: 優勝
+    source: manual
+  - year: "2026"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 男子個人
+    result: 1位 神永、4位 保坂、6位 高橋
+    source: manual
+  - year: "20XX"
+    event: 全関東学生ジムカーナ選手権大会
+    category: ""
+    result: 優勝
+    draft: true
+    todo: 年度と団体/個人を確認
+    source: manual
+  - year: "2019"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 個人
+    result: 優勝
+    source: manual
+  - year: "2019"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 団体
+    result: 準優勝
+    source: manual
+  - year: "2019"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 優勝
+    source: manual

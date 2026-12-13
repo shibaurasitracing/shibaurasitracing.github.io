@@ -1,0 +1,10 @@
+node_modules/
+_site/
+_inbox/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+_site_prod/
+.cache/
+.claude/

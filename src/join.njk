@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: 入部希望
+---
+<div class="container page">
+  <h2>入部希望 {% include "edit-tag.njk" %}</h2>
+  <div class="lead">
+    <p>{{ join.lead }}</p>
+  </div>
+  <div class="form">
+    {%- if site.forms.join_url %}
+    <div class="actions"><a class="btn fill" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">入部希望フォームを開く <span class="chev">›</span></a></div>
+    {%- else %}
+    <p>入部希望フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if dev %}<span class="todo">site.yml の forms.join_url にGoogleフォームのURLを設定</span>{% endif %}</p>
+    {%- endif %}
+    <p class="privacy">{{ join.privacy }}</p>
+  </div>
+</div>

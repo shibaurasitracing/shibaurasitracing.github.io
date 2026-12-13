@@ -1,0 +1,22 @@
+# 部の競技車両。管理画面「競技車両」から編集できます。
+# 下の3台は旧ホームページ（2019年時点）の内容のため draft（公開サイトには出ません）。現在の車両に差し替えたら draft を外す。
+note: ""
+items:
+  - maker: Honda
+    name: インテグラ
+    photo: ""
+    tone: ""
+    draft: true
+    todo: 2019年時点の情報。現在の車両に更新
+  - maker: Suzuki
+    name: スイフトスポーツ（2台）
+    photo: ""
+    tone: cool
+    draft: true
+    todo: 2019年時点の情報。現在の車両に更新
+  - maker: Toyota
+    name: ヴィッツ
+    photo: ""
+    tone: warm
+    draft: true
+    todo: 2019年時点の情報。現在の車両に更新

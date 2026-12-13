@@ -1,0 +1,59 @@
+---
+layout: base.njk
+title: 協賛のお願い
+---
+<div class="container page">
+  <h2>協賛のお願い {% include "edit-tag.njk" %}</h2>
+  <div class="lead">
+    {{ sponsors.greeting | markdown | safe }}
+  </div>
+
+  <h3>活動の規模</h3>
+  <div class="kv">
+    {%- for s in sponsors.stats %}
+    {%- if s.value or dev %}
+    <div><b>{% if s.value %}{{ s.value }}{% else %}<span class="todo" style="margin:0">{{ s.todo or "数値" }}</span>{% endif %}</b><span>{{ s.label }}</span></div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
+  <h3>協賛の形</h3>
+  <div class="plans">
+    {%- for p in sponsors.plans %}
+    <div class="plan"><h4>{{ p.title }}</h4><span class="price">{{ p.price }}{% if dev and p.todo %}<span class="todo">{{ p.todo }}</span>{% endif %}</span>
+      <ul>{% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    </div>
+    {%- endfor %}
+  </div>
+
+  <h3>お申し込みの流れ</h3>
+  <ol class="steps">
+    {%- for st in sponsors.steps %}
+    <li><b>{{ st.title }}</b>{{ st.text }}</li>
+    {%- endfor %}
+  </ol>
+
+  {%- if sponsors.logos.length or dev %}
+  <h3>協賛企業・団体</h3>
+  <div class="logos">
+    {%- if sponsors.logos.length %}
+    {%- for l in sponsors.logos %}
+    {%- if l.url %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% if l.image %}<img src="{{ l.image }}" alt="{{ l.name }}">{% else %}<span class="name">{{ l.name }}</span>{% endif %}</a>
+    {%- else %}<a>{% if l.image %}<img src="{{ l.image }}" alt="{{ l.name }}">{% else %}<span class="name">{{ l.name }}</span>{% endif %}</a>{% endif %}
+    {%- endfor %}
+    {%- else %}
+    <div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  <h3 id="sponsor-form">協賛のお問い合わせ</h3>
+  <div class="form">
+    {%- if site.forms.sponsor_url %}
+    <p>協賛のご相談・お問い合わせは、下記のフォームからお送りください。</p>
+    <div class="actions"><a class="btn fill" href="{{ site.forms.sponsor_url }}" target="_blank" rel="noopener">お問い合わせフォームを開く <span class="chev">›</span></a></div>
+    {%- else %}
+    <p>お問い合わせフォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if dev %}<span class="todo">site.yml の forms.sponsor_url にGoogleフォームのURLを設定</span>{% endif %}</p>
+    {%- endif %}
+  </div>
+</div>

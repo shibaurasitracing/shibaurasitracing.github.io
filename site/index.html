@@ -1,0 +1,488 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SIT-R 芝浦工業大学体育会自動車部</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:wght@400;500&display=swap">
+<style>
+/* 山岳部サイトに合わせた、ライト固定のデザイン */
+:root{
+  color-scheme:light;
+  --bg:#F7F7F7; --paper:#FFFFFF; --ink:#1E1B2E; --ink-2:#4B4858; --line:#9A98A3; --line-soft:#D9D8DD;
+  --photo-a:#3B4252; --photo-b:#8C93A3;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --latin:"EB Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--serif);font-size:16px;line-height:2;letter-spacing:.06em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ヘッダー */
+.site-header .in{max-width:1180px;margin-inline:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.logo{text-decoration:none;display:inline-block;line-height:1.15}
+.logo .ja{display:block;font-size:26px;font-weight:500;letter-spacing:.02em}
+.logo .en{display:block;font-family:var(--latin);font-size:12.5px;letter-spacing:0;border-top:1px solid var(--ink);padding-top:2px;margin-top:3px}
+.menu{display:flex;gap:6px 28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{font-size:16px;letter-spacing:.1em;text-underline-offset:5px}
+.menu a[aria-current="page"]{text-decoration-thickness:2px}
+
+/* ヒーロー */
+.hero{position:relative;height:clamp(320px,50vw,580px);overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 70%,rgba(255,255,255,.10),transparent 45%),
+    radial-gradient(circle at 72% 40%,rgba(140,150,170,.35),transparent 30%),
+    linear-gradient(160deg,#0F1117 0%,#262A33 55%,#3E424C 100%)}
+.hero h1{position:absolute;right:clamp(28px,10vw,140px);top:clamp(24px,5vw,56px);margin:0;writing-mode:vertical-rl;color:#fff;font-weight:600;font-size:clamp(34px,5.4vw,64px);letter-spacing:.3em;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero .team{position:absolute;left:clamp(20px,5vw,60px);bottom:clamp(20px,4vw,44px);color:#fff}
+.hero .team b{display:block;font-family:var(--latin);font-style:italic;font-weight:500;font-size:clamp(26px,4.4vw,52px);letter-spacing:.06em;line-height:1.1}
+.hero .team span{display:block;font-family:var(--latin);font-size:clamp(10px,1.2vw,13px);letter-spacing:.18em;opacity:.85}
+.hero .ph-note{position:absolute;left:clamp(20px,5vw,60px);top:14px;font-size:12px;color:rgba(255,255,255,.7);letter-spacing:.04em}
+
+/* 共通 */
+.container{max-width:1080px;margin-inline:auto;padding-inline:20px}
+.page{padding-block:72px 40px}
+h2{font-weight:500;font-size:clamp(28px,3.4vw,36px);letter-spacing:.08em;line-height:1.4;margin:0 0 28px}
+h2.latin{font-family:var(--latin);font-weight:400;letter-spacing:0}
+h3{font-weight:600;font-size:20px;letter-spacing:.1em;margin:52px 0 18px}
+p{margin:0 0 1em}
+.lead{max-width:40em}
+.catch{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:.12em;line-height:1.7;margin:0 0 28px;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;min-width:150px;justify-content:center;padding:6px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:15px;letter-spacing:.14em;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
+.btn .chev{font-size:12px}
+.note{font-size:13px;color:var(--ink-2);margin-top:18px}
+.todo{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.02em;line-height:1.6;color:#9A3412;background:#FFF1E6;border:1px dashed #C2410C;padding:0 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.edit{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;line-height:1.6;color:#1D4ED8;background:#EEF3FF;border:1px solid #93B4F5;padding:0 6px;margin-left:8px;vertical-align:4px;white-space:nowrap;letter-spacing:.02em}
+
+/* 写真プレースホルダー */
+.photo{position:relative;aspect-ratio:4/3;max-width:100%;background:linear-gradient(160deg,var(--photo-a),var(--photo-b));display:flex;align-items:flex-end;padding:10px 12px;color:rgba(255,255,255,.9);font-size:12px;letter-spacing:.04em;line-height:1.5}
+.photo.warm{background:linear-gradient(160deg,#4A4E5C,#B59373)}
+.photo.cool{background:linear-gradient(160deg,#2F4A5E,#9FB3C2)}
+.photo.dark{background:linear-gradient(160deg,#1F2430,#6A7080)}
+
+/* フィード＋PV */
+.feed-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-block:0 40px}
+.feed-row h2{text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid3 .photo{aspect-ratio:1;font-size:11px}
+.pv{aspect-ratio:16/9;max-width:100%;background:#1F2430;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px}
+.pv .play{width:58px;height:58px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;font-size:18px;padding-left:4px}
+.feed-row .foot{text-align:center;margin-top:22px}
+
+/* 交互ブロック */
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:56px}
+.alt .txt{display:flex;flex-direction:column}
+.alt .txt .btn{align-self:center;margin-top:28px}
+.alt.rev .photo{order:-1}
+.alt p{font-size:15.5px;line-height:2.2}
+
+/* 表・一覧 */
+.facts{margin:32px 0 0;max-width:720px}
+.facts div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line-soft)}
+.facts div:first-child{border-top:1px solid var(--line-soft)}
+.facts dt{color:var(--ink-2)}
+.facts dd{margin:0}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line-soft);font-weight:400}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+td.y{font-family:var(--latin);font-size:17px;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;max-width:760px}
+.list li{padding-block:16px;border-bottom:1px solid var(--line-soft)}
+.list li:first-child{border-top:1px solid var(--line-soft)}
+.list b{font-weight:600;display:block}
+.list span{font-size:14.5px;color:var(--ink-2)}
+
+/* 車両・部員 */
+.cars,.members{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 22px;list-style:none;margin:0;padding:0}
+.cars li,.members li{display:grid;gap:6px;align-content:start}
+.cars .name{font-size:17px}
+.maker{font-family:var(--latin);font-size:14px;color:var(--ink-2);letter-spacing:.04em}
+.members .photo{aspect-ratio:1}
+.members .who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.members .who b{font-size:18px;font-weight:600}
+.members .who small{font-size:13px;color:var(--ink-2)}
+.members dl{margin:0;font-size:14px;line-height:1.9}
+.members dl div{display:grid;grid-template-columns:4.5em 1fr;gap:8px}
+.members dt{color:var(--ink-2)}
+.members dd{margin:0}
+.year-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.year-tabs button{font-family:var(--latin);font-size:16px;background:transparent;border:1px solid var(--line-soft);color:var(--ink-2);padding:2px 14px;cursor:pointer}
+.year-tabs button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+
+/* 協賛 */
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 0}
+.kv div{padding:22px 18px;border-left:1px solid var(--line-soft)}
+.kv div:first-child{border-left:0}
+.kv b{display:block;font-size:26px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.kv span{font-size:13px;color:var(--ink-2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--paper);border:1px solid var(--line-soft);padding:24px 22px;display:grid;gap:8px;align-content:start}
+.plan h4{margin:0;font-size:18px;font-weight:600;letter-spacing:.1em}
+.plan .price{font-family:var(--latin);font-size:15px;color:var(--ink-2)}
+.plan ul{margin:6px 0 0;padding-left:1.1em;font-size:14.5px;line-height:1.9}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px;font-size:14.5px;line-height:1.9}
+.steps li::before{content:"STEP " counter(s);display:block;font-family:var(--latin);font-size:13px;letter-spacing:.14em;color:var(--ink-2)}
+.steps b{display:block;font-size:16px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.logos div{aspect-ratio:3/1.4;border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--ink-2)}
+
+/* フォーム */
+.form{background:var(--paper);border:1px solid var(--line-soft);padding:clamp(20px,4vw,40px);display:grid;gap:22px;max-width:760px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-size:15px;font-weight:600}
+.field .req{font-family:system-ui,sans-serif;font-size:11px;color:#fff;background:var(--ink);padding:0 6px;margin-left:8px;vertical-align:2px;font-weight:400}
+.field .hint{font-size:13px;color:var(--ink-2);font-weight:400}
+.field input[type=text],.field input[type=email],.field select,.field textarea{font:inherit;font-size:15px;letter-spacing:.02em;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%;border-radius:0}
+.field textarea{min-height:110px;resize:vertical}
+fieldset.field{border:0;padding:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.checks label{font-weight:400;display:inline-flex;gap:6px;align-items:center}
+.form .privacy{font-size:13px;color:var(--ink-2);line-height:1.9;border-top:1px solid var(--line-soft);padding-top:16px}
+.form .done{font-size:15px;padding:12px 14px;border:1px solid var(--ink);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* フッター */
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:28px 22px}
+footer .in{max-width:1180px;margin-inline:auto;padding-inline:20px;display:grid;justify-items:center;gap:14px}
+footer .logo .ja{font-size:18px}
+footer .logo .en{font-size:9.5px}
+.icons{display:flex;gap:22px;align-items:center}
+.icons a{display:grid;place-items:center;width:28px;height:28px}
+.icons svg{width:22px;height:22px;fill:var(--ink)}
+.copy{font-size:11px;color:var(--ink-2);justify-self:end;letter-spacing:.04em}
+
+@media (max-width:860px){
+  .feed-row,.alt{grid-template-columns:1fr;gap:28px}
+  .alt.rev .photo{order:0}
+  .alt{padding-block:36px}
+  .cars,.members,.plans{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .logo .ja{font-size:21px}
+  .menu{gap:4px 16px}
+  .menu a{font-size:14px;letter-spacing:.06em}
+  .cars,.members,.plans,.steps,.two{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .kv div{border-left:0;border-top:1px solid var(--line-soft)}
+  .kv div:first-child{border-top:0}
+  .facts div{grid-template-columns:1fr;gap:2px}
+  .copy{justify-self:center}
+}
+</style>
+
+<header class="site-header">
+  <div class="in">
+    <a class="logo" href="#home"><span class="ja">芝浦工業大学体育会自動車部</span><span class="en">Shibaura Institute of Technology Automobile Club</span></a>
+    <nav aria-label="メインメニュー">
+      <ul class="menu">
+        <li><a href="#home" data-p="home">ホーム</a></li>
+        <li><a href="#about" data-p="about">部について</a></li>
+        <li><a href="#results" data-p="results">大会実績</a></li>
+        <li><a href="#members" data-p="members">部員・車両</a></li>
+        <li><a href="#support" data-p="support">協賛のお願い</a></li>
+        <li><a href="#join" data-p="join">入部希望</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ホーム -->
+  <div data-page="home">
+    <div class="hero" role="img" aria-label="トップ写真：コックピットの選手と「魂で走れ。」の文字">
+      <span class="ph-note">ここにInstagram投稿「魂で走れ。」の元画像が入ります</span>
+      <h1>魂で走れ。</h1>
+      <div class="team"><b>SCUDERIA S.I.T.</b><span>SHIBAURA INSTITUTE OF TECHNOLOGY AUTOMOBILE CLUB</span></div>
+    </div>
+
+    <div class="container page" style="padding-bottom:0">
+      <div class="feed-row">
+        <div>
+          <h2 class="latin">Instagram</h2>
+          <div class="grid3">
+            <div class="photo warm">大会後の集合写真</div>
+            <div class="photo">表彰式</div>
+            <div class="photo dark">新入部員募集</div>
+            <div class="photo cool">走行会</div>
+            <div class="photo">整備</div>
+            <div class="photo warm">合宿</div>
+          </div>
+          <div class="foot"><a class="btn" href="https://www.instagram.com/sit_racing/" target="_blank" rel="noopener">@sit_racing を見る <span class="chev">›</span></a></div>
+          <p class="note" style="text-align:center">本番ではBeholdで最新投稿が自動表示されます。</p>
+        </div>
+        <div>
+          <h2>紹介PV</h2>
+          <div class="pv"><span class="play">▶</span><span>部のYouTube動画を埋め込みます</span></div>
+        </div>
+      </div>
+
+      <div class="alt">
+        <div class="txt">
+          <h2>部について</h2>
+          <p>走りも、車も、自分たちの手で。<br>パイロンだけのコースに、0.01秒を刻む。<br>毎週水曜の放課後はガレージで整備、<br>週末はジムカーナの走行会と大会へ。</p>
+          <a class="btn" href="#about">詳細 <span class="chev">›</span></a>
+        </div>
+        <div class="photo cool">写真：ガレージでの整備</div>
+      </div>
+
+      <div class="alt rev">
+        <div class="txt">
+          <h2>大会実績</h2>
+          <p>2026年 全日本学生ジムカーナ選手権大会<br>男子団体 優勝、男子個人 優勝。<br>旧規定の車両で臨んだ最後の全日本で、<br>日本一を掴みました。</p>
+          <a class="btn" href="#results">詳細 <span class="chev">›</span></a>
+        </div>
+        <div class="photo warm">写真：表彰式</div>
+      </div>
+
+      <div class="alt">
+        <div class="txt">
+          <h2>協賛のお願い</h2>
+          <p>学連の規定改定に伴い、競技車両の刷新が必要です。<br>次の日本一に向けて、<br>私たちの挑戦を支えてくださる<br>企業・団体の皆さまを募集しています。</p>
+          <a class="btn" href="#support">詳細 <span class="chev">›</span></a>
+        </div>
+        <div class="photo dark">写真：部の競技車両</div>
+      </div>
+
+      <div class="alt rev">
+        <div class="txt">
+          <h2>部員募集</h2>
+          <p>部員の多くは、大学で免許を取ってから始めています。<br>運転も整備も、先輩が一から教えます。<br>写真・動画・デザインが得意な人も大歓迎。<br>一緒に日本一を目指しませんか。</p>
+          <a class="btn" href="#join">入部希望はこちら <span class="chev">›</span></a>
+        </div>
+        <div class="photo">写真：部員の集合写真</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 部について -->
+  <div data-page="about" hidden>
+    <div class="container page">
+      <h2>部について <span class="edit">管理画面で編集可</span></h2>
+      <p class="catch">走りも、車も、自分たちの手で。</p>
+      <div class="lead">
+        <p>ジムカーナは、舗装路にパイロンで組まれたコースを1台ずつ走り、タイムを競うモータースポーツです。ライバルと並んで走ることはありません。向き合うのはコースと、自分の運転だけです。</p>
+        <p>学生の大会では、出場者が同じ部の車両を乗り継いで走ります。車の性能で差はつきません。勝敗を分けるのは、ドライバーの腕と、その一台を限界まで仕上げる整備の力です。だから私たちは、エンジンオイル1本の交換から足回りのセッティングまで、すべて部員の手で行います。</p>
+        <p>部員の多くは、大学に入ってから免許を取った初心者です。それでも、先輩から後輩へ受け継がれてきた技術と練習の積み重ねで、2026年には全日本の頂点に立ちました。</p>
+      </div>
+      <dl class="facts">
+        <div><dt>チーム名</dt><dd>SCUDERIA S.I.T.（SIT-R）</dd></div>
+        <div><dt>所属</dt><dd>全日本学生自動車連盟 関東支部</dd></div>
+        <div><dt>主な大会</dt><dd>全関東学生ジムカーナ選手権大会、全日本学生ジムカーナ選手権大会</dd></div>
+        <div><dt>活動日</dt><dd>毎週水曜日の放課後（ガレージ）、週末は走行会・大会</dd></div>
+        <div><dt>部員数</dt><dd>数年前の約4倍に増えました<span class="todo">現在の人数</span></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- 大会実績 -->
+  <div data-page="results" hidden>
+    <div class="container page">
+      <h2>大会実績 <span class="edit">管理画面で編集可・Instagramから自動追加</span></h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>年度</th><th>大会</th><th>部門</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td class="y">2026</td><td>全日本学生ジムカーナ選手権大会</td><td>男子団体</td><td>優勝</td></tr>
+            <tr><td class="y">2026</td><td>全日本学生ジムカーナ選手権大会</td><td>男子個人</td><td>1位 神永、4位 保坂、6位 高橋</td></tr>
+            <tr><td class="y">20XX</td><td>全関東学生ジムカーナ選手権大会</td><td><span class="todo">団体/個人</span></td><td>優勝</td></tr>
+            <tr><td class="y">2019</td><td>全日本学生ジムカーナ選手権大会</td><td>個人</td><td>優勝</td></tr>
+            <tr><td class="y">2019</td><td>全日本学生ジムカーナ選手権大会</td><td>団体</td><td>準優勝</td></tr>
+            <tr><td class="y">2019</td><td>全関東学生ジムカーナ選手権大会</td><td>団体</td><td>優勝</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">2020〜2025年の結果は、Xのアーカイブから追加します。</p>
+    </div>
+  </div>
+
+  <!-- 部員・車両 -->
+  <div data-page="members" hidden>
+    <div class="container page">
+      <h2>部の競技車両 <span class="edit">管理画面で編集可</span></h2>
+      <ul class="cars">
+        <li><div class="photo">写真</div><span class="maker">Honda</span><span class="name">インテグラ</span></li>
+        <li><div class="photo cool">写真</div><span class="maker">Suzuki</span><span class="name">スイフトスポーツ（2台）</span></li>
+        <li><div class="photo warm">写真</div><span class="maker">Toyota</span><span class="name">ヴィッツ</span></li>
+      </ul>
+      <p class="note">旧ホームページ（2019年時点）の内容です。現在の車両に差し替えてください。<span class="todo">要更新</span></p>
+
+      <h3 style="margin-top:72px">部員紹介 <span class="edit">管理画面で編集可</span></h3>
+      <div class="year-tabs" role="group" aria-label="年度">
+        <button type="button" aria-pressed="true">2026</button>
+        <button type="button" aria-pressed="false">2025</button>
+        <button type="button" aria-pressed="false">2024</button>
+      </div>
+      <ul class="members">
+        <li>
+          <div class="photo dark">本人の写真（掲載同意者のみ）</div>
+          <div class="who"><b>例：シュウ</b><small>主将・4年</small></div>
+          <dl>
+            <div><dt>愛車</dt><dd>例：ホンダ シビック（EK9）</dd></div>
+            <div><dt>担当</dt><dd>例：足回り</dd></div>
+            <div><dt>ひとこと</dt><dd>例：全日本連覇します。</dd></div>
+          </dl>
+        </li>
+        <li>
+          <div class="photo warm">本人の写真（掲載同意者のみ）</div>
+          <div class="who"><b>例：タカ</b><small>整備長・3年</small></div>
+          <dl>
+            <div><dt>愛車</dt><dd>例：マツダ ロードスター（NA）</dd></div>
+            <div><dt>担当</dt><dd>例：エンジン</dd></div>
+            <div><dt>ひとこと</dt><dd>例：オイル交換なら任せて。</dd></div>
+          </dl>
+        </li>
+        <li>
+          <div class="photo cool">本人の写真（掲載同意者のみ）</div>
+          <div class="who"><b>例：ミナ</b><small>渉外・2年</small></div>
+          <dl>
+            <div><dt>愛車</dt><dd>例：なし（部車で練習中）</dd></div>
+            <div><dt>担当</dt><dd>例：SNS・広報</dd></div>
+            <div><dt>ひとこと</dt><dd>例：写真撮ってます！</dd></div>
+          </dl>
+        </li>
+      </ul>
+      <p class="note">表示例です。名前はニックネーム可、写真と掲載内容は本人の同意を得たものだけを載せます。</p>
+    </div>
+  </div>
+
+  <!-- 協賛のお願い -->
+  <div data-page="support" hidden>
+    <div class="container page">
+      <h2>協賛のお願い</h2>
+      <div class="lead">
+        <p>平素より芝浦工業大学体育会自動車部の活動にご理解を賜り、誠にありがとうございます。</p>
+        <p>当部は全日本学生自動車連盟に所属し、学生ジムカーナ競技において2026年全日本学生ジムカーナ選手権大会で男子団体・男子個人の優勝を果たしました。一方、連盟の車両規定改定により、競技車両の刷新が必要となっております。車両の購入・維持、部品や消耗品、大会・練習会への参加費はいずれも部員の負担が大きく、活動の継続には皆さまのご支援が欠かせません。</p>
+        <p>次代の技術者を目指す学生の挑戦に、ぜひお力添えをいただけますと幸いです。</p>
+      </div>
+
+      <h3>活動の規模</h3>
+      <div class="kv">
+        <div><b>約4倍</b><span>数年前からの部員数の伸び</span></div>
+        <div><b>全日本優勝</b><span>2026年 男子団体・男子個人</span></div>
+        <div><b><span class="todo" style="margin:0">数値</span></b><span>X・Instagramの合計フォロワー</span></div>
+      </div>
+
+      <h3>協賛の形</h3>
+      <div class="plans">
+        <div class="plan"><h4>資金協賛</h4><span class="price">金額はご相談ください<span class="todo">プラン設定</span></span><ul><li>競技車両へのロゴ掲出</li><li>当サイト協賛企業欄へのロゴ・リンク掲載</li><li>SNSでのご紹介</li></ul></div>
+        <div class="plan"><h4>物品・部品協賛</h4><span class="price">タイヤ、オイル、工具など</span><ul><li>使用レポートのSNS発信</li><li>当サイトへの掲載</li><li>車両へのステッカー掲出</li></ul></div>
+        <div class="plan"><h4>技術協力</h4><span class="price">整備・セッティングのご指導など</span><ul><li>当サイトでのご紹介</li><li>部員向け講習会の開催</li><li>学生との交流の機会</li></ul></div>
+      </div>
+
+      <h3>お申し込みの流れ</h3>
+      <ol class="steps">
+        <li><b>お問い合わせ</b>下記フォームまたはメールでご連絡ください。</li>
+        <li><b>ご説明</b>協賛資料をお送りし、内容をご説明します。</li>
+        <li><b>ご契約</b>協賛内容と掲出方法を決定します。</li>
+        <li><b>活動報告</b>大会結果や掲出の様子を定期的にご報告します。</li>
+      </ol>
+
+      <h3>協賛企業・団体</h3>
+      <div class="logos"><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div></div>
+
+      <h3 id="sponsor-form">協賛のお問い合わせ</h3>
+      <form class="form" id="sponsorForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="s-company">貴社名・団体名<span class="req">必須</span></label><input type="text" id="s-company" required></div>
+          <div class="field"><label for="s-name">ご担当者名<span class="req">必須</span></label><input type="text" id="s-name" required></div>
+        </div>
+        <div class="field"><label for="s-mail">メールアドレス<span class="req">必須</span></label><input type="email" id="s-mail" required></div>
+        <div class="field"><label for="s-type">ご関心のある協賛の形</label>
+          <select id="s-type"><option>資金協賛</option><option>物品・部品協賛</option><option>技術協力</option><option>まだ決めていない</option></select></div>
+        <div class="field"><label for="s-msg">お問い合わせ内容</label><textarea id="s-msg"></textarea></div>
+        <div><button class="btn fill" type="submit">送信する</button></div>
+        <p class="done" id="sponsorDone" hidden>試作版のため送信はされません。本番ではGoogleフォーム経由で部の共有アドレスに届きます。</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 入部希望 -->
+  <div data-page="join" hidden>
+    <div class="container page">
+      <h2>入部希望</h2>
+      <div class="lead">
+        <p>免許がまだの人、車に詳しくない人も大歓迎です。下のフォームを送ると、部の担当から見学・説明会の案内をお送りします。</p>
+      </div>
+      <form class="form" id="joinForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="j-name">氏名<span class="req">必須</span></label><input type="text" id="j-name" required></div>
+          <div class="field"><label for="j-dept">学部・学科・学年<span class="req">必須</span></label><input type="text" id="j-dept" required placeholder="例：工学部 機械工学科 1年"></div>
+        </div>
+        <div class="field"><label for="j-mail">連絡先メール<span class="req">必須</span></label><input type="email" id="j-mail" required><span class="hint">大学のメールアドレスをおすすめします</span></div>
+        <div class="field"><label for="j-license">運転免許</label>
+          <select id="j-license"><option>取得済み</option><option>教習中・取得予定</option><option>持っていない</option></select></div>
+        <fieldset class="field"><legend>得意なこと・やってみたいこと <span class="hint">（複数選択可）</span></legend>
+          <div class="checks">
+            <label><input type="checkbox" id="j-k1">運転・競技</label>
+            <label><input type="checkbox" id="j-k2">整備・機械いじり</label>
+            <label><input type="checkbox" id="j-k3">写真・動画</label>
+            <label><input type="checkbox" id="j-k4">デザイン</label>
+            <label><input type="checkbox" id="j-k5">SNS・広報</label>
+            <label><input type="checkbox" id="j-k6">会計・事務</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="j-exp">車やモータースポーツとの関わり</label><textarea id="j-exp" placeholder="例：レースゲームが好き、家の車を洗車している、など何でも"></textarea></div>
+        <div class="field"><label for="j-msg">ひとこと・質問</label><textarea id="j-msg"></textarea></div>
+        <p class="privacy">入力いただいた情報は、入部の案内と面談の日程調整にのみ使い、部の役員だけが閲覧します。入部しなかった場合は、その年度の募集終了後に削除します。</p>
+        <div><button class="btn fill" type="submit">送信する</button></div>
+        <p class="done" id="joinDone" hidden>試作版のため送信はされません。本番ではGoogleフォーム経由で役員用のスプレッドシートに記録されます。</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- お問い合わせ -->
+  <div data-page="contact" hidden>
+    <div class="container page">
+      <h2>お問い合わせ</h2>
+      <div class="lead"><p>取材やその他のお問い合わせは、下記のメールアドレス、またはX・InstagramのDMからご連絡ください。協賛については<a href="#support">協賛のお願い</a>のフォームをご利用ください。</p></div>
+      <p style="font-family:var(--latin);font-size:18px">sitr.contact@example.com <span class="todo">部の共有アドレスに差し替え</span></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <a class="logo" href="#home"><span class="ja">芝浦工業大学体育会自動車部</span><span class="en">Shibaura Institute of Technology Automobile Club</span></a>
+    <div class="icons">
+      <a href="https://x.com/sit_r" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg></a>
+      <a href="https://www.instagram.com/sit_racing/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-2.3.1-3.4 1.2-3.5 3.5-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 2.3 1.2 3.4 3.5 3.5 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c2.3-.1 3.4-1.2 3.5-3.5.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-2.3-1.2-3.4-3.5-3.5-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.1-3.2a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.8 3-5.8 3z"/></svg></a>
+    </div>
+    <a class="btn" href="#contact">お問い合わせ</a>
+    <span class="copy">©芝浦工業大学体育会自動車部</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll('[data-page]'), links=document.querySelectorAll('.menu a');
+  function show(){
+    var id=(location.hash||'#home').slice(1);
+    if(!document.querySelector('[data-page="'+id+'"]')) id='home';
+    pages.forEach(function(p){p.hidden=p.getAttribute('data-page')!==id});
+    links.forEach(function(a){ if(a.getAttribute('data-p')===id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  document.querySelectorAll('.year-tabs button').forEach(function(b,i,all){
+    b.addEventListener('click',function(){all.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+  });
+
+  function wire(formId,doneId){
+    var f=document.getElementById(formId), d=document.getElementById(doneId);
+    f.addEventListener('submit',function(e){e.preventDefault(); d.hidden=false;});
+  }
+  wire('sponsorForm','sponsorDone'); wire('joinForm','joinDone');
+})();
+</script>
+
+</body></html>

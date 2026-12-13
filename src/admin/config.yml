@@ -1,0 +1,219 @@
+# Sveltia CMS（管理画面）の設定。サイトURL/admin/ で開く。
+# 編集できるのは src/_data/ の YAML だけ。HTMLは触らない。
+
+backend:
+  name: github
+  # TODO: 部のOrganizationにリポジトリを作ったら「組織名/リポジトリ名」に書き換える
+  repo: YOUR-ORG/sit-r-site
+  branch: main
+  # TODO: 「GitHubでログイン」を使うには OAuth 中継（Sveltia CMS Authenticator を Cloudflare Workers に置く）が必要。
+  # 立てたらそのURLを入れる。入れない間は「アクセストークンでログイン」を使う。手順は README.md を参照。
+  # base_url: https://sit-r-cms-auth.example.workers.dev
+
+# simple = 保存すると main に直接反映（すぐ公開）。
+# 公開前に確認したいときは editorial_workflow に変える（保存がプルリクエストになり、承認して公開）。
+publish_mode: simple
+
+# 管理画面の言語はブラウザの言語に合わせて自動で日本語になる
+# サイトのURLが決まったら入れる
+# site_url: https://example.org
+# display_url: https://example.org
+
+# 写真の保存先。アップロードすると自動で WebP・長辺1600px以内に縮小される
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000   # 15MB まで
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+collections:
+  - name: pages
+    label: ページの内容
+    files:
+      - name: site
+        label: サイト設定（部名・SNS・フォーム・メール）
+        file: src/_data/site.yml
+        fields:
+          - { name: name_ja, label: 部名（日本語）, widget: string }
+          - { name: name_en, label: 部名（英語）, widget: string }
+          - { name: team, label: チーム名, widget: string }
+          - { name: team_en, label: チーム名の英語表記, widget: string }
+          - { name: description, label: サイトの説明文（検索結果・SNSに出る）, widget: text }
+          - { name: url, label: 公開URL（https:// から。末尾スラッシュなし）, widget: string, required: false }
+          - { name: noindex, label: 検索エンジンに載せない（公開準備ができるまでオン）, widget: boolean, default: true }
+          - name: contact
+            label: 連絡先
+            widget: object
+            fields:
+              - { name: email, label: 部の共有メールアドレス（空のままならサイトに表示しない）, widget: string, required: false }
+          - name: sns
+            label: SNS
+            widget: object
+            fields:
+              - { name: x, label: X のURL, widget: string, required: false }
+              - { name: instagram, label: Instagram のURL, widget: string, required: false }
+              - { name: youtube, label: YouTube チャンネルのURL, widget: string, required: false }
+          - name: forms
+            label: Googleフォーム
+            widget: object
+            fields:
+              - { name: join_url, label: 入部希望フォームのURL, widget: string, required: false }
+              - { name: sponsor_url, label: 協賛お問い合わせフォームのURL, widget: string, required: false }
+          - name: embeds
+            label: 外部サービスの埋め込み
+            widget: object
+            fields:
+              - { name: instagram_html, label: Behold の埋め込みコード（そのまま貼る）, widget: text, required: false }
+              - { name: pv_youtube_id, label: 紹介PVのYouTube動画ID, widget: string, required: false }
+
+      - name: home
+        label: ホーム
+        file: src/_data/home.yml
+        fields:
+          - name: hero
+            label: トップ写真
+            widget: object
+            fields:
+              - { name: catch, label: キャッチコピー（縦書き）, widget: string }
+              - { name: image, label: トップ写真, widget: image, required: false }
+              - { name: alt, label: 写真の説明（読み上げ用）, widget: string, required: false }
+          - name: blocks
+            label: 4つの紹介ブロック（写真と文章が左右交互に並ぶ）
+            widget: list
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 本文（改行はそのまま反映）, widget: text }
+              - { name: button, label: ボタンの文字, widget: string }
+              - { name: link, label: リンク先（例 /about/）, widget: string }
+              - { name: photo, label: 写真, widget: image, required: false }
+              - { name: caption, label: 写真の説明, widget: string, required: false }
+              - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
+
+      - name: about
+        label: 部について
+        file: src/_data/about.yml
+        fields:
+          - { name: catch, label: キャッチコピー, widget: string }
+          - { name: text, label: 本文（空行で段落が分かれる）, widget: markdown }
+          - name: facts
+            label: チーム概要の表
+            widget: list
+            fields:
+              - { name: label, label: 項目名, widget: string }
+              - { name: value, label: 内容, widget: string }
+              - { name: todo, label: 要確認メモ（開発中の画面だけに出る）, widget: string, required: false }
+
+      - name: sponsors
+        label: 協賛のお願い
+        file: src/_data/sponsors.yml
+        fields:
+          - { name: greeting, label: 企業向けのあいさつ（空行で段落が分かれる）, widget: markdown }
+          - name: stats
+            label: 活動の規模（数字が空の項目は公開サイトに出ない）
+            widget: list
+            fields:
+              - { name: value, label: 数字・言葉, widget: string, required: false }
+              - { name: label, label: 説明, widget: string }
+              - { name: todo, label: 要確認メモ, widget: string, required: false }
+          - name: plans
+            label: 協賛の形
+            widget: list
+            fields:
+              - { name: title, label: 名前, widget: string }
+              - { name: price, label: 金額・対象, widget: string }
+              - { name: todo, label: 要確認メモ, widget: string, required: false }
+              - { name: points, label: 内容, widget: list, field: { name: point, label: 項目, widget: string } }
+          - name: steps
+            label: お申し込みの流れ
+            widget: list
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 説明, widget: string }
+          - name: logos
+            label: 協賛企業・団体のロゴ（1社も無い間は欄ごと非表示）
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: 企業・団体名, widget: string }
+              - { name: image, label: ロゴ画像, widget: image, required: false }
+              - { name: url, label: リンク先, widget: string, required: false }
+
+      - name: join
+        label: 入部希望
+        file: src/_data/join.yml
+        fields:
+          - { name: lead, label: 案内文, widget: text }
+          - { name: privacy, label: 個人情報の扱い, widget: text }
+
+  - name: results
+    label: 大会実績
+    files:
+      - name: results
+        label: 大会実績（新しいものを上に）
+        file: src/_data/results.yml
+        fields:
+          - { name: note, label: 表の下の注記, widget: string, required: false }
+          - name: items
+            label: 実績
+            widget: list
+            fields:
+              - { name: year, label: 年度, widget: string }
+              - { name: event, label: 大会名, widget: string }
+              - { name: category, label: 部門, widget: string, required: false }
+              - { name: result, label: 結果, widget: string }
+              - { name: source, label: 出典, widget: select, options: [{ label: 手入力, value: manual }, { label: Instagram, value: instagram }, { label: Xアーカイブ, value: x-archive }], default: manual }
+              - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }
+              - { name: todo, label: 要確認メモ, widget: string, required: false }
+
+  - name: vehicles
+    label: 競技車両
+    files:
+      - name: cars
+        label: 競技車両
+        file: src/_data/cars.yml
+        fields:
+          - { name: note, label: 一覧の下の注記, widget: string, required: false }
+          - name: items
+            label: 車両
+            widget: list
+            fields:
+              - { name: maker, label: メーカー（英字）, widget: string }
+              - { name: name, label: 車名・型式, widget: string }
+              - { name: photo, label: 写真, widget: image, required: false }
+              - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
+              - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }
+              - { name: todo, label: 要確認メモ, widget: string, required: false }
+
+  - name: members
+    label: 部員紹介
+    files:
+      - name: members
+        label: 部員紹介（年度別）
+        file: src/_data/members.yml
+        fields:
+          - { name: note, label: 一覧の下の注記, widget: string, required: false }
+          - name: years
+            label: 年度
+            widget: list
+            fields:
+              - { name: year, label: 年度（例 2026）, widget: string }
+              - name: members
+                label: 部員
+                widget: list
+                fields:
+                  - { name: consent, label: 本人から掲載の同意を得た（オフのままなら公開サイトに出ない）, widget: boolean, default: false }
+                  - { name: nickname, label: 名前（ニックネーム可）, widget: string }
+                  - { name: role, label: 役職・学年（例 主将・4年）, widget: string, required: false }
+                  - { name: car, label: 愛車, widget: string, required: false }
+                  - { name: area, label: 担当, widget: string, required: false }
+                  - { name: comment, label: ひとこと, widget: string, required: false }
+                  - { name: photo, label: 写真（ナンバープレートは隠す）, widget: image, required: false }
+                  - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }

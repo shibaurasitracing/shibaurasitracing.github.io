@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: 部について
+---
+<div class="container page">
+  <h2>部について {% include "edit-tag.njk" %}</h2>
+  <p class="catch">{{ about.catch }}</p>
+  <div class="lead">
+    {{ about.text | markdown | safe }}
+  </div>
+  <dl class="facts">
+    {%- for f in about.facts %}
+    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if dev and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+</div>
