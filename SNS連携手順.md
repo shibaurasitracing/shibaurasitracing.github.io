@@ -57,7 +57,7 @@ Beholdは「プロアカウント」でないと連携できません。すで�
    ```
 
 ### 1-4. 【あなたがやる】サイトに貼る
-1. 管理画面 `https://shibaurasitracing.github.io/sit-r-site/admin/` にログイン
+1. 管理画面 `https://shibaurasitracing.github.io/admin/` にログイン
 2. 「サイト設定」→ **Behold の埋め込みコード** 欄に、**コピーしたコードをそのまま貼る**
 3. 保存（公開）→ 1〜2分後にホームの Instagram 欄に写真が出る
 

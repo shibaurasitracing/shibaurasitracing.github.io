@@ -4,7 +4,7 @@
 backend:
   name: github
   # 「アカウント名または組織名/リポジトリ名」。部のOrganizationに移したら書き換える
-  repo: shibaurasitracing/sit-r-site
+  repo: shibaurasitracing/shibaurasitracing.github.io
   branch: main
   # TODO: 「GitHubでログイン」を使うには OAuth 中継（Sveltia CMS Authenticator を Cloudflare Workers に置く）が必要。
   # 立てたらそのURLを入れる。入れない間は「アクセストークンでログイン」を使う。手順は README.md を参照。

@@ -74,12 +74,12 @@ _inbox/          Xアーカイブや元写真の置き場。Git管理外（.giti
 
 ## 4. 初回セットアップ
 
-**2026-12-13 時点の状態**：部の GitHub アカウント `shibaurasitracing` のリポジトリ `shibaurasitracing/sit-r-site`（公開）に push 済みで、GitHub Pages で `https://shibaurasitracing.github.io/sit-r-site/` に公開されています（`noindex` のため検索には載りません）。未了は下の 4〜6 です。1〜3 は完了。Organization に移す場合は、移したあと `src/admin/config.yml` の `repo:` を書き換えてください。
+**2026-12-13 時点の状態**：部の GitHub アカウント `shibaurasitracing` のリポジトリ `shibaurasitracing/shibaurasitracing.github.io`（公開）に push 済みで、GitHub Pages で `https://shibaurasitracing.github.io/` に公開されています（`noindex` のため検索には載りません）。未了は下の 4〜6 です。1〜3 は完了。Organization に移す場合は、移したあと `src/admin/config.yml` の `repo:` を書き換えてください。
 
 1. **GitHub**：部の共有メールでアカウントを作り、Organization を作る（管理者は2〜3人）。Organization 内に**公開**リポジトリを作る。
 2. このフォルダの中身をそのリポジトリに push する（`node_modules/`、`_site/`、`_inbox/` は `.gitignore` で除外済み）。
 3. リポジトリの **Settings → Pages → Source** を **GitHub Actions** にする。以後、`main` への push で自動公開されます。
-4. `src/admin/config.yml` の `repo: YOUR-ORG/sit-r-site` を、実際の「組織名/リポジトリ名」に書き換える。
+4. `src/admin/config.yml` の `repo: YOUR-ORG/リポジトリ名` を、実際の「組織名/リポジトリ名」に書き換える。
 5. **管理画面のログイン方法を決める**（GitHub Pages には裏側のサーバーがないため）。
    - **A. アクセストークン方式（簡単・中継サーバー不要）**：ログイン画面で「アクセストークンを使用してログイン」を選び、GitHub の Fine-grained personal access token（対象はこのリポジトリのみ、Contents: Read and write）を貼る。編集者は GitHub アカウントとリポジトリへの書き込み権限が必要。
    - **B. 「GitHubでログイン」方式（後輩に優しい）**：GitHub OAuth App を作り、認証の中継（Sveltia CMS Authenticator を Cloudflare Workers に置く）を立てて、そのURLを `config.yml` の `backend.base_url` に入れる。
