@@ -27,6 +27,14 @@ forms:
   sponsor_url: ""
 embeds:
   # Behold の管理画面でコピーした埋め込みコードをそのまま貼る。未入力ならInstagram写真欄は出さず、リンクだけ表示
-  instagram_html: ""
+  instagram_html: |
+    <behold-widget feed-id="UoqpcBg5VHIjQNizXcFS"></behold-widget>
+    <script>
+      (() => {
+        if(window.__bhldScript)return;window.__bhldScript=true;
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);
+      })();
+    </script>
   # 紹介PVのYouTube動画ID（https://www.youtube.com/watch?v=【ここ】）。未入力ならPV欄は出しません
   pv_youtube_id: ""
