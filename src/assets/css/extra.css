@@ -93,3 +93,7 @@ footer .logo .mark{height:36px}
 .x-embed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;overflow:visible}
 .x-embed .twitter-tweet,.x-embed .twitter-tweet-rendered{margin:0 auto!important;width:100%;max-width:100%}
 @media (max-width:700px){.x-embed{grid-template-columns:minmax(0,1fr)}}
+
+/* Xのカードを小さく（幅300px・2枚を中央に） */
+.x-embed{grid-template-columns:repeat(2,300px);justify-content:center}
+@media (max-width:700px){.x-embed{grid-template-columns:minmax(0,300px)}}

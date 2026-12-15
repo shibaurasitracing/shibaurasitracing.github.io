@@ -42,7 +42,7 @@ title: ""
       <h2 class="latin">X</h2>
       <div class="x-embed">
         {%- for u in xPosts %}
-        <blockquote class="twitter-tweet" data-lang="ja" data-conversation="none"><a href="{{ u | replace('https://x.com/', 'https://twitter.com/') }}">{{ u }}</a></blockquote>
+        <blockquote class="twitter-tweet" data-lang="ja" data-conversation="none" data-width="300"><a href="{{ u | replace('https://x.com/', 'https://twitter.com/') }}">{{ u }}</a></blockquote>
         {%- endfor %}
         <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
       </div>
