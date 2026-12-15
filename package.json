@@ -8,6 +8,7 @@
     "dev": "eleventy --serve",
     "build": "eleventy",
     "check": "node scripts/check.mjs",
+    "import:results": "node scripts/import-results.mjs",
     "check:images": "node scripts/check.mjs --images-only"
   },
   "engines": {

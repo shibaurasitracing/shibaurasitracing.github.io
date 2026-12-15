@@ -1,0 +1,41 @@
+# 毎日、Instagram(Beholdのフィード)を見に行き、「#SITR大会結果」の新しい投稿があれば
+# 大会実績に「下書き」として追加する。下書きは公開サイトに出ない。
+# 管理画面「大会実績」で内容を確認して、下書きをオフにすると公開される。
+name: Import results from Instagram
+
+on:
+  schedule:
+    - cron: "17 21 * * *" # 毎日 日本時間 6:17
+  workflow_dispatch: # 手動でも実行できる（Actions画面の Run workflow）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-results
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Import
+        run: node scripts/import-results.mjs
+      - name: Commit drafts
+        run: |
+          if [ -n "$(git status --porcelain src/_data/results.yml)" ]; then
+            git config user.name "sit-r-bot"
+            git config user.email "sit-r-bot@users.noreply.github.com"
+            git add src/_data/results.yml
+            git commit -m "Instagramの大会結果投稿を下書きとして追加"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "新しい大会結果の投稿はありません。"
+          fi

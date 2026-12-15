@@ -76,6 +76,7 @@ collections:
             widget: object
             fields:
               - { name: instagram_html, label: Behold の埋め込みコード（そのまま貼る）, widget: text, required: false }
+              - { name: behold_feed_url, label: Beholdフィード(JSON)のURL（大会結果の自動追加に使う）, widget: string, required: false }
               - { name: pv_youtube_id, label: 紹介PVのYouTube動画ID, widget: string, required: false }
 
       - name: home
@@ -293,6 +294,7 @@ collections:
               - { name: category, label: 部門, widget: string, required: false }
               - { name: result, label: 結果, widget: string }
               - { name: source, label: 出典, widget: select, options: [{ label: 手入力, value: manual }, { label: Instagram, value: instagram }, { label: Xアーカイブ, value: x-archive }], default: manual }
+              - { name: post, label: 元のInstagram投稿のURL（自動追加のしるし。消さない）, widget: string, required: false }
               - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }
               - { name: todo, label: 要確認メモ, widget: string, required: false }
 

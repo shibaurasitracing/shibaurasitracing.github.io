@@ -37,4 +37,5 @@ embeds:
       })();
     </script>
   # 紹介PVのYouTube動画ID（https://www.youtube.com/watch?v=【ここ】）。未入力ならPV欄は出しません
+  behold_feed_url: https://feeds.behold.so/UoqpcBg5VHIjQNizXcFS
   pv_youtube_id: ""
