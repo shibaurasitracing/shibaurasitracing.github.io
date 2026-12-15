@@ -83,3 +83,6 @@ img{max-width:100%}
 .logo .mark{display:block;height:48px;width:auto;flex:none}
 footer .logo .mark{height:36px}
 @media (max-width:520px){.logo{gap:9px}.logo .mark{height:40px}}
+
+.x-embed{min-height:120px;max-width:100%;overflow:hidden}
+.x-embed .twitter-timeline{font-size:13px;color:var(--ink-2)}

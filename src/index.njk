@@ -14,7 +14,9 @@ title: ""
 
 <div class="container page" style="padding-bottom:0">
   {%- set pvId = site.embeds.pv_youtube_id %}
-  <div class="feed-row{% if not pvId and not dev %} single{% endif %}">
+  {%- set xPosts = site.embeds.x_posts or [] %}
+  {%- set xOn = xPosts.length > 0 %}
+  <div class="feed-row{% if not xOn %} single{% endif %}">
     <div>
       <h2 class="latin">Instagram</h2>
       {%- if site.embeds.instagram_html %}
@@ -32,7 +34,22 @@ title: ""
       <div class="foot"><a class="btn" href="{{ site.sns.instagram }}" target="_blank" rel="noopener">@sit_racing を見る <span class="chev">›</span></a></div>
       {%- if dev and not site.embeds.instagram_html %}<p class="note" style="text-align:center">Beholdの埋め込みコードを site.yml の embeds.instagram_html に貼ると、最新投稿が自動表示されます。<span class="todo">未設定</span></p>{% endif %}
     </div>
-    {%- if pvId or dev %}
+    {%- if xOn %}
+    <div>
+      <h2 class="latin">X</h2>
+      <div class="x-embed">
+        {%- for u in xPosts %}
+        <blockquote class="twitter-tweet" data-lang="ja" data-conversation="none"><a href="{{ u | replace('https://x.com/', 'https://twitter.com/') }}">{{ u }}</a></blockquote>
+        {%- endfor %}
+        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+      </div>
+      <div class="foot"><a class="btn" href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R を見る <span class="chev">›</span></a></div>
+    </div>
+    {%- endif %}
+  </div>
+
+  {%- if pvId or dev %}
+  <div class="feed-row single">
     <div>
       <h2>紹介PV</h2>
       {%- if pvId %}
@@ -41,8 +58,8 @@ title: ""
       <div class="pv"><span class="play">▶</span><span>部のYouTube動画を埋め込みます（site.yml の embeds.pv_youtube_id）</span></div>
       {%- endif %}
     </div>
-    {%- endif %}
   </div>
+  {%- endif %}
 
   {%- for b in home.blocks %}
   {%- set ph_src = b.photo %}{% set ph_alt = b.caption %}{% set ph_tone = b.tone %}{% set ph_caption = b.caption %}
