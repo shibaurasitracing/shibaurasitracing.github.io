@@ -39,6 +39,8 @@ embeds:
   # 紹介PVのYouTube動画ID（https://www.youtube.com/watch?v=【ここ】）。未入力ならPV欄は出しません
   # ホームに出すXのポストのURL（1行に1件。例: https://x.com/sit_r/status/123…）。空なら欄は出ません。
   # ※ タイムライン全体の埋め込みは、Xの仕様でログインしていない人に表示されないため、ポストを選んで出す方式にしています
-  x_posts: []
+  x_posts:
+    - https://x.com/SIT_R/status/2093996735580545254
+    - https://x.com/SIT_R/status/2094418514576826611
   behold_feed_url: https://feeds.behold.so/UoqpcBg5VHIjQNizXcFS
   pv_youtube_id: ""
