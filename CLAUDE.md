@@ -8,6 +8,7 @@
   - テンプレートは `plan` 変数（"A"/"B"）で分岐（`base.njk` のヘッダー・フッター・フォント、`index.njk` の冒頭、`page-title.njk`）。見た目の変更は `theme-b.css`（B）／ `style.css` は直さない
   - 案を足す（Plan C）: `hub/_data/plans.json` に1件追加 → `theme-c.css` を作り `base.njk` で `plan == "C"` のとき読み込む → 必要ならテンプレートに C の分岐。ビルドは自動で `/planC/` を出力する
   - 案が決まったら: 勝った案を `/` に出すよう `scripts/build.mjs` を直し（hub と他案を外す）、`src/_data/compare.json` の `on` を false に。旧デザイン単体は Git タグ `design-v1`
+  - 投票: 比較ページ（hub）のボタン → 投票API `SIT-R-Vote`（別リポジトリ niida920214/sit-r-vote・非公開、Vercel team yahagi-lab-dicks、共用 Upstash の `sitrvote:votes`）。1ブラウザ1票・変更/取り消し可・匿名。コメントは API で返さず Upstash の画面でのみ読む。投票が終わったら Vercel の sit-r-vote プロジェクトを削除し、`hub/_data/vote.json` の `api` を空にする
   - 左上・右下の装飾マーク（参考サイトの「J」）は入れない（ユーザー指定）
 - 公開先は GitHub Pages。後輩が Git を使わず管理画面（Sveltia/Decap CMS）から更新できること
 - 編集される情報（部について、大会実績、競技車両、部員紹介、協賛企業）はデータファイルに分け、HTMLに直書きしない

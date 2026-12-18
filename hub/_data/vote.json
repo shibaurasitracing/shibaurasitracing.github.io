@@ -1,4 +1,5 @@
 {
-  "note": "form_url に Google フォームなどの投票ページのURLを入れると、投票ボタンが有効になります。",
+  "note": "api に投票API（SIT-R-Vote）のURLを入れるとサイト内で1タップ投票できます。空なら form_url（Googleフォーム等）、それも空なら「準備中」を表示します。",
+  "api": "https://sit-r-vote.vercel.app/api/vote",
   "form_url": ""
 }

@@ -155,6 +155,116 @@
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
 
+  // ---- 投票（1タップ） ----
+  // 投票APIは SIT-R-Vote（Vercel）。投票者IDはこのブラウザが作るランダムな文字列（名前・メールは使わない）
+  var voteCfg = {};
+  try { voteCfg = JSON.parse(document.getElementById("vote-data").textContent) || {}; } catch (e) {}
+  var API = voteCfg.api || "";
+  if (API) initVote();
+
+  function initVote() {
+    var vmsg = document.getElementById("vmsg");
+    var vcomment = document.getElementById("vcomment");
+    var vtext = document.getElementById("vtext");
+    var vsent = document.getElementById("vsent");
+    var vcancel = document.getElementById("vcancel");
+    var vshow = document.getElementById("vshow");
+    var buttons = document.querySelectorAll(".vbtn");
+    var cards = document.querySelectorAll(".cards li[data-plan]");
+    var st = { mine: null, counts: null, total: 0, show: false, busy: false };
+
+    var memId = null;
+    function voter() {
+      try {
+        var v = localStorage.getItem("sitr_voter");
+        if (!v) { v = makeId(); localStorage.setItem("sitr_voter", v); }
+        return v;
+      } catch (e) { return memId || (memId = makeId()); }
+    }
+    function makeId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      var a = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    }
+    function say(t, bad) { vmsg.textContent = t || ""; vmsg.classList.toggle("bad", !!bad); }
+
+    function request(method, body) {
+      var url = API + (method === "POST" ? "" : "?voter=" + encodeURIComponent(voter()));
+      var opt = { method: method, headers: {} };
+      if (body) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+      st.busy = true; render();
+      return fetch(url, opt).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "エラー"); return j; });
+      }).then(function (j) {
+        st.mine = j.mine; st.counts = j.counts; st.total = j.total; st.busy = false; render(); return j;
+      }).catch(function (e) {
+        st.busy = false; render();
+        say("うまく送れませんでした。電波の良い所でもう一度お試しください。（" + (e.message || e) + "）", true);
+        throw e;
+      });
+    }
+
+    function render() {
+      var showRes = st.mine || st.show;
+      buttons.forEach(function (b) {
+        var on = st.mine === b.dataset.plan;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = st.busy;
+        var vt = b.querySelector(".vt");
+        if (b.classList.contains("big")) vt.textContent = on ? "✓ あなたの投票" : (st.mine ? "この案に変更する" : "この案に投票");
+        else vt.textContent = (on ? "✓ " : "") + b.dataset.plan;
+      });
+      cards.forEach(function (li) {
+        var id = li.dataset.plan, n = st.counts ? st.counts[id] || 0 : 0;
+        li.classList.toggle("mine", st.mine === id);
+        var res = li.querySelector(".res");
+        res.hidden = !(showRes && st.counts);
+        if (!res.hidden) {
+          var pct = st.total ? Math.round((n / st.total) * 100) : 0;
+          res.querySelector("i").style.width = pct + "%";
+          res.querySelector(".vcount").textContent = n + " 票（" + pct + "%）";
+        }
+      });
+      vcomment.hidden = !st.mine;
+      vcancel.hidden = !st.mine;
+      vshow.hidden = !!st.mine;
+    }
+
+    function onVote(plan) {
+      if (st.busy) return;
+      var again = st.mine === plan;
+      if (again) return;
+      say("");
+      vsent.hidden = true;
+      request("POST", { voter: voter(), plan: plan }).then(function () {
+        say("Plan " + plan + " に投票しました。ありがとうございます！ ほかの案を押すと変更できます。");
+      }).catch(function () {});
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { onVote(b.dataset.plan); }); });
+
+    document.getElementById("vsend").addEventListener("click", function () {
+      var t = vtext.value.trim();
+      if (!t || !st.mine || st.busy) return;
+      request("POST", { voter: voter(), plan: st.mine, comment: t }).then(function () {
+        vsent.hidden = false; vtext.value = "";
+      }).catch(function () {});
+    });
+    vcancel.addEventListener("click", function () {
+      if (st.busy) return;
+      request("DELETE").then(function () { say("投票を取り消しました。"); vsent.hidden = true; }).catch(function () {});
+    });
+    vshow.addEventListener("click", function () {
+      st.show = true; render();
+      if (!st.counts) request("GET").catch(function () {});
+    });
+
+    // 開いたときに、自分の投票済みかどうかだけ確認する
+    request("GET").then(function () {
+      if (st.mine) say("Plan " + st.mine + " に投票済みです。ほかの案を押すと変更できます。");
+    }).catch(function () {});
+  }
+
   setPage(state.page);
   layout();
 })();

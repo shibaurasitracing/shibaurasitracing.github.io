@@ -30,7 +30,15 @@
       <button type="button" data-dev="sp" aria-pressed="false">スマホ</button>
     </div>
     <label class="ctl chk" id="syncWrap"><input type="checkbox" id="syncChk" checked> スクロールを連動</label>
-    <a class="vote-jump" href="#vote">投票する ↓</a>
+    {%- if vote.api %}
+    <div class="bar-vote" id="barVote" role="group" aria-label="1タップで投票">
+      <span class="bv-l">投票</span>
+      {%- for p in plans %}
+      <button type="button" class="vbtn" data-plan="{{ p.id }}" aria-pressed="false"><span class="vt">{{ p.id }}</span></button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <a class="vote-jump" href="#vote">投票・結果 ↓</a>
   </div>
 </div>
 
@@ -44,23 +52,38 @@
   <section class="vote" id="vote">
     <div class="wrap">
       <h2>投票</h2>
-      <p>どの案がいいですか？ 見比べたうえで、投票をお願いします。</p>
+      <p>どの案がいいですか？ ボタンを<b>1回押すだけ</b>で投票できます。あとから変更もできます。</p>
       <ul class="cards">
         {%- for p in plans %}
-        <li>
+        <li data-plan="{{ p.id }}">
           <b>Plan {{ p.id }}</b>
           <span class="t">{{ p.title }}</span>
           <span class="d">{{ p.desc }}</span>
           <a class="open" href="{{ ('/' + p.path) | url }}" target="_blank" rel="noopener">単独で開く ↗</a>
+          {%- if vote.api %}
+          <button type="button" class="vbtn big" data-plan="{{ p.id }}" aria-pressed="false"><span class="vt">この案に投票</span></button>
+          <span class="res" hidden><span class="vbarw"><i></i></span><span class="vcount"></span></span>
+          {%- endif %}
         </li>
         {%- endfor %}
       </ul>
-      {%- if vote.form_url %}
+      {%- if vote.api %}
+      <p class="vmsg" id="vmsg" role="status" aria-live="polite"></p>
+      <div class="vcomment" id="vcomment" hidden>
+        <label for="vtext">理由があれば一言どうぞ（任意）</label>
+        <textarea id="vtext" rows="2" maxlength="300" placeholder="例：メニューが見やすい／文字が読みやすい"></textarea>
+        <button type="button" class="btn small-btn" id="vsend">送信</button>
+        <span class="vsent" id="vsent" hidden>送りました。ありがとうございます</span>
+      </div>
+      <p class="small">
+        <button type="button" class="linkbtn" id="vshow">結果だけ見る</button>
+        <button type="button" class="linkbtn" id="vcancel" hidden>投票を取り消す</button>
+      </p>
+      <p class="small">投票は匿名です（名前・メールアドレスは保存しません）。1人（1つのブラウザ）につき1票です。</p>
+      {%- elif vote.form_url %}
       <p class="cta"><a class="btn" href="{{ vote.form_url }}" target="_blank" rel="noopener">投票フォームを開く</a></p>
-      <p class="small">フォームが別のタブで開きます。</p>
       {%- else %}
       <p class="cta"><span class="btn off">投票の受付は準備中です</span></p>
-      <p class="small">受付が始まったら、ここに投票ボタンが出ます。</p>
       {%- endif %}
     </div>
   </section>
@@ -69,6 +92,7 @@
 <footer class="foot"><div class="wrap">芝浦工業大学体育会自動車部（SIT-R／SCUDERIA S.I.T.）｜このページは検索に出ません</div></footer>
 
 <script type="application/json" id="plans-data">{{ plans | dump | safe }}</script>
+<script type="application/json" id="vote-data">{{ vote | dump | safe }}</script>
 <script type="application/json" id="pages-data">{{ pages | dump | safe }}</script>
 <script src="{{ '/assets/hub.js' | url }}" defer></script>
 </body>
