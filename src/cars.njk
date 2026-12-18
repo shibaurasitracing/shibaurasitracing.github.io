@@ -8,7 +8,7 @@ cap: "Our Machines"
 {%- set currentCars = carList | whereNot("status", "retired") %}
 {%- set retiredCars = carList | where("status", "retired") %}
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <p class="lead">我が部の競技車両たちです。各車のページで、スペック・車歴・紹介を見られます。</p>
 
   <h3>現役の車両</h3>

@@ -1,0 +1,7 @@
+{#- ページ冒頭のタイトル。Plan A は従来どおりの見出し(h2)、Plan B は上の大きな英字タイトルがあるので開発用タグだけ。
+    editNote を set してから include すると、タグの文言を変えられる -#}
+{%- if plan == "A" -%}
+<h2>{{ h2 or title }} {% if editNote %}{% if dev %}<span class="edit">{{ editNote }}</span>{% endif %}{% elif not noEdit %}{% include "edit-tag.njk" %}{% endif %}</h2>
+{%- elif dev -%}
+<p class="pg-edit">{% if editNote %}<span class="edit">{{ editNote }}</span>{% elif not noEdit %}{% include "edit-tag.njk" %}{% endif %}</p>
+{%- endif -%}

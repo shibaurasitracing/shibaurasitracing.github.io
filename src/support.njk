@@ -5,7 +5,7 @@ en: Support
 cap: "Support Us"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <div class="lead">
     {{ sponsors.greeting | markdown | safe }}
   </div>

@@ -5,7 +5,7 @@ en: About
 cap: "Our Club"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <p class="catch">{{ about.catch }}</p>
   <div class="lead">
     {{ about.text | markdown | safe }}

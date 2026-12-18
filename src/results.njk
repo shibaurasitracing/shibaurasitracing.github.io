@@ -5,7 +5,7 @@ en: Results
 cap: "Our Records"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit"><span class="edit">管理画面で編集可・Instagramから自動追加</span></p>{% endif %}
+  {% set editNote = "管理画面で編集可・Instagramから自動追加" %}{% include "page-title.njk" %}
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>年度</th><th>大会</th><th>部門</th><th>結果</th></tr></thead>

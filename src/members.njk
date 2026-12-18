@@ -8,7 +8,7 @@ cap: "Our Team"
 ---
 {%- set yearList = members.years | pubYears(dev) %}
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <p class="lead">旧ホームページの部員紹介はXに移行しました。このページには、掲載に同意した部員だけを載せています。</p>
   {%- set gallery = photos.sections | sec("members") | where("alt", "「新入部員募集中！ 速くなろう。」の部員募集画像") %}
   {% include "gallery.njk" %}

@@ -97,3 +97,9 @@ footer .logo .mark{height:36px}
 /* Xのカードを小さく（幅300px・2枚を中央に） */
 .x-embed{grid-template-columns:repeat(2,300px);justify-content:center}
 @media (max-width:700px){.x-embed{grid-template-columns:minmax(0,300px)}}
+
+/* デザイン案の比較期間中だけ出す、左下の小さな札（src/_data/compare.json の on を false にすると消える） */
+.plan-badge{position:fixed;left:12px;bottom:12px;z-index:90;font:600 12px/1 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.02em;color:#fff;background:rgba(20,20,20,.86);padding:9px 12px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.plan-badge span{font-weight:400;opacity:.85}
+.plan-badge:hover{background:#000}
+@media (max-width:520px){.plan-badge span{display:none}}

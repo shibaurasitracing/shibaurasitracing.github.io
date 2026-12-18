@@ -7,6 +7,7 @@ en: Not Found
 cap: "404"
 ---
 <div class="container page">
+  {% set noEdit = true %}{% include "page-title.njk" %}
   <p class="lead">お探しのページは移動または削除された可能性があります。</p>
   <a class="btn" href="{{ '/' | url }}">ホームへ戻る</a>
 </div>

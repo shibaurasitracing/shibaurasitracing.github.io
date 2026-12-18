@@ -5,7 +5,7 @@ en: Join
 cap: "Join Us"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <div class="lead">
     <p>{{ join.lead }}</p>
     {%- if join.visit %}<p>{{ join.visit }}</p>{% endif %}

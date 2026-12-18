@@ -5,7 +5,7 @@ en: Competitions
 cap: "Our Races"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <p class="lead">当部が出場している競技の紹介です。</p>
   {%- set gym = photos.sections | sec("competitions") %}
   {%- for c in about.competitions %}

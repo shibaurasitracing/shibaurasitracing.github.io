@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>デザイン案を比べて投票 | 芝浦工業大学体育会自動車部（SIT-R）</title>
+<link rel="stylesheet" href="{{ '/assets/hub.css' | url }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">SIT-R ホームページ</p>
+    <h1>デザイン案を比べて投票</h1>
+    <p class="lead">文章と写真は同じで、<b>デザインだけ</b>を変えた案です。見比べて、いちばん良いと思う案に投票してください。スマホでも見てみてください。</p>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <label class="ctl">ページ
+      <select id="pageSel">
+        {%- for p in pages %}
+        <option value="{{ p.path }}">{{ p.label }}</option>
+        {%- endfor %}
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="表示する端末" id="devSeg">
+      <button type="button" data-dev="pc" aria-pressed="true">パソコン</button>
+      <button type="button" data-dev="sp" aria-pressed="false">スマホ</button>
+    </div>
+    <label class="ctl chk" id="syncWrap"><input type="checkbox" id="syncChk" checked> スクロールを連動</label>
+    <a class="vote-jump" href="#vote">投票する ↓</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist" aria-label="デザイン案"></div>
+    <div class="frames" id="frames"></div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <section class="vote" id="vote">
+    <div class="wrap">
+      <h2>投票</h2>
+      <p>どの案がいいですか？ 見比べたうえで、投票をお願いします。</p>
+      <ul class="cards">
+        {%- for p in plans %}
+        <li>
+          <b>Plan {{ p.id }}</b>
+          <span class="t">{{ p.title }}</span>
+          <span class="d">{{ p.desc }}</span>
+          <a class="open" href="{{ ('/' + p.path) | url }}" target="_blank" rel="noopener">単独で開く ↗</a>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- if vote.form_url %}
+      <p class="cta"><a class="btn" href="{{ vote.form_url }}" target="_blank" rel="noopener">投票フォームを開く</a></p>
+      <p class="small">フォームが別のタブで開きます。</p>
+      {%- else %}
+      <p class="cta"><span class="btn off">投票の受付は準備中です</span></p>
+      <p class="small">受付が始まったら、ここに投票ボタンが出ます。</p>
+      {%- endif %}
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">芝浦工業大学体育会自動車部（SIT-R／SCUDERIA S.I.T.）｜このページは検索に出ません</div></footer>
+
+<script type="application/json" id="plans-data">{{ plans | dump | safe }}</script>
+<script type="application/json" id="pages-data">{{ pages | dump | safe }}</script>
+<script src="{{ '/assets/hub.js' | url }}" defer></script>
+</body>
+</html>

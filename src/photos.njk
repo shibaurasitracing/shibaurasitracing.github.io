@@ -5,7 +5,7 @@ en: Photos
 cap: "Our Moments"
 ---
 <div class="container page">
-  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
+  {% include "page-title.njk" %}
   <p class="lead">旧ホームページに載っていた写真を、すべてここに集めています。合宿・イベントのアルバムは外部のGoogleフォトにあります。</p>
 
   {%- for s in photos.sections %}

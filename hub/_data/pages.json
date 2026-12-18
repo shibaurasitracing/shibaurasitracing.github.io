@@ -1,0 +1,11 @@
+[
+  { "label": "ホーム", "path": "" },
+  { "label": "部について", "path": "about/" },
+  { "label": "競技車両", "path": "cars/" },
+  { "label": "部員紹介", "path": "members/" },
+  { "label": "大会実績", "path": "results/" },
+  { "label": "写真", "path": "photos/" },
+  { "label": "よくある質問", "path": "faq/" },
+  { "label": "協賛のお願い", "path": "support/" },
+  { "label": "入部希望", "path": "join/" }
+]

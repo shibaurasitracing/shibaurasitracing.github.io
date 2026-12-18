@@ -5,6 +5,7 @@ en: Contact
 cap: "Get in Touch"
 ---
 <div class="container page">
+  {% set noEdit = true %}{% include "page-title.njk" %}
   <div class="lead"><p>取材やその他のお問い合わせは、{% if site.contact.email %}下記のメールアドレス、または{% endif %}X・InstagramのDMからご連絡ください。協賛については<a href="{{ '/support/' | url }}#sponsor-form">協賛のお願い</a>のフォームをご利用ください。ガレージの見学はいつでも歓迎しています（活動している日をお知らせします）。</p></div>
   {%- if site.contact.email %}
   <dl class="facts">

@@ -1,6 +1,6 @@
-/* 2026-12 全体UIの刷新（参考: jillion.co.jp の灰色背景・巨大な英字見出し・丸いメニュー・白い角丸カード）
-   style.css / extra.css の上に重ねる。旧デザインに戻すときは base.njk の theme.css 読み込みを消す
-   （または Git タグ design-v1）。 */
+/* Plan B（2026-12 全体UIの刷新）。参考: jillion.co.jp の灰色背景・巨大な英字見出し・丸いメニュー・白い角丸カード
+   style.css / extra.css の上に重ねる（base.njk で plan == "B" のときだけ読み込む）。
+   Plan A（旧デザイン）はこのファイルを読み込まない。 */
 
 :root{
   --bg:#E3E3E3; --paper:#FFFFFF; --ink:#1C1C1C; --ink-2:#5E5E5E;

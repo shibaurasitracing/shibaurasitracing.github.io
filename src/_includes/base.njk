@@ -21,10 +21,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{%- if plan == "A" %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:wght@400;500&display=swap">
+{%- else %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+{%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/extra.css' | url }}">
-<link rel="stylesheet" href="{{ '/assets/css/theme.css' | url }}">
+{%- if plan == "B" %}
+<link rel="stylesheet" href="{{ '/assets/css/theme-b.css' | url }}">
+{%- endif %}
 <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icons/favicon-32.png' | url }}" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icons/favicon-32-white.png' | url }}" media="(prefers-color-scheme: dark)">
@@ -32,6 +38,20 @@
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
+{%- if plan == "A" %}
+<header class="site-header">
+  <div class="in">
+    <a class="logo" href="{{ '/' | url }}"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="logo-text"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></span></a>
+    <nav aria-label="メインメニュー">
+      <ul class="menu">
+        {%- for item in nav %}
+        <li><a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+{%- else %}
 <header class="site-header">
   <div class="in">
     <a class="logo" href="{{ '/' | url }}" aria-label="{{ site.name_ja }}（トップへ）"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="wm">SIT-R</span></a>
@@ -46,9 +66,10 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span class="lbl">Menu</span><span class="ico" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
+{%- endif %}
 
 <main id="main">
-{%- if en %}
+{%- if plan == "B" and en %}
 <div class="page-head">
   <p class="cap">( {{ cap or "SCUDERIA S.I.T." }} )</p>
   <h1><span class="en">{{ en }}</span><span class="ja">{{ title }}</span></h1>
@@ -59,6 +80,9 @@
 
 <footer>
   <div class="in">
+    {%- if plan == "A" %}
+    <a class="logo" href="{{ '/' | url }}"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="logo-text"><span class="ja">{{ site.name_ja }}</span><span class="en">{{ site.name_en }}</span></span></a>
+    {%- else %}
     <a class="logo" href="{{ '/' | url }}"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="wm">SIT-R</span></a>
     <p class="fname">{{ site.name_ja }}<small>{{ site.name_en }}</small></p>
     <nav class="fnav" aria-label="フッターメニュー">
@@ -68,6 +92,7 @@
         {%- endfor %}
       </ul>
     </nav>
+    {%- endif %}
     <div class="icons">
       {%- if site.sns.x %}
       <a href="{{ site.sns.x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg></a>
@@ -84,7 +109,12 @@
     <span class="copy">©{{ site.name_ja }}</span>
   </div>
 </footer>
+{%- if plan == "B" %}
 <script src="{{ '/assets/js/nav.js' | url }}" defer></script>
+{%- endif %}
+{%- if compare.on %}
+<a class="plan-badge" href="{{ hubUrl }}" title="デザイン案を比べて投票するページへ">Plan {{ plan }}<span> ・ 比べて投票 →</span></a>
+{%- endif %}
 {%- if scripts %}
 {%- for s in scripts %}
 <script src="{{ s | url }}" defer></script>
