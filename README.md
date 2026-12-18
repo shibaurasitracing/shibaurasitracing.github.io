@@ -61,7 +61,8 @@ npm run check    # 公開前チェック
 src/
   _data/         編集される内容はすべてここ（YAML）。HTMLに直書きしない
   _includes/     共通レイアウト（base.njk）・写真ボックス
-  assets/css/    style.css = 試作版そのまま ／ extra.css = 本番化で足した最小限の指定
+  assets/css/    style.css = 試作版そのまま ／ extra.css = 本番化で足した最小限の指定 ／ theme.css = 2026-12 のUI刷新（見た目はここ）
+  assets/js/     nav.js = スマホの全画面メニュー ／ members.js = 部員の年度タブ
   assets/uploads/ 管理画面からアップロードした写真
   admin/         管理画面（Sveltia CMS）。config.yml が編集項目の定義
   *.njk          各ページ（index / about / results / members / support / join / contact）
@@ -70,7 +71,7 @@ scripts/check.mjs   公開前チェック・写真サイズ検査
 _inbox/          Xアーカイブや元写真の置き場。Git管理外（.gitignore）
 ```
 
-デザイン（色・フォント・レイアウト）は試作版から変えない決まりです。`style.css` は直さず、足す指定は `extra.css` に書いてください。
+デザインは 2026-12-18 に刷新しました（`theme.css`）。見た目を変えるときは `theme.css` に書いてください（`style.css` は試作版のまま直しません）。旧デザインは Git タグ `design-v1` に残っています。
 
 ## 4. 初回セットアップ
 

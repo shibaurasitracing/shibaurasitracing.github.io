@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: 入部希望
+en: Join
+cap: "Join Us"
 ---
 <div class="container page">
-  <h2>入部希望 {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <div class="lead">
     <p>{{ join.lead }}</p>
     {%- if join.visit %}<p>{{ join.visit }}</p>{% endif %}

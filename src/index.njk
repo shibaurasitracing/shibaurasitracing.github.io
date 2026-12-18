@@ -2,14 +2,16 @@
 layout: base.njk
 title: ""
 ---
+<div class="page-head">
+  <p class="cap">( {{ site.name_ja }} )</p>
+  <h1><span class="en">{{ site.team }}</span><span class="ja">{{ home.hero.catch }}</span></h1>
+</div>
 <div class="hero{% if home.hero.image %} has-img{% endif %}">
   {%- if home.hero.image %}
   <img src="{{ home.hero.image }}" alt="{{ home.hero.alt }}">
   {%- elif dev %}
   <span class="ph-note">ここにInstagram投稿「魂で走れ。」の元画像が入ります（home.yml の hero.image）</span>
   {%- endif %}
-  <h1>{{ home.hero.catch }}</h1>
-  <div class="team"><b>{{ site.team }}</b><span>{{ site.team_en }}</span></div>
 </div>
 
 <div class="container page" style="padding-bottom:0">

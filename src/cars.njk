@@ -1,12 +1,14 @@
 ---
 layout: base.njk
 title: 競技車両
+en: Cars
+cap: "Our Machines"
 ---
 {%- set carList = cars.items | pub(dev) %}
 {%- set currentCars = carList | whereNot("status", "retired") %}
 {%- set retiredCars = carList | where("status", "retired") %}
 <div class="container page">
-  <h2>競技車両 {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <p class="lead">我が部の競技車両たちです。各車のページで、スペック・車歴・紹介を見られます。</p>
 
   <h3>現役の車両</h3>

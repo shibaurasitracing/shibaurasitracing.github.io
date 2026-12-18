@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: 部について
+en: About
+cap: "Our Club"
 ---
 <div class="container page">
-  <h2>部について {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <p class="catch">{{ about.catch }}</p>
   <div class="lead">
     {{ about.text | markdown | safe }}

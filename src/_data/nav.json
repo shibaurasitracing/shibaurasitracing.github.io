@@ -1,38 +1,47 @@
 [
   {
     "label": "ホーム",
-    "url": "/"
+    "url": "/",
+    "en": "Home"
   },
   {
     "label": "部について",
-    "url": "/about/"
+    "url": "/about/",
+    "en": "About"
   },
   {
     "label": "競技車両",
-    "url": "/cars/"
+    "url": "/cars/",
+    "en": "Cars"
   },
   {
     "label": "部員紹介",
-    "url": "/members/"
+    "url": "/members/",
+    "en": "Members"
   },
   {
     "label": "大会実績",
-    "url": "/results/"
+    "url": "/results/",
+    "en": "Results"
   },
   {
     "label": "写真",
-    "url": "/photos/"
+    "url": "/photos/",
+    "en": "Photos"
   },
   {
     "label": "よくある質問",
-    "url": "/faq/"
+    "url": "/faq/",
+    "en": "FAQ"
   },
   {
     "label": "協賛のお願い",
-    "url": "/support/"
+    "url": "/support/",
+    "en": "Support"
   },
   {
     "label": "入部希望",
-    "url": "/join/"
+    "url": "/join/",
+    "en": "Join"
   }
 ]

@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: よくある質問
+en: FAQ
+cap: "Questions"
 ---
 <div class="container page">
-  <h2>よくあるご質問 {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <p class="lead">{{ faq.lead }}</p>
   {%- set gallery = photos.sections | sec("garage") | where("alt", "ピットでEKシビックのタイヤを交換する部員") %}
   {% include "gallery.njk" %}

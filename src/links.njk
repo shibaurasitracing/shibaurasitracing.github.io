@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: リンク
+en: Links
+cap: "Related Links"
 ---
 <div class="container page">
-  <h2>リンク {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <p class="lead">この部に関係のある団体・個人の皆様のホームページです。</p>
   {%- set gallery = photos.sections | sec("more") | where("alt", "コースを走るEKシビック") %}
   {% include "gallery.njk" %}

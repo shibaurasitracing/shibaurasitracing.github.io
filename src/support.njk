@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: 協賛のお願い
+en: Support
+cap: "Support Us"
 ---
 <div class="container page">
-  <h2>協賛のお願い {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <div class="lead">
     {{ sponsors.greeting | markdown | safe }}
   </div>

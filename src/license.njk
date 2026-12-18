@@ -1,9 +1,11 @@
 ---
 layout: base.njk
 title: 免許について
+en: License
+cap: "Driver's License"
 ---
 <div class="container page">
-  <h2>{{ faq.license.title }} {% include "edit-tag.njk" %}</h2>
+  {% if dev %}<p class="pg-edit">{% include "edit-tag.njk" %}</p>{% endif %}
   <div class="license">
     {{ faq.license.text | markdown | safe }}
     <p class="note">{{ faq.license.note }}</p>

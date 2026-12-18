@@ -1,0 +1,166 @@
+/* 2026-12 全体UIの刷新（参考: jillion.co.jp の灰色背景・巨大な英字見出し・丸いメニュー・白い角丸カード）
+   style.css / extra.css の上に重ねる。旧デザインに戻すときは base.njk の theme.css 読み込みを消す
+   （または Git タグ design-v1）。 */
+
+:root{
+  --bg:#E3E3E3; --paper:#FFFFFF; --ink:#1C1C1C; --ink-2:#5E5E5E;
+  --line:#A9A9A9; --line-soft:#C8C8C8;
+  --dark:#242424;
+  --r:12px;
+  --serif:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --latin:"Montserrat","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
+}
+html,body{background:var(--bg)}
+body{font-size:15px;line-height:2;letter-spacing:.04em;font-feature-settings:"palt"}
+::selection{background:var(--ink);color:#fff}
+
+/* ---------- 共通の見出し・ボタン ---------- */
+.container{max-width:1320px;padding-inline:clamp(16px,3vw,40px)}
+.page{padding-block:24px 40px}
+h2{font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:.08em;line-height:1.5}
+h2.latin{font-family:var(--display);font-weight:400;font-size:clamp(52px,8vw,104px);letter-spacing:-.02em;line-height:.95;text-transform:uppercase;margin-bottom:clamp(20px,3vw,36px)}
+h3{font-weight:700;font-size:19px;letter-spacing:.1em;display:flex;align-items:center;gap:12px;margin:56px 0 20px}
+h3::before{content:"";width:16px;height:2px;background:var(--ink);flex:none}
+.catch{font-weight:700;font-size:clamp(20px,2.6vw,28px);letter-spacing:.1em}
+.note,.maker,.car-meta{color:var(--ink-2)}
+.pg-edit{text-align:center;margin:0 0 18px}
+.pg-edit:empty{display:none}
+
+.btn{background:#fff;color:var(--ink);border:0;border-radius:999px;min-width:0;padding:7px 7px 7px 24px;gap:14px;font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.04em;transition:background .25s,color .25s}
+.btn:not(:has(.chev)){padding-inline:26px}
+.btn .chev{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:0;flex:none;transition:background .25s,color .25s,transform .25s}
+.btn .chev::before{content:"→";font-size:14px;line-height:1;font-family:var(--latin);font-weight:500}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:hover .chev{background:#fff;color:var(--ink);transform:translateX(2px)}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.fill .chev{background:#fff;color:var(--ink)}
+.btn.fill:hover{background:#fff;color:var(--ink)}
+.btn.fill:hover .chev{background:var(--ink);color:#fff}
+
+.photo{border-radius:10px;overflow:hidden}
+.plan,.form,.logos a,.logos div{border:0;border-radius:var(--r)}
+.logos div{border:1px dashed var(--line)}
+.form .done{border-radius:8px}
+.field input[type=text],.field input[type=email],.field select,.field textarea{border:1px solid var(--line-soft);background:#fff;border-radius:8px}
+.year-tabs button{font-family:var(--latin);font-weight:500;font-size:14px;border-radius:999px;padding:4px 18px;border-color:var(--line);color:var(--ink-2)}
+.year-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps li{border-top-color:var(--ink)}
+.facts div,.list li,.links-list li{border-color:var(--line-soft)}
+.kv{border-color:var(--line)}
+td.y,.year-heading{font-family:var(--latin);font-weight:500}
+
+/* ---------- ヘッダー（PC: 中央に固定された丸いピル） ---------- */
+.site-header{position:fixed;top:24px;left:0;right:0;z-index:100;pointer-events:none}
+.site-header .in{pointer-events:auto;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:12px 30px;display:flex;align-items:center;justify-content:flex-start;gap:30px;flex-wrap:nowrap;background:#fff;border-radius:999px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.logo .mark{height:30px;width:auto;display:block}
+.logo .wm{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.03em;padding-top:2px}
+.gnav .nav-logo{display:none}
+.gnav .menu{display:flex;flex-wrap:nowrap;gap:0 24px;margin:0;padding:0;list-style:none}
+.gnav .menu a{display:block;font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.01em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+.gnav .menu a:hover{opacity:.55}
+.gnav .menu a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.gnav .ja{display:none}
+.menu-btn{display:none}
+
+/* ---------- ページ見出し（小さな括弧つき英字＋巨大な英字タイトル＋日本語） ---------- */
+.page-head{text-align:center;padding:clamp(128px,13vw,176px) 16px clamp(28px,4vw,52px)}
+.page-head .cap{margin:0;font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.02em;line-height:1.6}
+.page-head h1{margin:.1em 0 0;font-weight:400}
+.page-head h1 .en{display:block;font-family:var(--display);font-size:clamp(68px,13.5vw,168px);letter-spacing:-.03em;line-height:.9;text-transform:uppercase;overflow-wrap:anywhere}
+.page-head h1 .ja{display:block;margin-top:clamp(12px,2vw,22px);font-size:14px;font-weight:700;letter-spacing:.14em;line-height:1.6}
+
+/* ---------- ホーム ---------- */
+.hero{height:clamp(300px,52vw,700px);border-radius:14px;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
+.hero.has-img::after{display:none}
+.feed-row h2.latin{text-align:center}
+.feed-row .foot{margin-top:28px}
+.feed-row.single.wide,.feed-row.single.xrow{padding-block:clamp(28px,5vw,64px) 0}
+.pv,.pv-frame{border-radius:var(--r);overflow:hidden}
+.x-embed .twitter-tweet{max-width:100%;overflow-wrap:anywhere}
+
+/* 写真＋文章のカード（Our Brand のカード） */
+.alt{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;padding:0;margin:0 0 clamp(20px,3vw,40px);background:var(--paper);border-radius:var(--r);overflow:hidden;align-items:stretch}
+.alt:first-of-type{margin-top:clamp(40px,6vw,88px)}
+.alt .photo{order:-1;aspect-ratio:auto;min-height:clamp(300px,34vw,460px);border-radius:0}
+.alt.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.alt.rev .photo{order:1}
+.alt .txt{align-items:center;justify-content:center;text-align:center;padding:clamp(32px,4vw,64px) clamp(24px,4vw,56px)}
+.alt .txt h2{margin:0 0 clamp(14px,1.6vw,22px);font-size:clamp(22px,2.2vw,28px)}
+.alt p{font-size:14px;line-height:2.3;margin:0}
+.alt .txt .btn{align-self:center;margin-top:clamp(22px,2.6vw,34px);background:transparent}
+.alt .txt .btn:hover{background:var(--ink)}
+
+/* 車両・部員のカードも少しやわらかく */
+.cars .photo,.members .photo,.gallery .photo{border-radius:10px}
+.car-link:hover .photo{opacity:.92}
+
+/* ---------- フッター ---------- */
+footer{background:var(--dark);color:#fff;border-top:0;margin-top:clamp(80px,12vw,160px);padding:clamp(56px,8vw,96px) 0 32px}
+footer .in{max-width:1320px;gap:26px}
+footer .logo{color:#fff;gap:12px}
+footer .logo .mark{height:54px;filter:invert(1)}
+footer .logo .wm{font-size:54px}
+.fname{margin:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:.12em;line-height:1.7}
+.fname small{display:block;font-family:var(--latin);font-size:11px;font-weight:400;letter-spacing:.06em;color:#A0A0A0}
+.fnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}
+.fnav a{font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:#fff;transition:opacity .2s}
+.fnav a:hover{opacity:.55}
+footer .icons svg{fill:#fff}
+footer .btn{background:#fff;color:var(--ink)}
+footer .btn:hover{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1px #fff}
+footer .btn .chev{background:var(--ink);color:#fff}
+footer .btn:hover .chev{background:#fff;color:var(--ink)}
+footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
+
+/* ---------- スマホ・タブレット（左上ロゴ＋右上 Menu ピル → 全画面メニュー） ---------- */
+@media (max-width:960px){
+  .site-header{position:absolute;top:0}
+  .site-header .in{display:flex;justify-content:flex-start;width:auto;max-width:none;margin:0;padding:18px 20px 0;background:none;border-radius:0;gap:0}
+  .logo .mark{height:30px}
+  .logo .wm{font-size:30px}
+  .menu-btn{display:flex;align-items:center;gap:14px;position:fixed;top:14px;right:14px;z-index:130;pointer-events:auto;height:42px;padding:4px 4px 4px 22px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--latin);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:background .3s}
+  .menu-btn .ico{position:relative;width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none}
+  .menu-btn .ico i{position:absolute;left:11px;width:12px;height:1.5px;background:#fff;border-radius:1px;transition:transform .3s,top .3s}
+  .menu-btn .ico i:first-child{top:13px}
+  .menu-btn .ico i:last-child{top:19px}
+  .nav-open .menu-btn{background:var(--bg)}
+  .nav-open .menu-btn .ico i:first-child{top:16px;transform:rotate(45deg)}
+  .nav-open .menu-btn .ico i:last-child{top:16px;transform:rotate(-45deg)}
+
+  /* 全画面メニュー（JSが動くときだけ。動かないときは通常の一覧として表示） */
+  .js .gnav{position:fixed;inset:0;z-index:120;background:var(--dark);color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:112px 45px 56px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .js.nav-open .gnav{opacity:1;visibility:visible}
+  .js.nav-open{overflow:hidden}
+  .gnav .nav-logo{display:inline-flex;position:absolute;left:20px;top:18px;color:#fff}
+  .gnav .nav-logo .mark{filter:invert(1)}
+  .gnav .menu{display:block;max-width:480px;margin:0 auto}
+  .gnav .menu li{border-bottom:1px solid rgba(255,255,255,.14)}
+  .gnav .menu a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:17px 0;font-size:25px;font-weight:500;letter-spacing:.01em;line-height:1.3}
+  .gnav .menu a:hover{opacity:.6}
+  .gnav .menu a[aria-current="page"]{text-decoration:none;color:#fff}
+  .gnav .menu a[aria-current="page"] .en::after{content:"";display:inline-block;width:7px;height:7px;margin-left:12px;border-radius:50%;background:#fff;vertical-align:middle}
+  .gnav .ja{display:inline;font-family:var(--serif);font-size:12px;font-weight:500;letter-spacing:.08em;color:#9A9A9A}
+  html:not(.js) .menu-btn{display:none}
+  html:not(.js) .gnav{padding:14px 20px 0}
+  html:not(.js) .gnav .menu{display:flex;flex-wrap:wrap;gap:4px 18px}
+  html:not(.js) .gnav .menu a{padding:2px 0;font-size:13px}
+  html:not(.js) .gnav .ja{display:none}
+  html:not(.js) .gnav .nav-logo{display:none}
+  html:not(.js) .site-header .in{flex-wrap:wrap}
+
+  .page-head{padding-top:112px}
+  .alt,.alt.rev{grid-template-columns:minmax(0,1fr)}
+  .alt .photo,.alt.rev .photo{order:-1;min-height:0;aspect-ratio:8/5}
+  .alt .txt{padding:40px 24px 44px}
+}
+@media (max-width:520px){
+  .page-head .cap{font-size:13px}
+  .hero{height:clamp(280px,92vw,460px)}
+  footer .logo .mark{height:46px}
+  footer .logo .wm{font-size:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .gnav,.menu-btn,.btn,.btn .chev{transition:none}
+}
