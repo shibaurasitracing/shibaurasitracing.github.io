@@ -9,9 +9,9 @@
 {%- set grp = nav | navGroup(page.url) %}
 {%- if grp %}
 <nav class="subnav" aria-label="{{ grp.label }}のページ">
-  <p class="subnav-title"><span class="plate">133</span>{{ grp.label }}</p>
+  <p class="subnav-title">{{ grp.label }}</p>
   <ul>
-  {%- for c in grp.children %}<li><a href="{{ c.url | url }}"{% if page.url == c.url %} aria-current="page"{% endif %}><i class="no">0{{ loop.index }}</i><b>{{ c.label }}</b><span class="go" aria-hidden="true"></span></a></li>{% endfor %}
+  {%- for c in grp.children %}<li><a href="{{ c.url | url }}"{% if page.url == c.url %} aria-current="page"{% endif %}><b>{{ c.label }}</b><span class="go" aria-hidden="true"></span></a></li>{% endfor %}
   </ul>
 </nav>
 {%- endif %}
