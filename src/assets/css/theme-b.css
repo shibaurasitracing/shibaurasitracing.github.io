@@ -100,11 +100,11 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .menu-btn{display:none}
 
 /* ---------- ページ見出し（小さな括弧つき英字＋巨大な英字タイトル＋日本語） ---------- */
-.page-head{text-align:center;padding:clamp(128px,13vw,176px) 16px clamp(28px,4vw,52px)}
+.page-head{text-align:center;padding:clamp(112px,11.5vw,160px) 16px clamp(18px,2.8vw,38px)}
 .page-head .cap{margin:0;font-family:var(--latin);font-size:15.5px;font-weight:500;letter-spacing:.02em;line-height:1.6}
 .page-head h1{margin:.1em 0 0;font-weight:400}
-.page-head h1 .en{display:block;font-family:var(--display);font-size:clamp(68px,13.5vw,168px);letter-spacing:-.03em;line-height:.9;text-transform:uppercase;overflow-wrap:anywhere}
-.page-head h1 .ja{display:block;margin-top:clamp(12px,2vw,22px);font-size:17px;font-weight:700;letter-spacing:.14em;line-height:1.6}
+.page-head h1 .en{display:block;font-family:var(--display);font-size:clamp(68px,13.5vw,168px);letter-spacing:-.03em;line-height:.85;text-transform:uppercase;overflow-wrap:anywhere}
+.page-head h1 .ja{display:block;margin-top:clamp(8px,1.4vw,16px);font-size:17px;font-weight:700;letter-spacing:.14em;line-height:1.6}
 
 /* ---------- ホーム ---------- */
 /* 部名（括弧なし）と「魂で走れ。」は他のページ見出しより大きく */
@@ -190,7 +190,7 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
   html:not(.js) .gnav .nav-logo{display:none}
   html:not(.js) .site-header .in{flex-wrap:wrap}
 
-  .page-head{padding-top:112px}
+  .page-head{padding-top:92px}
   /* 「部について」などのカード：スマホ・タブレットでは写真を文章の上に置く（横並びだと文章が窮屈になるため）。
      写真の高さは aspect-ratio に頼らず固定の高さで指定（古い端末でも潰れないように） */
   .alt,.alt.rev{grid-template-columns:minmax(0,1fr)}
