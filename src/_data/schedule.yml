@@ -1,21 +1,28 @@
 # 年間スケジュール。管理画面「日程」から編集できます。
-# todo: が付いた項目は、日付などがまだ決まっていないひな形です（決まったら埋めて、todo の行を消す）。
-year: "2027年度"
-lead: 大会・練習会・行事の予定です。連盟の発表で日程が変わることがあります。
-note: 「一年の流れ」（部について）をもとにした目安です。正確な日付は決まり次第入れます。
+# todo: が付いた項目は、まだ確認が必要なところです（決まったら埋めて、todo の行を消す）。
+# 2026年の日付は、部のX（@SIT_R）の投稿から確認した実績です。
+year: "2026年の日程（実績）"
+lead: 2026年に実際に行った大会・練習会・行事の日程です。来年度の予定の目安にしてください。
+note: 来年度の日程は、連盟の発表を待って決まり次第お知らせします。日程や場所は変わることがあります。
 watch_title: 観戦・見学をご希望の方へ
 watch_text: |
-  大会や走行会は、OB・OGの方、保護者の方、企業の方にも観戦いただけます。
-watch_todo: 観戦できる大会、集合場所、注意事項（入場の手続きなど）を書く
+  ガレージの見学は、いつでも歓迎です（新入生に限りません）。大会や走行会の観戦をご希望の方は、事前にXやメールでご連絡ください。
+watch_todo: 大会の観戦ルール（集合場所・入場の手続き・注意事項）があれば書く
 items:
-  - { date: 4月, event: 新歓カート大会, place: "", watch: false, todo: 日程・場所を入れる }
-  - { date: 5月, event: 全関東学生ジムカーナ選手権大会, place: 富士スピードウェイ, watch: true, todo: 日付を入れる }
-  - { date: 5月, event: 大宮祭, place: 大宮キャンパス, watch: true, todo: 日付を入れる }
-  - { date: 6月, event: ガレージ清掃, place: "", watch: false, todo: "" }
-  - { date: 8月, event: 全日本学生ジムカーナ選手権大会, place: 鈴鹿サーキット, watch: true, todo: 日付を入れる }
-  - { date: 8月, event: 夏整備合宿・夏合宿, place: "", watch: false, todo: 日程・場所を入れる }
+  - { date: 1〜2月, event: 新人戦の練習, place: 浅間台スポーツランド, watch: false, todo: "" }
+  - { date: 2月21日（土）, event: 新人ジムカーナ選手権大会, place: "", watch: true, todo: 会場を入れる }
+  - { date: 3月16日（月）〜18日, event: 春合宿（選手選考・OBの方の指導）, place: "", watch: false, todo: 場所を入れる }
+  - { date: 3月23日（月）〜25日, event: ガレージ清掃, place: 大宮キャンパス 第3クラブハウス棟, watch: false, todo: "" }
+  - { date: 4月6日（月）・7日, event: 新入生歓迎会（ガレージ見学・ブース展示）, place: 大宮キャンパス, watch: false, todo: "" }
+  - { date: 4月15日（水）・16日, event: 新入生説明会, place: 大宮キャンパス, watch: false, todo: "" }
+  - { date: 4月18日（土）, event: 東日本自動車部新歓フェスタ, place: "", watch: false, todo: 会場を入れる }
+  - { date: 5月, event: 大宮祭, place: 大宮キャンパス, watch: true, todo: 2026年の日付を入れる }
+  - { date: 5月23日（土）, event: 全関東学生ジムカーナ選手権大会, place: 富士スピードウェイ, watch: true, todo: 会場が合っているか確認する }
+  - { date: 6月13日（土）, event: 新歓カート, place: "", watch: false, todo: 会場を入れる }
+  - { date: 6月23日（火）, event: 走行会, place: 浅間台スポーツランド, watch: false, todo: "" }
+  - { date: 8月10日（月）, event: 本庄サーキット走行会（電大自動車部主催）, place: 本庄サーキット, watch: false, todo: "" }
+  - { date: 8月30日（日）, event: 全日本学生ジムカーナ選手権大会, place: 鈴鹿サーキット, watch: true, todo: 会場が合っているか確認する }
+  - { date: 9月2日（水）〜4日, event: 整備合宿, place: 大宮キャンパス, watch: false, todo: 場所が合っているか確認する }
+  - { date: 9月14日（月）〜16日, event: 夏合宿, place: 宝台樹, watch: false, todo: 正式な場所の名前を入れる }
   - { date: 10月, event: 芝浦祭, place: "", watch: true, todo: 日付を入れる }
-  - { date: 12月, event: 納会, place: "", watch: false, todo: "" }
-  - { date: 1月, event: ガレージ大掃除, place: "", watch: false, todo: "" }
-  - { date: 2月, event: 春整備合宿・新人ジムカーナ選手権, place: "", watch: false, todo: 日程・場所を入れる }
-  - { date: 3月, event: 春合宿・追いコン, place: "", watch: false, todo: "" }
+  - { date: 12月, event: 納会, place: "", watch: false, todo: 日付を入れる }
