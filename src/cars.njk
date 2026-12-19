@@ -11,6 +11,23 @@ cap: "Our Machines"
   {% include "page-title.njk" %}
   <p class="lead">我が部の競技車両たちです。各車のページで、スペック・車歴・紹介を見られます。</p>
 
+  {%- set champ = carList | where("id", cars.champion.id) | first %}
+  {%- if champ %}
+  <section class="champion" aria-label="{{ cars.champion.label }}">
+    <p class="ch-label"><span>{{ cars.champion.label }}</span></p>
+    <a class="ch-in" href="{{ ('/cars/' + champ.id + '/') | url }}">
+      {%- set ph_src = champ.photo %}{% set ph_alt = (champ.maker + " " + champ.name) | trim %}{% set ph_tone = champ.tone %}{% set ph_caption = "写真" %}
+      {% include "photo.njk" %}
+      <div class="ch-txt">
+        <p class="ch-sub">{{ champ.maker }} {{ champ.name }}／{{ champ.nickname }}</p>
+        <h3 class="ch-title">{{ cars.champion.title }}</h3>
+        <p>{{ cars.champion.text }}</p>
+        <p class="ch-more">この車のページへ <span aria-hidden="true">→</span></p>
+      </div>
+    </a>
+  </section>
+  {%- endif %}
+
   <h3>現役の車両</h3>
   <ul class="cars">
     {%- for c in currentCars %}

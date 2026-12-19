@@ -3,13 +3,19 @@
 # 「引退した車両」は新飯田さんがまとめた sit-r-inside の「歴代活躍車両」(旧Wix＋さらに古いFC2サイトの引退車両)から移したもの。
 # status: retired は「引退した車両」に出ます。small: true の写真は旧サイトの小さな切り出し画像です。
 note: ''
+# ページ最上部に飾る「チャンピオンマシン」。id は下の items のどれか
+champion:
+  id: dc2
+  label: HALL OF FAME — CHAMPION MACHINE
+  title: 芝浦の魂を背負い、頂点を走り抜いた不滅の一台
+  text: 2017年の導入から2026年の勇退まで、全関東・全日本の数多くの大会で芝浦の代表として走り続けました。最後の全日本では個人優勝・団体優勝。記録にも記憶にも残る、チャンピオンマシンです。
 items:
   - id: dc2
     maker: Honda
     name: インテグラ タイプR（DC2）
     nickname: 黒インテ
     role: 大会車両（2026年度で勇退）
-    status: current
+    status: retired
     specs:
       - 96spec
       - 機械式LSD

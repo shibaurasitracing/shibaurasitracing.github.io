@@ -228,3 +228,19 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
 table{border:1px solid var(--ink)}
 th,td{border-color:var(--ink)}
 .tbl-wrap{overflow-x:auto}
+
+/* ===== チャンピオンマシン（競技車両ページの最上部）===== */
+.champion{margin:8px 0 56px;border:1px solid var(--ink);padding:8px;position:relative}
+.champion::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);pointer-events:none}
+.ch-label{display:flex;align-items:center;gap:14px;margin:0;padding:14px 20px 10px;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.28em}
+.ch-label::before,.ch-label::after{content:"";height:1px;background:var(--ink);flex:1}
+.ch-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;text-decoration:none;color:inherit;background:var(--paper)}
+.ch-in .photo{aspect-ratio:auto;min-height:clamp(240px,30vw,420px);outline:0!important}
+.ch-txt{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px;border-left:1px solid var(--ink)}
+.ch-sub{margin:0;font-family:var(--latin);font-size:13.5px;letter-spacing:.12em;color:var(--ink-2)}
+.container.page .ch-txt h3.ch-title{display:block;margin:0;padding:0 0 14px;border-bottom:2px solid var(--ink);font-size:clamp(20px,2.3vw,28px);line-height:1.5;letter-spacing:.06em}
+.ch-title::before{display:none}
+.ch-txt p{margin:0;font-size:15.5px;line-height:1.9}
+.ch-more{font-family:var(--latin);font-weight:600;letter-spacing:.08em;margin-top:6px!important}
+.ch-in:hover .ch-more{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:860px){.ch-in{grid-template-columns:1fr}.ch-txt{border-left:0;border-top:1px solid var(--ink)}.ch-in .photo{min-height:0;height:clamp(200px,52vw,320px)}}
