@@ -292,3 +292,27 @@ footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spa
   .gnav .menu .sub li{border:0}
   .gnav .menu .sub a{display:inline-block;padding:5px 14px 5px 0;font-size:14.5px;color:#BDBDBD;font-weight:500}
 }
+
+/* ===== 詳細文を少し大きく ===== */
+body{font-size:18px}
+.alt p,.container.page p,.container.page li,.container.page dd,.container.page td{font-size:17.5px}
+.ch-txt p{font-size:16.5px}.note{font-size:16px}.lead{font-size:18.5px}
+.car-detail,.plan ul,.steps li,.members dl,.list span,.links-list p,.field label,.field input[type=text],.field input[type=email],.field select,.field textarea,.checks,.form .done{font-size:17px}
+.subnav a{font-size:15.5px}
+.car-meta,.field .hint,.form .privacy,.honor-note{font-size:15.5px}
+
+/* ===== ホーム：1画面に収める（PC=左に文字・右に写真／スマホ=上に文字・下に写真）===== */
+.page-head.home .cap{color:#1B3D2F}
+.fold{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.fold .page-head.home{padding:84px 16px 16px}
+.fold .page-head.home h1 .en{font-size:clamp(56px,17vw,96px)}
+.fold .page-head.home h1 .ja{margin-top:10px;font-size:clamp(22px,6.4vw,32px)}
+.fold .hero{flex:1 1 auto;height:auto;min-height:260px;position:relative;margin:0 clamp(8px,1.4vw,20px) clamp(8px,1.4vw,20px)}
+.fold .hero > img{object-position:38% 42%}
+@media (min-width:900px){
+  .fold{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:100vh;height:100svh;min-height:560px;max-height:1100px}
+  .fold .page-head.home{align-self:center;padding:96px 24px 40px}
+  .fold .page-head.home h1 .en{font-size:clamp(64px,8.6vw,150px)}
+  .fold .page-head.home h1 .ja{margin-top:clamp(14px,2vw,28px);font-size:clamp(24px,2.7vw,44px)}
+  .fold .hero{margin:100px clamp(12px,1.6vw,24px) clamp(12px,1.6vw,24px) 0;min-height:0}
+}

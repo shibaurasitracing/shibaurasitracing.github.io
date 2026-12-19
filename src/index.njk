@@ -2,6 +2,7 @@
 layout: base.njk
 title: ""
 ---
+<div class="fold">
 {%- if plan == "B" %}
 <div class="page-head home">
   <p class="cap">{{ site.name_ja }}</p>
@@ -18,6 +19,7 @@ title: ""
   <h1>{{ home.hero.catch }}</h1>
   <div class="team"><b>{{ site.team }}</b><span>{{ site.team_en }}</span></div>
   {%- endif %}
+</div>
 </div>
 
 <div class="container page" style="padding-bottom:0">
