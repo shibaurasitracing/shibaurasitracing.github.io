@@ -3,12 +3,13 @@
 芝浦工業大学体育会自動車部（SIT-R／SCUDERIA S.I.T.）の公式サイト。経緯・決定事項・TODOは HANDOFF.md を必ず先に読むこと。
 
 ## 前提
-- デザインは複数案を並べて比較・投票中（2026-12-18〜）。URL は `/planA/`（旧デザイン）・`/planB/`（新デザイン、参考 jillion.co.jp）。直下 `/` は比較・投票ページ（`hub/`）。中身（文章・写真・データ）は全案で共通
-  - Plan A = 旧デザイン（`site/index.html` の試作版そのまま：#F7F7F7、明朝 Shippori Mincho、EB Garamond）= `style.css` ＋ `extra.css` のみ。Plan B = それに `theme-b.css`（灰色 #E3E3E3、Bebas Neue/Noto Sans JP/Montserrat、丸いピルのメニュー、白い角丸カード）と `nav.js` を重ねたもの。ライトテーマのみ
-  - テンプレートは `plan` 変数（"A"/"B"）で分岐（`base.njk` のヘッダー・フッター・フォント、`index.njk` の冒頭、`page-title.njk`）。見た目の変更は `theme-b.css`（B）／ `style.css` は直さない
-  - 案を足す（Plan C）: `hub/_data/plans.json` に1件追加 → `theme-c.css` を作り `base.njk` で `plan == "C"` のとき読み込む → 必要ならテンプレートに C の分岐。ビルドは自動で `/planC/` を出力する
-  - 案が決まったら: 勝った案を `/` に出すよう `scripts/build.mjs` を直し（hub と他案を外す）、`src/_data/compare.json` の `on` を false に。旧デザイン単体は Git タグ `design-v1`
-  - 投票: 比較ページ（hub）のボタン → 投票API `SIT-R-Vote`（別リポジトリ niida920214/sit-r-vote・非公開、Vercel team yahagi-lab-dicks、共用 Upstash の `sitrvote:votes`）。1ブラウザ1票・変更/取り消し可・匿名。コメントは API で返さず Upstash の画面でのみ読む。投票が終わったら Vercel の sit-r-vote プロジェクトを削除し、`hub/_data/vote.json` の `api` を空にする
+- デザインは **Plan B を公開サイト本体（直下 `/`）に採用**（2026-12-19 確定。投票は廃止）。内輪用に `/planA/`（旧デザイン）・`/planB/`（Bの単体）・`/compare/`（2案を並べて比べるページ。`hub/`）も出力する（どこからもリンクしない・noindex）。中身（文章・写真・データ）は全案で共通
+  - Plan A = 旧デザイン（`site/index.html` の試作版そのまま：#F7F7F7、明朝 Shippori Mincho、EB Garamond）= `style.css` ＋ `extra.css` のみ。Plan B = それに `theme-b.css`（灰色 #E3E3E3、丸いピルのメニュー、白い角丸カード。日本語は Plan A と同じ明朝 Shippori Mincho、英字は Bebas Neue / Montserrat、文字は style.css より一回り大きい）と `nav.js` を重ねたもの。ライトテーマのみ
+  - テンプレートは `plan` 変数（"A"/"B"）で分岐（`base.njk` のヘッダー・フッター・フォント、`index.njk` の冒頭、`page-title.njk`）。右下の「Plan X」札は `badge`（`PLAN_BADGE=1` の内輪用ビルドだけ）。見た目の変更は `theme-b.css`（B）／ `style.css` は直さない
+  - ビルド（`scripts/build.mjs`）: `_site/` = Plan B ＋ 管理画面（`INCLUDE_ADMIN=1`）、`_site/planA/`・`_site/planB/` = 内輪用、`_site/compare/` = 比較ページ。本体の案は build.mjs の `MAIN_PLAN`
+  - 案を足す（Plan C）: `hub/_data/plans.json` に1件追加 → `theme-c.css` を作り `base.njk` で `plan == "C"` のとき読み込む → 必要ならテンプレートに C の分岐。`/planC/` が自動で出る
+  - 内輪用ページが要らなくなったら: `scripts/build.mjs` の `for (const p of plans)` と比較ページのビルドを消す。旧デザイン単体は Git タグ `design-v1`
+  - 過去に投票機能を付けた（API `SIT-R-Vote`、別リポジトリ niida920214/sit-r-vote・非公開、Vercel team yahagi-lab-dicks、共用 Upstash の `sitrvote:` キー）が、2026-12-19 に廃止。Vercel の sit-r-vote プロジェクトは削除してよい（API の呼び出し元はもう無い）
   - 左上・右下の装飾マーク（参考サイトの「J」）は入れない（ユーザー指定）
 - 公開先は GitHub Pages。後輩が Git を使わず管理画面（Sveltia/Decap CMS）から更新できること
 - 編集される情報（部について、大会実績、競技車両、部員紹介、協賛企業）はデータファイルに分け、HTMLに直書きしない
@@ -25,7 +26,7 @@
 ## 構成とコマンド（2026-12-07 土台づくり済み）
 - 静的サイトジェネレーター Eleventy 3（`eleventy.config.js`）＋ 管理画面 Sveltia CMS（`src/admin/config.yml`）。詳細は README.md
 - 編集される内容は `src/_data/*.yml`。ページは `src/*.njk`。CSS は `src/assets/css/style.css`（試作版そのまま・直さない）・`extra.css`（追加分・全案共通）・`theme-b.css`（Plan B の見た目）
-- `npm run dev`（Plan B）／ `npm run dev:A`（Plan A）／ `npm run dev:hub`（比較ページ）：要確認タグ・下書きも表示。`npm run build`（公開用。全案＋hub を `_site/` に出力。タグ・下書き・同意のない部員は出ない）／ `npm run build:one`（1案だけ素早く。環境変数 PLAN）／ `npm run check`（公開前チェック）
+- `npm run dev`（Plan B。`/admin/` も開ける）／ `npm run dev:A`（Plan A）／ `npm run dev:hub`（比較ページ）：要確認タグ・下書きも表示。`npm run build`（公開用。本体（B）＋ 内輪用の各案 ＋ 比較ページを `_site/` に出力。タグ・下書き・同意のない部員は出ない）／ `npm run build:one`（1案だけ素早く。環境変数 PLAN）／ `npm run check`（公開前チェック）
 - 未確定の項目は、データに `todo:`（開発画面だけにタグ表示）や `draft: true`（公開サイトに出さない）を付けて管理する。推測で埋めない
 - 管理画面の項目を変えたら `src/admin/config.yml` も同じ形に直す（データと config.yml の項目名を一致させる）
 - 公開サイトは `site.yml` の `noindex: true` の間は検索に載らない。公開準備ができたら false にして `url` を入れる

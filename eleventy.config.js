@@ -8,8 +8,9 @@ import eleventyImage, { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 // 独自ドメインやローカルでは未指定（"/"）でよい。
 const pathPrefix = process.env.PATH_PREFIX || "/";
 // デザイン案（Plan A / B …）ごとに別フォルダへ出力する。scripts/build.mjs が案ごとに環境変数を変えて呼ぶ。
-//   SITE_MODE=plan（既定）: src/ をビルド。PLAN=A|B でデザインを切り替え、OUT_DIR=_site/planB などへ出力
-//   SITE_MODE=hub        : hub/（比較・投票ページ）と管理画面を _site/ 直下へ出力
+//   SITE_MODE=plan（既定）: src/ をビルド。PLAN=A|B でデザインを切り替え、OUT_DIR=_site/planA などへ出力
+//     公開サイトの本体（直下 /）は PLAN=B・INCLUDE_ADMIN=1（管理画面 /admin/ も一緒に出す）
+//   SITE_MODE=hub        : hub/（内輪用の比較ページ。/compare/）を出力
 const mode = process.env.SITE_MODE || "plan";
 const plan = process.env.PLAN || "B";
 const outDir = (process.env.OUT_DIR || "_site").replace(/\\/g, "/");
@@ -22,9 +23,11 @@ export default function (eleventyConfig) {
   // 開発モード（npm run dev）だけ「要確認」「管理画面で編集可」タグや下書きを表示する。
   // npm run build（公開用）では出さない。
   eleventyConfig.addGlobalData("dev", () => process.env.ELEVENTY_RUN_MODE !== "build");
-  // どのデザイン案か（A/B/…）と、比較・投票ページ（hub）の場所
+  // どのデザイン案か（A/B/…）、比較ページ（hub）の場所、サイト本体（直下）の場所。badge=案フォルダの札を出すか
   eleventyConfig.addGlobalData("plan", () => plan);
-  eleventyConfig.addGlobalData("hubUrl", () => process.env.HUB_URL || "/");
+  eleventyConfig.addGlobalData("hubUrl", () => process.env.HUB_URL || "/compare/");
+  eleventyConfig.addGlobalData("rootUrl", () => process.env.ROOT_URL || "/");
+  eleventyConfig.addGlobalData("badge", () => process.env.PLAN_BADGE === "1");
 
   // 本番では下書き(draft)と掲載同意のない(consent: false)項目を除く
   eleventyConfig.addFilter("pub", (items, dev) =>
@@ -60,12 +63,22 @@ export default function (eleventyConfig) {
     },
   });
 
+  const withAdmin = process.env.INCLUDE_ADMIN === "1" || process.env.ELEVENTY_RUN_MODE === "serve";
   if (mode === "hub") {
-    // 比較・投票ページ ＋ 管理画面（/admin/ はこれまで通り直下に置く）
+    // 内輪用の比較ページ
     eleventyConfig.addPassthroughCopy({ "hub/assets": "assets" });
+  } else {
+    eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
+    eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
+  }
+  // 管理画面の index.html はテンプレートとして処理させない（各案のフォルダに /planA/admin/ ができるのを防ぐ）
+  eleventyConfig.ignores.add("src/admin/**");
+  if (withAdmin && mode !== "hub") {
+    // 管理画面（/admin/）。公開サイト本体のビルド（と開発サーバー）だけに入れる
     eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
     eleventyConfig.addPassthroughCopy({ "node_modules/@sveltia/cms/dist": "admin/cms" });
-
     // 管理画面(Sveltia CMS)の配信物から、使わない sourcemap と ES module 版を取り除く（約34MB→約5MB）
     eleventyConfig.on("eleventy.after", async ({ dir }) => {
       const root = path.join(dir.output, "admin", "cms");
@@ -78,16 +91,6 @@ export default function (eleventyConfig) {
       };
       await walk(root).catch(() => {});
     });
-  } else {
-    eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
-    eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
-    eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
-    eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
-    // 開発サーバー（npm run dev）のときだけ、管理画面も同じ場所で開けるようにする
-    if (process.env.ELEVENTY_RUN_MODE === "serve") {
-      eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
-      eleventyConfig.addPassthroughCopy({ "node_modules/@sveltia/cms/dist": "admin/cms" });
-    }
   }
 
   return {

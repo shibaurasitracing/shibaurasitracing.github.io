@@ -24,7 +24,7 @@
 {%- if plan == "A" %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:wght@400;500&display=swap">
 {%- else %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
 {%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/extra.css' | url }}">
@@ -112,8 +112,8 @@
 {%- if plan == "B" %}
 <script src="{{ '/assets/js/nav.js' | url }}" defer></script>
 {%- endif %}
-{%- if compare.on %}
-<a class="plan-badge" href="{{ hubUrl }}" title="デザイン案を比べて投票するページへ">Plan {{ plan }}<span> ・ 比べて投票 →</span></a>
+{%- if badge %}
+<a class="plan-badge" href="{{ hubUrl }}" title="デザイン案を比べるページへ">Plan {{ plan }}<span> ・ 比較ページへ →</span></a>
 {%- endif %}
 {%- if scripts %}
 {%- for s in scripts %}

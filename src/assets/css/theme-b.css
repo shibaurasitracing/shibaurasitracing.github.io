@@ -7,27 +7,62 @@
   --line:#A9A9A9; --line-soft:#C8C8C8;
   --dark:#242424;
   --r:12px;
-  --serif:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
-  --latin:"Montserrat","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  /* 日本語は Plan A と同じ明朝（Shippori Mincho）、英数字は Montserrat。Montserrat に無い日本語の字が明朝に落ちる */
+  --serif:"Montserrat","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --latin:"Montserrat","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
   --display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
 }
 html,body{background:var(--bg)}
-body{font-size:15px;line-height:2;letter-spacing:.04em;font-feature-settings:"palt"}
+body{font-size:17px;line-height:2;letter-spacing:.06em}
 ::selection{background:var(--ink);color:#fff}
+
+/* ---------- 文字を大きく（style.css の小さめの指定を、Plan B では一回り大きく） ---------- */
+.note{font-size:15px}
+.maker{font-size:16px}
+.cars .name{font-size:19px}
+.cars.retired .name{font-size:18px}
+.cars.older .name{font-size:16px}
+.car-meta{font-size:14.5px}
+.car-detail{font-size:16px}
+.car-detail summary,.car-detail h4{font-size:15px}
+.members .who b{font-size:20px}
+.members .who small{font-size:14.5px}
+.members dl{font-size:16px}
+thead th{font-size:14.5px}
+td.y{font-size:19px}
+.list span{font-size:16px}
+.kv b{font-size:28px}
+.kv span{font-size:14.5px}
+.plan h4{font-size:20px}
+.plan .price{font-size:16px}
+.plan ul{font-size:16px}
+.steps li{font-size:16px}
+.steps li::before{font-size:14px}
+.steps b{font-size:17.5px}
+.field label,.field legend{font-size:16.5px}
+.field .hint{font-size:14.5px}
+.field input[type=text],.field input[type=email],.field select,.field textarea{font-size:16px}
+.checks{font-size:16px}
+.form .privacy{font-size:14.5px}
+.form .done{font-size:16px}
+.links-list p{font-size:15.5px}
+.year-heading{font-size:20px}
+.logos .name,.logos div{font-size:14px}
+.pv{font-size:14.5px}
 
 /* ---------- 共通の見出し・ボタン ---------- */
 .container{max-width:1320px;padding-inline:clamp(16px,3vw,40px)}
 .page{padding-block:24px 40px}
 h2{font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:.08em;line-height:1.5}
 h2.latin{font-family:var(--display);font-weight:400;font-size:clamp(52px,8vw,104px);letter-spacing:-.02em;line-height:.95;text-transform:uppercase;margin-bottom:clamp(20px,3vw,36px)}
-h3{font-weight:700;font-size:19px;letter-spacing:.1em;display:flex;align-items:center;gap:12px;margin:56px 0 20px}
+h3{font-weight:700;font-size:21px;letter-spacing:.1em;display:flex;align-items:center;gap:12px;margin:56px 0 20px}
 h3::before{content:"";width:16px;height:2px;background:var(--ink);flex:none}
 .catch{font-weight:700;font-size:clamp(20px,2.6vw,28px);letter-spacing:.1em}
 .note,.maker,.car-meta{color:var(--ink-2)}
 .pg-edit{text-align:center;margin:0 0 18px}
 .pg-edit:empty{display:none}
 
-.btn{background:#fff;color:var(--ink);border:0;border-radius:999px;min-width:0;padding:7px 7px 7px 24px;gap:14px;font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.04em;transition:background .25s,color .25s}
+.btn{background:#fff;color:var(--ink);border:0;border-radius:999px;min-width:0;padding:7px 7px 7px 24px;gap:14px;font-family:var(--latin);font-weight:600;font-size:15.5px;letter-spacing:.04em;transition:background .25s,color .25s}
 .btn:not(:has(.chev)){padding-inline:26px}
 .btn .chev{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:0;flex:none;transition:background .25s,color .25s,transform .25s}
 .btn .chev::before{content:"→";font-size:14px;line-height:1;font-family:var(--latin);font-weight:500}
@@ -43,7 +78,7 @@ h3::before{content:"";width:16px;height:2px;background:var(--ink);flex:none}
 .logos div{border:1px dashed var(--line)}
 .form .done{border-radius:8px}
 .field input[type=text],.field input[type=email],.field select,.field textarea{border:1px solid var(--line-soft);background:#fff;border-radius:8px}
-.year-tabs button{font-family:var(--latin);font-weight:500;font-size:14px;border-radius:999px;padding:4px 18px;border-color:var(--line);color:var(--ink-2)}
+.year-tabs button{font-family:var(--latin);font-weight:500;font-size:15.5px;border-radius:999px;padding:4px 18px;border-color:var(--line);color:var(--ink-2)}
 .year-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .steps li{border-top-color:var(--ink)}
 .facts div,.list li,.links-list li{border-color:var(--line-soft)}
@@ -58,7 +93,7 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .logo .wm{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.03em;padding-top:2px}
 .gnav .nav-logo{display:none}
 .gnav .menu{display:flex;flex-wrap:nowrap;gap:0 24px;margin:0;padding:0;list-style:none}
-.gnav .menu a{display:block;font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.01em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+.gnav .menu a{display:block;font-family:var(--latin);font-size:15.5px;font-weight:500;letter-spacing:.01em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:opacity .2s}
 .gnav .menu a:hover{opacity:.55}
 .gnav .menu a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .gnav .ja{display:none}
@@ -66,10 +101,10 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 
 /* ---------- ページ見出し（小さな括弧つき英字＋巨大な英字タイトル＋日本語） ---------- */
 .page-head{text-align:center;padding:clamp(128px,13vw,176px) 16px clamp(28px,4vw,52px)}
-.page-head .cap{margin:0;font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.02em;line-height:1.6}
+.page-head .cap{margin:0;font-family:var(--latin);font-size:15.5px;font-weight:500;letter-spacing:.02em;line-height:1.6}
 .page-head h1{margin:.1em 0 0;font-weight:400}
 .page-head h1 .en{display:block;font-family:var(--display);font-size:clamp(68px,13.5vw,168px);letter-spacing:-.03em;line-height:.9;text-transform:uppercase;overflow-wrap:anywhere}
-.page-head h1 .ja{display:block;margin-top:clamp(12px,2vw,22px);font-size:14px;font-weight:700;letter-spacing:.14em;line-height:1.6}
+.page-head h1 .ja{display:block;margin-top:clamp(12px,2vw,22px);font-size:17px;font-weight:700;letter-spacing:.14em;line-height:1.6}
 
 /* ---------- ホーム ---------- */
 .hero{height:clamp(300px,52vw,700px);border-radius:14px;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
@@ -78,7 +113,6 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .feed-row .foot{margin-top:28px}
 .feed-row.single.wide,.feed-row.single.xrow{padding-block:clamp(28px,5vw,64px) 0}
 .pv,.pv-frame{border-radius:var(--r);overflow:hidden}
-.x-embed .twitter-tweet{max-width:100%;overflow-wrap:anywhere}
 
 /* 写真＋文章のカード（Our Brand のカード） */
 .alt{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;padding:0;margin:0 0 clamp(20px,3vw,40px);background:var(--paper);border-radius:var(--r);overflow:hidden;align-items:stretch}
@@ -88,7 +122,7 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .alt.rev .photo{order:1}
 .alt .txt{align-items:center;justify-content:center;text-align:center;padding:clamp(32px,4vw,64px) clamp(24px,4vw,56px)}
 .alt .txt h2{margin:0 0 clamp(14px,1.6vw,22px);font-size:clamp(22px,2.2vw,28px)}
-.alt p{font-size:14px;line-height:2.3;margin:0}
+.alt p{font-size:16px;line-height:2.2;margin:0}
 .alt .txt .btn{align-self:center;margin-top:clamp(22px,2.6vw,34px);background:transparent}
 .alt .txt .btn:hover{background:var(--ink)}
 
@@ -102,10 +136,10 @@ footer .in{max-width:1320px;gap:26px}
 footer .logo{color:#fff;gap:12px}
 footer .logo .mark{height:54px;filter:invert(1)}
 footer .logo .wm{font-size:54px}
-.fname{margin:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:.12em;line-height:1.7}
-.fname small{display:block;font-family:var(--latin);font-size:11px;font-weight:400;letter-spacing:.06em;color:#A0A0A0}
+.fname{margin:0;text-align:center;font-size:15.5px;font-weight:700;letter-spacing:.12em;line-height:1.7}
+.fname small{display:block;font-family:var(--latin);font-size:12px;font-weight:400;letter-spacing:.06em;color:#A0A0A0}
 .fnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}
-.fnav a{font-family:var(--latin);font-size:14px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:#fff;transition:opacity .2s}
+.fnav a{font-family:var(--latin);font-size:15.5px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:#fff;transition:opacity .2s}
 .fnav a:hover{opacity:.55}
 footer .icons svg{fill:#fff}
 footer .btn{background:#fff;color:var(--ink)}
@@ -120,7 +154,7 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
   .site-header .in{display:flex;justify-content:flex-start;width:auto;max-width:none;margin:0;padding:18px 20px 0;background:none;border-radius:0;gap:0}
   .logo .mark{height:30px}
   .logo .wm{font-size:30px}
-  .menu-btn{display:flex;align-items:center;gap:14px;position:fixed;top:14px;right:14px;z-index:130;pointer-events:auto;height:42px;padding:4px 4px 4px 22px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--latin);font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:background .3s}
+  .menu-btn{display:flex;align-items:center;gap:14px;position:fixed;top:14px;right:14px;z-index:130;pointer-events:auto;height:42px;padding:4px 4px 4px 22px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--latin);font-size:14.5px;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:background .3s}
   .menu-btn .ico{position:relative;width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none}
   .menu-btn .ico i{position:absolute;left:11px;width:12px;height:1.5px;background:#fff;border-radius:1px;transition:transform .3s,top .3s}
   .menu-btn .ico i:first-child{top:13px}
@@ -141,7 +175,7 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
   .gnav .menu a:hover{opacity:.6}
   .gnav .menu a[aria-current="page"]{text-decoration:none;color:#fff}
   .gnav .menu a[aria-current="page"] .en::after{content:"";display:inline-block;width:7px;height:7px;margin-left:12px;border-radius:50%;background:#fff;vertical-align:middle}
-  .gnav .ja{display:inline;font-family:var(--serif);font-size:12px;font-weight:500;letter-spacing:.08em;color:#9A9A9A}
+  .gnav .ja{display:inline;font-family:var(--serif);font-size:13.5px;font-weight:500;letter-spacing:.08em;color:#9A9A9A}
   html:not(.js) .menu-btn{display:none}
   html:not(.js) .gnav{padding:14px 20px 0}
   html:not(.js) .gnav .menu{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -156,7 +190,7 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
   .alt .txt{padding:40px 24px 44px}
 }
 @media (max-width:520px){
-  .page-head .cap{font-size:13px}
+  .page-head .cap{font-size:14.5px}
   .hero{height:clamp(280px,92vw,460px)}
   footer .logo .mark{height:46px}
   footer .logo .wm{font-size:46px}

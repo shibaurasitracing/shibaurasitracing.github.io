@@ -71,7 +71,7 @@ scripts/check.mjs   公開前チェック・写真サイズ検査
 _inbox/          Xアーカイブや元写真の置き場。Git管理外（.gitignore）
 ```
 
-デザインは案を並べて比較中です（2026-12-18〜）。公開URLは `…/planA/`（旧デザイン）、`…/planB/`（新デザイン）、直下 `/` が「比べて投票」ページ（`hub/`）です。文章・写真・データは全案で共通で、管理画面で直すと全案に反映されます。見た目を変えるときは Plan B なら `theme-b.css` に書いてください（`style.css` は試作版のまま直しません）。ローカルでは `npm run dev`（B）／`npm run dev:A`／`npm run dev:hub`。案を足す（Plan C）・案が決まったあとの片づけ方は CLAUDE.md を見てください。投票はサイト内で1タップ（投票API＝別リポジトリ `SIT-R-Vote`、Vercel の `https://sit-r-vote.vercel.app/api/vote`、Upstash Redis の `sitrvote:` キー）。URLは `hub/_data/vote.json` の `api`。API が空なら `form_url`（Googleフォーム）、それも空なら「準備中」を表示します。旧デザインは Git タグ `design-v1` にも残っています。
+**公開サイト（`https://shibaurasitracing.github.io/`）は Plan B のデザイン**です（2026-12-19 に確定。灰色の背景・丸いメニュー・白い角丸カード。日本語は明朝 Shippori Mincho、英字は Bebas Neue / Montserrat、文字は一回り大きめ）。内輪用に、旧デザインの Plan A（`…/planA/`）、Plan B 単体（`…/planB/`）、2案を並べて見る比較ページ（`…/compare/`）も一緒に出力しますが、どこからもリンクせず、検索にも出ません（右下に「Plan A」の札が出るのはこの内輪用ページだけ）。投票機能は 2026-12-19 に廃止しました（投票API `SIT-R-Vote` は不要になったので Vercel のプロジェクト `sit-r-vote` は削除してよい）。文章・写真・データは全案で共通で、管理画面で直すと全案に反映されます。見た目を変えるときは `theme-b.css` に書いてください（`style.css` は試作版のまま直しません）。ローカルでは `npm run dev`（B）／`npm run dev:A`／`npm run dev:hub`。案を足す（Plan C）には `hub/_data/plans.json` に1件足して `theme-c.css` を作ります（詳細は CLAUDE.md）。
 
 ## 4. 初回セットアップ
 
