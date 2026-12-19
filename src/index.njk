@@ -77,6 +77,7 @@ title: ""
   <div class="alt{% if loop.index0 % 2 == 1 %} rev{% endif %}">
     <div class="txt">
       <h2>{{ b.title }}</h2>
+      {%- if b.honor %}<p class="honor-mini"><span class="gold">全日本 日本一</span></p>{% endif %}
       <p>{{ b.text | br | safe }}</p>
       <a class="btn" href="{{ b.link | url }}">{{ b.button }} <span class="chev">›</span></a>
     </div>

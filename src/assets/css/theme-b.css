@@ -244,3 +244,36 @@ th,td{border-color:var(--ink)}
 .ch-more{font-family:var(--latin);font-weight:600;letter-spacing:.08em;margin-top:6px!important}
 .ch-in:hover .ch-more{text-decoration:underline;text-underline-offset:5px}
 @media (max-width:860px){.ch-in{grid-template-columns:1fr}.ch-txt{border-left:0;border-top:1px solid var(--ink)}.ch-in .photo{min-height:0;height:clamp(200px,52vw,320px)}}
+
+/* ===== アクセントカラー（芝浦工業大学のシンボルの深緑）===== */
+:root{--accent:#2C5A47;--accent-soft:#E4EDE8;--gold:#FFC91A}
+h3::before{background:var(--accent);width:22px;height:4px}
+.container.page h3{border-bottom-color:var(--accent)}
+.catch{border-top-color:var(--accent)}
+.steps li{border-top-color:var(--accent)}
+.steps li::before,.facts dt,.year-heading{color:var(--accent)}
+.faq dt:first-of-type{border-top-color:var(--accent)}
+.btn .chev{background:var(--accent)}
+.btn:hover{background:var(--accent);color:#fff}
+.gnav .menu a[aria-current="page"]{text-decoration-color:var(--accent)}
+.container.page .lead a,.container.page .note a,.container.page .plain a{color:var(--accent);text-underline-offset:4px}
+.page-head h1 .en{color:var(--ink)}
+.page-head .cap{color:var(--accent)}
+footer{border-top:4px solid var(--accent)}
+.champion{border-color:var(--accent)}.champion::before{border-color:var(--accent)}
+.ch-label{color:var(--accent)}.ch-label::before,.ch-label::after{background:var(--accent)}
+.ch-txt{border-left-color:var(--accent)}
+.container.page h3.ch-title{border-bottom-color:var(--accent)}
+.ch-more{color:var(--accent)}
+.fresh-ok{color:var(--accent)}
+footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spacing:.06em;opacity:.7;text-align:center}
+
+/* ===== 金の蛍光ペン ===== */
+.gold{background:linear-gradient(177deg,transparent 0 30%,var(--gold) 30% 90%,transparent 90%);padding:0 .22em;margin:0 -.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#1C1C1C}
+.honor-mini{margin:0 0 10px;font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;line-height:1.5}
+.honor{margin:0 0 44px;padding:clamp(20px,3vw,36px);text-align:center;background:#fff;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:-7px;position:relative}
+.honor-eyebrow{margin:0 0 14px;font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.24em;color:var(--accent)}
+.honor-main{margin:0;font-weight:800;font-size:clamp(28px,6.4vw,64px);line-height:1.35;letter-spacing:.06em}
+.honor-main .gold{padding:0 .3em;background:linear-gradient(177deg,transparent 0 24%,var(--gold) 24% 92%,transparent 92%);box-shadow:0 0 28px rgba(255,201,26,.35)}
+.honor-sub{margin:18px 0 0;font-weight:700;font-size:clamp(17px,2.4vw,26px);letter-spacing:.08em;line-height:1.8}
+.honor-note{margin:12px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.8}
