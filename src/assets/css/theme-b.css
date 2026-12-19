@@ -336,3 +336,27 @@ body{font-size:18px}
   .cue{bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.cue-line i{animation:none;transform:translateY(8px)}}
+
+/* ===== 枝ページのボタン化・見出し拡大・133プレート ===== */
+.plate{display:inline-block;font-family:var(--display);font-style:normal;font-size:.95em;line-height:1;letter-spacing:.06em;padding:.2em .5em .12em;background:var(--gold);color:#111;border:1.5px solid #111;border-radius:3px;box-shadow:2px 2px 0 #111;vertical-align:middle}
+.subnav{display:block;padding:0;border:0;background:none;margin:0 0 44px}
+.subnav-title{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-weight:800;font-size:clamp(20px,2.4vw,26px);letter-spacing:.1em;color:var(--ink)}
+.subnav-title .plate{font-size:20px}
+.subnav ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.subnav a{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:16px 14px 16px 16px;min-height:68px;background:#fff;border:1.5px solid var(--ink);border-bottom-width:1.5px;font-size:17.5px;box-shadow:4px 4px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .2s,color .2s}
+.subnav a b{font-weight:700;letter-spacing:.08em;line-height:1.4}
+.subnav .no{font-style:normal;font-family:var(--display);font-size:24px;line-height:1;letter-spacing:.04em;color:var(--accent)}
+.subnav .go{width:28px;height:28px;border-radius:50%;background:var(--ink);position:relative;transition:background .2s}
+.subnav .go::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-family:var(--latin)}
+.subnav a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);border-bottom-color:var(--ink)}
+.subnav a:hover .go{background:var(--accent)}
+.subnav a[aria-current="page"]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:4px 4px 0 var(--gold);font-weight:700}
+.subnav a[aria-current="page"] .no{color:var(--gold)}
+.subnav a[aria-current="page"] .go{background:var(--gold)}
+.subnav a[aria-current="page"] .go::before{content:"●";color:var(--accent);font-size:9px}
+.page-head:not(.home) h1 .en{font-size:clamp(52px,9vw,112px)}
+.page-head:not(.home) .cap::before{content:"133";display:inline-block;margin-right:.8em;padding:.15em .5em .08em;font-family:var(--display);font-size:1.05em;letter-spacing:.06em;line-height:1;background:var(--gold);color:#111;border:1.5px solid #111;border-radius:3px;box-shadow:2px 2px 0 #111;vertical-align:middle}
+.container.page h2{font-size:clamp(26px,3vw,34px)}
+.container.page h3{font-size:clamp(22px,2.4vw,26px)}
+.ch-txt h3.ch-title{font-size:clamp(22px,2.6vw,30px)}
+@media (max-width:520px){.subnav ul{grid-template-columns:1fr 1fr}.subnav a{padding:12px 10px;gap:8px;font-size:15.5px;min-height:60px}.subnav .no{font-size:20px}.subnav .go{width:22px;height:22px}}
