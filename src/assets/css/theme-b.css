@@ -107,11 +107,17 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .page-head h1 .ja{display:block;margin-top:clamp(12px,2vw,22px);font-size:17px;font-weight:700;letter-spacing:.14em;line-height:1.6}
 
 /* ---------- ホーム ---------- */
-.hero{height:clamp(300px,52vw,700px);border-radius:14px;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
+/* 部名（括弧なし）と「魂で走れ。」は他のページ見出しより大きく */
+.page-head.home .cap{font-size:clamp(19px,2.5vw,32px);font-weight:700;letter-spacing:.14em;line-height:1.5;margin-bottom:clamp(6px,1vw,14px)}
+.page-head.home h1 .ja{margin-top:clamp(18px,2.6vw,34px);font-size:clamp(28px,4.2vw,56px);letter-spacing:.2em;line-height:1.4}
+/* 写真は元の縦横比（3:2）に近いまま見せる＝引きの画角。横に広い画面では高さ900pxの上限で左右だけ切る */
+.hero{height:max(200px,min(66vw,900px));border-radius:14px;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
 .hero.has-img::after{display:none}
 .feed-row h2.latin{text-align:center}
 .feed-row .foot{margin-top:28px}
 .feed-row.single.wide,.feed-row.single.xrow{padding-block:clamp(28px,5vw,64px) 0}
+/* SNS欄の「@… を見る」ボタンと、次の「部について」カードを離す */
+.feed-row + .alt{margin-top:clamp(64px,9vw,128px)}
 .pv,.pv-frame{border-radius:var(--r);overflow:hidden}
 
 /* 写真＋文章のカード（Our Brand のカード） */
@@ -191,7 +197,6 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
 }
 @media (max-width:520px){
   .page-head .cap{font-size:14.5px}
-  .hero{height:clamp(280px,92vw,460px)}
   footer .logo .mark{height:46px}
   footer .logo .wm{font-size:46px}
 }
