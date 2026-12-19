@@ -191,9 +191,19 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
   html:not(.js) .site-header .in{flex-wrap:wrap}
 
   .page-head{padding-top:112px}
-  .alt,.alt.rev{grid-template-columns:minmax(0,1fr)}
-  .alt .photo,.alt.rev .photo{order:-1;min-height:0;aspect-ratio:8/5}
-  .alt .txt{padding:40px 24px 44px}
+  /* 「部について」などのカードは、スマホでもパソコンと同じ「写真と文章を横に並べる」形のまま（写真は小さめ） */
+  .alt .photo{min-height:clamp(240px,38vw,340px)}
+  .alt .txt{padding:32px 24px 36px}
+}
+@media (max-width:600px){
+  .alt{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .alt.rev{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+  .alt .photo{min-height:260px}
+  .alt .txt{padding:22px 12px 24px}
+  .alt .txt h2{font-size:19px;margin-bottom:10px}
+  .alt p{font-size:13.5px;line-height:2;letter-spacing:.02em;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:anywhere}
+  .alt .txt .btn{margin-top:16px;font-size:14px;padding:5px 5px 5px 16px;gap:10px}
+  .alt .txt .btn .chev{width:30px;height:30px}
 }
 @media (max-width:520px){
   .page-head .cap{font-size:14.5px}
