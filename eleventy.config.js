@@ -27,6 +27,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("plan", () => plan);
   eleventyConfig.addGlobalData("hubUrl", () => process.env.HUB_URL || "/compare/");
   eleventyConfig.addGlobalData("rootUrl", () => process.env.ROOT_URL || "/");
+  // CSS/JS のURLにビルドごとの版番号をつけ、スマホなどが古いファイルを使い続けないようにする
+  eleventyConfig.addGlobalData("ver", () => Date.now().toString(36));
   eleventyConfig.addGlobalData("badge", () => process.env.PLAN_BADGE === "1");
 
   // 本番では下書き(draft)と掲載同意のない(consent: false)項目を除く

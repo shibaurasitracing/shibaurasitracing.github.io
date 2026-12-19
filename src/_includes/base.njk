@@ -26,10 +26,10 @@
 {%- else %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
 {%- endif %}
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
-<link rel="stylesheet" href="{{ '/assets/css/extra.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}?v={{ ver }}">
+<link rel="stylesheet" href="{{ '/assets/css/extra.css' | url }}?v={{ ver }}">
 {%- if plan == "B" %}
-<link rel="stylesheet" href="{{ '/assets/css/theme-b.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/theme-b.css' | url }}?v={{ ver }}">
 {%- endif %}
 <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icons/favicon-32.png' | url }}" media="(prefers-color-scheme: light)">
@@ -110,7 +110,7 @@
   </div>
 </footer>
 {%- if plan == "B" %}
-<script src="{{ '/assets/js/nav.js' | url }}" defer></script>
+<script src="{{ '/assets/js/nav.js' | url }}?v={{ ver }}" defer></script>
 {%- endif %}
 {%- if badge %}
 <a class="plan-badge" href="{{ hubUrl }}" title="デザイン案を比べるページへ">Plan {{ plan }}<span> ・ 比較ページへ →</span></a>
