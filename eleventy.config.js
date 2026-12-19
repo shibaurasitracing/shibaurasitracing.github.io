@@ -41,6 +41,16 @@ export default function (eleventyConfig) {
     const x = new Date(d);
     return isNaN(x) ? "" : `${x.getUTCFullYear()}年${x.getUTCMonth() + 1}月${x.getUTCDate()}日`;
   });
+  // いまのページが属するメニューのグループ（nav の項目）を返す。小ページ（/cars/xxx/ など）は先頭一致で判定
+  eleventyConfig.addFilter("navGroup", (nav, url) => {
+    const u = String(url || "");
+    const hit = (x) => x.url === "/" ? u === "/" : u === x.url || u.startsWith(x.url);
+    return (nav || []).find((g) => g.children && g.children.some(hit)) || null;
+  });
+  eleventyConfig.addFilter("navHit", (x, url) => {
+    const u = String(url || "");
+    return x.url === "/" ? u === "/" : u === x.url || u.startsWith(x.url);
+  });
   // 配列から「項目 key が val のもの」「val でないもの」だけを取り出す
   eleventyConfig.addFilter("where", (items, key, val) => (items || []).filter((it) => it[key] === val));
   eleventyConfig.addFilter("whereNot", (items, key, val) => (items || []).filter((it) => it[key] !== val));

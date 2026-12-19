@@ -277,3 +277,18 @@ footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spa
 .honor-main .gold{padding:0 .3em;background:linear-gradient(177deg,transparent 0 24%,var(--gold) 24% 92%,transparent 92%);box-shadow:0 0 28px rgba(255,201,26,.35)}
 .honor-sub{margin:18px 0 0;font-weight:700;font-size:clamp(17px,2.4vw,26px);letter-spacing:.08em;line-height:1.8}
 .honor-note{margin:12px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+
+/* ===== 同じグループのページへ移るための小さなメニュー ===== */
+.subnav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 32px;padding:10px 16px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);background:rgba(255,255,255,.4)}
+.subnav-title{font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--accent)}
+.subnav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.subnav a{font-size:14.5px;text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.subnav a:hover{border-bottom-color:var(--accent)}
+.subnav a[aria-current="page"]{font-weight:700;border-bottom-color:var(--accent)}
+.timeline dt{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:var(--accent)}
+.gnav .menu .sub{display:none}
+@media (max-width:960px){
+  .gnav .menu .sub{display:block;margin:-6px 0 14px;padding:0;list-style:none}
+  .gnav .menu .sub li{border:0}
+  .gnav .menu .sub a{display:inline-block;padding:5px 14px 5px 0;font-size:14.5px;color:#BDBDBD;font-weight:500}
+}

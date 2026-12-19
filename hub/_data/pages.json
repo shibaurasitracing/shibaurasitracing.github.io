@@ -1,6 +1,7 @@
 [
   { "label": "ホーム", "path": "" },
   { "label": "部について", "path": "about/" },
+  { "label": "歴史", "path": "history/" },
   { "label": "競技車両", "path": "cars/" },
   { "label": "部員紹介", "path": "members/" },
   { "label": "大会実績", "path": "results/" },

@@ -5,49 +5,96 @@
     "en": "Home"
   },
   {
-    "label": "部について",
+    "label": "自動車部について",
     "url": "/about/",
-    "en": "About"
+    "en": "About",
+    "children": [
+      {
+        "label": "部の概要",
+        "url": "/about/"
+      },
+      {
+        "label": "歴史",
+        "url": "/history/"
+      },
+      {
+        "label": "競技紹介",
+        "url": "/competitions/"
+      },
+      {
+        "label": "競技車両",
+        "url": "/cars/"
+      },
+      {
+        "label": "部員紹介",
+        "url": "/members/"
+      },
+      {
+        "label": "関連リンク",
+        "url": "/links/"
+      }
+    ]
   },
   {
-    "label": "競技車両",
-    "url": "/cars/",
-    "en": "Cars"
-  },
-  {
-    "label": "部員紹介",
-    "url": "/members/",
-    "en": "Members"
-  },
-  {
-    "label": "大会実績",
+    "label": "大会・活動",
     "url": "/results/",
-    "en": "Results"
-  },
-  {
-    "label": "日程",
-    "url": "/schedule/",
-    "en": "Schedule"
-  },
-  {
-    "label": "活動報告",
-    "url": "/report/",
-    "en": "Report"
-  },
-  {
-    "label": "写真",
-    "url": "/photos/",
-    "en": "Photos"
+    "en": "Activities",
+    "children": [
+      {
+        "label": "大会実績",
+        "url": "/results/"
+      },
+      {
+        "label": "日程",
+        "url": "/schedule/"
+      },
+      {
+        "label": "活動報告",
+        "url": "/report/"
+      },
+      {
+        "label": "写真",
+        "url": "/photos/"
+      }
+    ]
   },
   {
     "label": "新入生の方へ",
     "url": "/fresh/",
-    "en": "Freshmen"
+    "en": "Freshmen",
+    "children": [
+      {
+        "label": "新入生の方へ",
+        "url": "/fresh/"
+      },
+      {
+        "label": "よくある質問",
+        "url": "/faq/"
+      },
+      {
+        "label": "免許について",
+        "url": "/license/"
+      }
+    ]
   },
   {
-    "label": "協賛のお願い",
+    "label": "協賛・OB・OG",
     "url": "/support/",
-    "en": "Support"
+    "en": "Support",
+    "children": [
+      {
+        "label": "協賛のお願い",
+        "url": "/support/"
+      },
+      {
+        "label": "OB・OGの方へ",
+        "url": "/obog/"
+      },
+      {
+        "label": "お問い合わせ",
+        "url": "/contact/"
+      }
+    ]
   },
   {
     "label": "入部希望",

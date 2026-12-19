@@ -105,7 +105,7 @@ collections:
               - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
 
       - name: about
-        label: 部について
+        label: 自動車部について
         file: src/_data/about.yml
         fields:
           - { name: catch, label: キャッチコピー, widget: string }
@@ -361,6 +361,28 @@ collections:
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
           - { name: news_title, label: 「現役の活動を見る」の見出し, widget: string }
           - { name: contact_text, label: ご連絡先の文, widget: text }
+
+      - name: history
+        label: 歴史（自動車部について）
+        file: src/_data/history.yml
+        fields:
+          - { name: lead, label: 冒頭の文, widget: text }
+          - name: founding
+            label: 創部のころ
+            widget: object
+            fields:
+              - { name: text, label: 文章, widget: text }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - name: timeline
+            label: 年表
+            widget: list
+            fields:
+              - { name: year, label: 年, widget: string }
+              - { name: text, label: できごと, widget: text }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: older_title, label: 昔のあゆみの見出し, widget: string }
+          - { name: older_text, label: 昔のあゆみの文章, widget: markdown }
+          - { name: older_todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
 
       - name: join
         label: 入部希望

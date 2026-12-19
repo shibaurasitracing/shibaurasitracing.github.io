@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: 歴史
+en: History
+h2: 部の歴史
+cap: "Our History"
+---
+<div class="container page">
+  {% include "page-title.njk" %}
+  <p class="lead">{{ history.lead }}</p>
+  {%- if history.founding %}
+  <h3>創部のころ</h3>
+  <div class="lead"><p>{{ history.founding.text }}{% if showTodo and history.founding.todo %}<span class="todo">{{ history.founding.todo }}</span>{% endif %}</p></div>
+  {%- endif %}
+  <h3>年表</h3>
+  <dl class="facts timeline">
+    {%- for t in history.timeline %}
+    <div><dt>{{ t.year }}</dt><dd>{{ t.text }}{% if showTodo and t.todo %}<span class="todo">{{ t.todo }}</span>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+  <h3>{{ history.older_title }}</h3>
+  <div class="lead">{{ history.older_text | markdown | safe }}{% if showTodo and history.older_todo %}<p><span class="todo" style="margin-left:0">{{ history.older_todo }}</span></p>{% endif %}</div>
+  <p class="note" style="margin-top:36px"><a href="{{ '/results/' | url }}">大会実績の一覧 ›</a> ／ <a href="{{ '/cars/' | url }}">歴代の競技車両 ›</a> ／ <a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a></p>
+</div>

@@ -5,3 +5,10 @@
 {%- elif dev -%}
 <p class="pg-edit">{% if editNote %}<span class="edit">{{ editNote }}</span>{% elif not noEdit %}{% include "edit-tag.njk" %}{% endif %}</p>
 {%- endif -%}
+
+{%- set grp = nav | navGroup(page.url) %}
+{%- if grp %}
+<nav class="subnav" aria-label="{{ grp.label }}のページ"><span class="subnav-title">{{ grp.label }}</span><ul>
+  {%- for c in grp.children %}<li><a href="{{ c.url | url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
+</ul></nav>
+{%- endif %}
