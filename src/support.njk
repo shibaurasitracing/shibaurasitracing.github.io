@@ -10,6 +10,7 @@ cap: "Support Us"
     {{ sponsors.greeting | markdown | safe }}
   </div>
 
+  {% set fig_src = "/assets/uploads/photos/home-tent.webp" %}{% set fig_alt = "大会会場のテントの前の部員の集合写真" %}{% include "figure.njk" %}
   <h3>活動の規模</h3>
   <div class="kv">
     {%- for s in sponsors.stats %}

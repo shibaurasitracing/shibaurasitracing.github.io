@@ -10,6 +10,7 @@ cap: "Our Club"
   <div class="lead">
     {{ about.text | markdown | safe }}
   </div>
+  {% set fig_src = "/assets/uploads/photos/home-garage.webp" %}{% set fig_alt = "ガレージでDC2を囲む部員の集合写真" %}{% include "figure.njk" %}
   <dl class="facts">
     {%- for f in about.facts %}
     <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if showTodo and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
@@ -26,6 +27,7 @@ cap: "Our Club"
   </dl>
   {%- endif %}
 
+  {% set fig_src = "/assets/uploads/photos/about-circle.webp" %}{% set fig_alt = "走行会でパイロンの輪に並ぶ車たち" %}{% include "figure.njk" %}
   {%- if about.competitions %}
   <h3>出場する競技</h3>
   <ul class="plain">
@@ -36,6 +38,7 @@ cap: "Our Club"
   <p class="note"><a href="{{ '/competitions/' | url }}">競技紹介のページで詳しく見る ›</a></p>
   {%- endif %}
 
+  {% set fig_src = "/assets/uploads/photos/about-garage-3.webp" %}{% set fig_alt = "整備中の車が並ぶガレージ" %}{% include "figure.njk" %}
   {%- if about.place %}
   <h3>{{ about.place.title }}</h3>
   <div class="lead">

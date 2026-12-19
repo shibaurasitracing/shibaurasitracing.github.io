@@ -8,6 +8,7 @@ cap: "For Freshmen"
 <div class="container page">
   {% include "page-title.njk" %}
   <p class="lead">{{ fresh.lead }}</p>
+  {% set fig_src = "/assets/uploads/photos/about-garage-1.webp" %}{% set fig_alt = "シルバーのロードスターを囲んで整備する部員" %}{% include "figure.njk" %}
   <ul class="plans" style="list-style:none;padding:0;margin:28px 0 0">
     {%- for p in fresh.points %}
     <li class="plan"><h4>{{ p.title }}</h4><p style="margin:8px 0 0">{{ p.text }}</p></li>
@@ -35,6 +36,7 @@ cap: "For Freshmen"
   </dl>
   <p class="note"><a href="{{ '/schedule/' | url }}">年間の日程を見る ›</a> ／ <a href="{{ '/about/' | url }}">一年の流れ（部について） ›</a></p>
 
+  {% set fig_src = "/assets/uploads/photos/about-kart.webp" %}{% set fig_alt = "新歓カート大会のようす" %}{% include "figure.njk" %}
   <h3>入部までの流れ</h3>
   <p class="note" style="margin:0 0 14px;max-width:40em">{{ fresh.flow_note }}</p>
   <ol class="steps">

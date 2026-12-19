@@ -21,6 +21,7 @@ cap: "Schedule"
   </div>
   <p class="note">{{ schedule.note }}</p>
 
+  {% set fig_src = "/assets/uploads/photos/about-course.webp" %}{% set fig_alt = "ジムカーナ会場のコースと見守る人たち" %}{% include "figure.njk" %}
   <h3>{{ schedule.watch_title }}</h3>
   <div class="lead">{{ schedule.watch_text | markdown | safe }}</div>
   {%- if showTodo and schedule.watch_todo %}<p><span class="todo" style="margin-left:0">{{ schedule.watch_todo }}</span></p>{% endif %}

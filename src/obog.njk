@@ -10,6 +10,7 @@ cap: "For Alumni"
   <p class="lead">{{ obog.lead }}</p>
   <div class="lead">{{ obog.greeting | markdown | safe }}{% if showTodo and obog.greeting_todo %}<p><span class="todo" style="margin-left:0">{{ obog.greeting_todo }}</span></p>{% endif %}</div>
 
+  {% set fig_src = "/assets/uploads/photos/album-camp.webp" %}{% set fig_alt = "旅館の前での部員の集合写真" %}{% include "figure.njk" %}
   <h3>{{ obog.requests_title }}</h3>
   <ul class="plain">
     {%- for r in obog.requests %}

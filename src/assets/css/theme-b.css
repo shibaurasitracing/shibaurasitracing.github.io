@@ -206,3 +206,25 @@ footer .copy{justify-self:center;color:#8E8E8E;margin-top:14px}
 @media (prefers-reduced-motion:reduce){
   .js .gnav,.menu-btn,.btn,.btn .chev{transition:none}
 }
+
+/* ===== 線・枠を多く使う（内側のページ）===== */
+.fig{margin:36px 0 0}
+.fig .photo{aspect-ratio:16/8;position:relative}
+.container.page h3{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.facts{border:1px solid var(--ink);background:rgba(255,255,255,.35);max-width:none}
+.facts div{padding-inline:20px;border-color:var(--ink);border-top:0}
+.facts div:first-child{border-top:0}
+.facts div:last-child{border-bottom:0}
+.facts dt{border-right:1px solid var(--ink);padding-right:16px}
+.container.page .plain{border:1px solid var(--ink);background:rgba(255,255,255,.35);padding:14px 20px 14px 2.6em}
+.plain li{border-color:var(--ink)}
+.plan,.form,.kv{border:1px solid var(--ink)}
+.steps li{border-top-width:2px}
+.faq dt{border-top:1px solid var(--ink);padding-top:16px}
+.faq dt:first-of-type{border-top:2px solid var(--ink)}
+.container.page .photo{outline:1px solid var(--ink);outline-offset:6px}
+.container.page .gallery,.container.page .car-hero,.fig{padding:7px}
+.catch{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0}
+table{border:1px solid var(--ink)}
+th,td{border-color:var(--ink)}
+.tbl-wrap{overflow-x:auto}
