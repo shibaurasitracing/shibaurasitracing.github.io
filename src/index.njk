@@ -20,9 +20,17 @@ title: ""
   <div class="team"><b>{{ site.team }}</b><span>{{ site.team_en }}</span></div>
   {%- endif %}
 </div>
+  {%- if plan == "B" %}
+  <a class="cue" href="#explore" aria-label="下へ進む：探検する">
+    <span class="cue-ja">探検する</span>
+    <span class="cue-en">Explore</span>
+    <span class="cue-ring"><img src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"></span>
+    <span class="cue-line"><i></i></span>
+  </a>
+  {%- endif %}
 </div>
 
-<div class="container page" style="padding-bottom:0">
+<div class="container page" id="explore" style="padding-bottom:0">
   {%- set pvId = site.embeds.pv_youtube_id %}
   {%- set xPosts = site.embeds.x_posts or [] %}
   {%- set xOn = xPosts.length > 0 %}
@@ -87,3 +95,11 @@ title: ""
   </div>
   {%- endfor %}
 </div>
+
+<script>
+(function(){var c=document.querySelector('.cue');if(!c)return;var r=c.querySelector('.cue-ring');var t=0;
+function u(){t=0;var y=window.scrollY,h=window.innerHeight*.6,p=Math.min(1,y/h);c.style.opacity=1-p;c.style.transform='translate(var(--cx),'+(p*24)+'px)';r.style.transform='rotate('+(y*.25)+'deg)'}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});
+c.addEventListener('click',function(e){var x=document.getElementById('explore');if(x){e.preventDefault();x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+})();
+</script>
