@@ -73,7 +73,7 @@ h3::before{content:"";width:16px;height:2px;background:var(--ink);flex:none}
 .btn.fill:hover{background:#fff;color:var(--ink)}
 .btn.fill:hover .chev{background:var(--ink);color:#fff}
 
-.photo{border-radius:10px;overflow:hidden}
+.photo{border-radius:0;overflow:hidden}
 .plan,.form,.logos a,.logos div{border:0;border-radius:var(--r)}
 .logos div{border:1px dashed var(--line)}
 .form .done{border-radius:8px}
@@ -111,17 +111,17 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .page-head.home .cap{font-size:clamp(19px,2.5vw,32px);font-weight:700;letter-spacing:.14em;line-height:1.5;margin-bottom:clamp(6px,1vw,14px)}
 .page-head.home h1 .ja{margin-top:clamp(18px,2.6vw,34px);font-size:clamp(28px,4.2vw,56px);letter-spacing:.2em;line-height:1.4}
 /* 写真は元の縦横比（3:2）に近いまま見せる＝引きの画角。横に広い画面では高さ900pxの上限で左右だけ切る */
-.hero{height:max(200px,min(66vw,900px));border-radius:14px;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
+.hero{height:max(200px,min(66vw,900px));border-radius:0;margin-inline:clamp(8px,1.4vw,20px);background-color:#1F2024}
 .hero.has-img::after{display:none}
 .feed-row h2.latin{text-align:center}
 .feed-row .foot{margin-top:28px}
 .feed-row.single.wide,.feed-row.single.xrow{padding-block:clamp(28px,5vw,64px) 0}
 /* SNS欄の「@… を見る」ボタンと、次の「部について」カードを離す */
 .feed-row + .alt{margin-top:clamp(64px,9vw,128px)}
-.pv,.pv-frame{border-radius:var(--r);overflow:hidden}
+.pv,.pv-frame{border-radius:0;overflow:hidden}
 
 /* 写真＋文章のカード（Our Brand のカード） */
-.alt{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;padding:0;margin:0 0 clamp(20px,3vw,40px);background:var(--paper);border-radius:var(--r);overflow:hidden;align-items:stretch}
+.alt{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;padding:0;margin:0 0 clamp(20px,3vw,40px);background:var(--paper);border-radius:0;overflow:hidden;align-items:stretch}
 .alt:first-of-type{margin-top:clamp(40px,6vw,88px)}
 .alt .photo{order:-1;aspect-ratio:auto;min-height:clamp(300px,34vw,460px);border-radius:0}
 .alt.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
@@ -133,7 +133,7 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .alt .txt .btn:hover{background:var(--ink)}
 
 /* 車両・部員のカードも少しやわらかく */
-.cars .photo,.members .photo,.gallery .photo{border-radius:10px}
+.cars .photo,.members .photo,.gallery .photo{border-radius:0}
 .car-link:hover .photo{opacity:.92}
 
 /* ---------- フッター ---------- */
