@@ -12,7 +12,7 @@ cap: "Our Club"
   </div>
   <dl class="facts">
     {%- for f in about.facts %}
-    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if dev and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
+    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if showTodo and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
     {%- endfor %}
   </dl>
 

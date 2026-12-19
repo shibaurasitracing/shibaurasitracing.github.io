@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<div class="container page">
+  <p class="note" style="margin:0 0 18px"><a href="{{ '/report/' | url }}">← 活動報告の一覧へ</a></p>
+  <h2>{{ title }}{% if showTodo and todo %}<span class="todo">{{ todo }}</span>{% endif %}</h2>
+  <p class="note" style="margin:6px 0 24px">{{ date | postDate }}{% if category %}　／　{{ category }}{% endif %}{% if draft %}<span class="todo">下書き（公開サイトには出ません）</span>{% endif %}</p>
+  {%- if photo %}
+  <div class="car-hero"><div class="photo has-img"><img src="{{ photo }}" alt=""></div></div>
+  {%- endif %}
+  <div class="lead post-body">{{ content | safe }}</div>
+  <p class="note" style="margin-top:40px"><a href="{{ '/report/' | url }}">← 活動報告の一覧へ</a></p>
+</div>

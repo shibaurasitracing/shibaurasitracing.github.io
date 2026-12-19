@@ -4,8 +4,12 @@
   { "label": "競技車両", "path": "cars/" },
   { "label": "部員紹介", "path": "members/" },
   { "label": "大会実績", "path": "results/" },
+  { "label": "日程", "path": "schedule/" },
+  { "label": "活動報告", "path": "report/" },
   { "label": "写真", "path": "photos/" },
+  { "label": "新入生の方へ", "path": "fresh/" },
   { "label": "よくある質問", "path": "faq/" },
+  { "label": "OB・OGの方へ", "path": "obog/" },
   { "label": "協賛のお願い", "path": "support/" },
   { "label": "入部希望", "path": "join/" }
 ]

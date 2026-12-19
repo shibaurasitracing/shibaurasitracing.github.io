@@ -11,7 +11,7 @@ cap: "Our Records"
       <thead><tr><th>年度</th><th>大会</th><th>部門</th><th>結果</th></tr></thead>
       <tbody>
         {%- for r in results.items | pub(dev) %}
-        <tr><td class="y">{{ r.year }}</td><td>{{ r.event }}</td><td>{{ r.category }}</td><td>{{ r.result }}{% if dev and r.todo %}<span class="todo">{{ r.todo }}</span>{% endif %}{% if dev and r | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</td></tr>
+        <tr><td class="y">{{ r.year }}</td><td>{{ r.event }}</td><td>{{ r.category }}</td><td>{{ r.result }}{% if showTodo and r.todo %}<span class="todo">{{ r.todo }}</span>{% endif %}{% if dev and r | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</td></tr>
         {%- endfor %}
       </tbody>
     </table>
@@ -23,5 +23,5 @@ cap: "Our Records"
   <h3>大会の写真</h3>
   {%- set gallery = photos.sections | sec("results") %}
   {% include "gallery.njk" %}
-  <p class="note"><a href="{{ '/photos/' | url }}">写真をすべて見る ›</a></p>
+  <p class="note"><a href="{{ '/photos/' | url }}">写真をすべて見る ›</a> ／ <a href="{{ '/schedule/' | url }}">これからの日程 ›</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介 ›</a> ／ <a href="{{ '/report/' | url }}">活動報告 ›</a></p>
 </div>

@@ -13,7 +13,7 @@ cap: "Support Us"
   <h3>活動の規模</h3>
   <div class="kv">
     {%- for s in sponsors.stats %}
-    {%- if s.value or dev %}
+    {%- if s.value or showTodo %}
     <div><b>{% if s.value %}{{ s.value }}{% else %}<span class="todo" style="margin:0">{{ s.todo or "数値" }}</span>{% endif %}</b><span>{{ s.label }}</span></div>
     {%- endif %}
     {%- endfor %}
@@ -22,7 +22,7 @@ cap: "Support Us"
   <h3>協賛の形</h3>
   <div class="plans">
     {%- for p in sponsors.plans %}
-    <div class="plan"><h4>{{ p.title }}</h4><span class="price">{{ p.price }}{% if dev and p.todo %}<span class="todo">{{ p.todo }}</span>{% endif %}</span>
+    <div class="plan"><h4>{{ p.title }}</h4><span class="price">{{ p.price }}{% if showTodo and p.todo %}<span class="todo">{{ p.todo }}</span>{% endif %}</span>
       <ul>{% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}</ul>
     </div>
     {%- endfor %}
@@ -47,7 +47,14 @@ cap: "Support Us"
     <div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div><div>協賛企業ロゴ</div>
     {%- endif %}
   </div>
+  <dl class="facts sponsor-gives">
+    {%- for l in sponsors.logos %}{% if l.provides %}
+    <div><dt>{{ l.name }}</dt><dd>{{ l.provides }}</dd></div>
+    {%- endif %}{% endfor %}
+  </dl>
   {%- endif %}
+
+  <p class="note" style="margin-top:24px">OB・OGの方、個人の方のご支援は<a href="{{ '/obog/' | url }}">OB・OGの方へ</a>のページをご覧ください。</p>
 
   <h3 id="sponsor-form">協賛のお問い合わせ</h3>
   <div class="form">
@@ -55,7 +62,7 @@ cap: "Support Us"
     <p>協賛のご相談・お問い合わせは、下記のフォームからお送りください。</p>
     <div class="actions"><a class="btn fill" href="{{ site.forms.sponsor_url }}" target="_blank" rel="noopener">お問い合わせフォームを開く <span class="chev">›</span></a></div>
     {%- else %}
-    <p>お問い合わせフォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if dev %}<span class="todo">site.yml の forms.sponsor_url にGoogleフォームのURLを設定</span>{% endif %}</p>
+    <p>お問い合わせフォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if showTodo %}<span class="todo">site.yml の forms.sponsor_url にGoogleフォームのURLを設定</span>{% endif %}</p>
     {%- endif %}
   </div>
 </div>

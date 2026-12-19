@@ -161,7 +161,7 @@ collections:
               - { name: alt, label: 写真の説明, widget: string }
 
       - name: faq
-        label: よくある質問・免許について（入部希望ページ）
+        label: よくある質問・免許について（新入生の方へ・入部希望ページ）
         file: src/_data/faq.yml
         fields:
           - { name: lead, label: 質問欄の前文, widget: text }
@@ -213,7 +213,7 @@ collections:
                   - { name: file, label: 写真, widget: image }
                   - { name: alt, label: 写真の説明（読み上げ用）, widget: string }
           - name: carsByYear
-            label: 部員の愛車（入学年度別。名前は載せない）
+            label: 部員の愛車（入学年度別。名前は載せない。新しい年度が上に並ぶ）
             widget: list
             fields:
               - { name: year, label: 入学年度, widget: string }
@@ -269,6 +269,97 @@ collections:
               - { name: name, label: 企業・団体名, widget: string }
               - { name: image, label: ロゴ画像, widget: image, required: false }
               - { name: url, label: リンク先, widget: string, required: false }
+              - { name: provides, label: 何をご協賛いただいているか（例：競技車のクラッチ）, widget: string, required: false }
+
+      - name: fresh
+        label: 新入生の方へ
+        file: src/_data/fresh.yml
+        fields:
+          - { name: lead, label: 冒頭の文, widget: text }
+          - name: points
+            label: 3つのポイント
+            widget: list
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 説明, widget: text }
+          - name: contact
+            label: 見学・連絡の案内
+            widget: object
+            fields:
+              - { name: text, label: 案内文, widget: text }
+              - name: line
+                label: LINE（使わなければ空のまま）
+                widget: object
+                required: false
+                fields:
+                  - { name: text, label: 説明, widget: string, required: false }
+                  - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: events_note, label: 新歓イベントの前文, widget: string }
+          - name: events
+            label: 新歓イベント
+            widget: list
+            fields:
+              - { name: date, label: 時期・日付, widget: string }
+              - { name: title, label: イベント名, widget: string }
+              - { name: place, label: 場所, widget: string, required: false }
+              - { name: text, label: 説明, widget: text, required: false }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: flow_note, label: 入部までの流れの前文, widget: string }
+          - name: flow
+            label: 入部までの流れ
+            widget: list
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 説明, widget: string }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: cost_note, label: お金の目安の前文, widget: string }
+          - name: cost
+            label: かかるお金の目安
+            widget: list
+            fields:
+              - { name: label, label: 項目, widget: string }
+              - { name: value, label: 金額・説明, widget: string, required: false }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+
+      - name: schedule
+        label: 日程（年間スケジュール）
+        file: src/_data/schedule.yml
+        fields:
+          - { name: year, label: 年度の見出し（例 2027年度）, widget: string }
+          - { name: lead, label: 冒頭の文, widget: text }
+          - { name: note, label: 表の下の注記, widget: string, required: false }
+          - name: items
+            label: 予定
+            widget: list
+            fields:
+              - { name: date, label: 日付・時期（例 5月10日（土））, widget: string }
+              - { name: event, label: 行事・大会, widget: string }
+              - { name: place, label: 場所, widget: string, required: false }
+              - { name: watch, label: 観戦できる, widget: boolean, default: false }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: watch_title, label: 観戦案内の見出し, widget: string }
+          - { name: watch_text, label: 観戦案内の文, widget: markdown }
+          - { name: watch_todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+
+      - name: obog
+        label: OB・OGの方へ
+        file: src/_data/obog.yml
+        fields:
+          - { name: lead, label: 冒頭の文, widget: text }
+          - { name: greeting, label: 現役からの挨拶, widget: markdown }
+          - { name: greeting_todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: requests_title, label: お願いの見出し, widget: string }
+          - name: requests
+            label: お願いの項目
+            widget: list
+            fields:
+              - { name: title, label: 見出し, widget: string }
+              - { name: text, label: 説明, widget: text }
+              - { name: link, label: リンク先, widget: string, required: false }
+              - { name: link_label, label: リンクの文字, widget: string, required: false }
+              - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+          - { name: news_title, label: 「現役の活動を見る」の見出し, widget: string }
+          - { name: contact_text, label: ご連絡先の文, widget: text }
 
       - name: join
         label: 入部希望
@@ -339,28 +430,21 @@ collections:
               - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }
               - { name: todo, label: 要確認メモ, widget: string, required: false }
 
-  - name: members
-    label: 部員紹介
-    files:
-      - name: members
-        label: 部員紹介（年度別）
-        file: src/_data/members.yml
-        fields:
-          - { name: note, label: 一覧の下の注記, widget: string, required: false }
-          - name: years
-            label: 年度
-            widget: list
-            fields:
-              - { name: year, label: 年度（例 2026）, widget: string }
-              - name: members
-                label: 部員
-                widget: list
-                fields:
-                  - { name: consent, label: 本人から掲載の同意を得た（オフのままなら公開サイトに出ない）, widget: boolean, default: false }
-                  - { name: nickname, label: 名前（ニックネーム可）, widget: string }
-                  - { name: role, label: 役職・学年（例 主将・4年）, widget: string, required: false }
-                  - { name: car, label: 愛車, widget: string, required: false }
-                  - { name: area, label: 担当, widget: string, required: false }
-                  - { name: comment, label: ひとこと, widget: string, required: false }
-                  - { name: photo, label: 写真（ナンバープレートは隠す）, widget: image, required: false }
-                  - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
+  - name: posts
+    label: 活動報告
+    folder: src/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date | date('YYYY-MM-DD')}} {{title}}"
+    fields:
+      - { name: title, label: 見出し, widget: string }
+      - { name: date, label: 日付, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { name: category, label: 種類, widget: select, options: [大会, 整備, 合宿, 走行会, 新歓, その他], default: 大会 }
+      - { name: photo, label: 写真（1枚・ナンバープレートは隠す）, widget: image, required: false }
+      - { name: summary, label: 一覧に出す一言, widget: string, required: false }
+      - { name: draft, label: 下書き（オンの間は公開サイトに出ない）, widget: boolean, default: false }
+      - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
+      - { name: body, label: 本文（個人名・顔写真は本人の同意がある場合だけ）, widget: markdown }

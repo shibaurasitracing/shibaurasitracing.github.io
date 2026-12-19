@@ -70,10 +70,12 @@ for (const c of data("cars.yml").items ?? []) {
   if (c.draft) add("非公開", `車両 ${c.maker} ${c.name}（draft）${c.todo ? "：" + c.todo : ""}`);
   else if (!c.photo && c.status !== "retired") add("写真", `車両 ${c.maker} ${c.name} の写真が未設定です。`);
 }
-for (const y of data("members.yml").years ?? [])
-  for (const m of y.members ?? []) {
-    if (m.consent !== true) add("非公開", `部員 ${y.year} ${m.nickname}（掲載同意なし）`);
-  }
+// 新入生・日程・OB/OGのひな形に残っている「todo」の数（公開前に埋める）
+const countTodo = (o) => (o && typeof o === "object" ? Object.entries(o).reduce((n, [k, v]) => n + (k.endsWith("todo") && v ? 1 : 0) + countTodo(v), 0) : 0);
+for (const [f, label] of [["fresh.yml", "新入生の方へ"], ["schedule.yml", "日程"], ["obog.yml", "OB・OGの方へ"]]) {
+  const n = countTodo(data(f));
+  if (n) add("要確認", `${label}: 未入力の項目（todo）が ${n} 件あります。`);
+}
 const sp = data("sponsors.yml");
 for (const s of sp.stats ?? []) !s.value && add("要確認", `協賛／活動の規模「${s.label}」の数字が空です（公開サイトには出ません）。`);
 for (const p of sp.plans ?? []) p.todo && add("要確認", `協賛プラン「${p.title}」: ${p.todo}`);

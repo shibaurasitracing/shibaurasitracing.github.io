@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: 日程
+en: Schedule
+h2: 年間スケジュール
+cap: "Schedule"
+---
+<div class="container page">
+  {% include "page-title.njk" %}
+  <p class="lead">{{ schedule.lead }}</p>
+  <p class="year-heading" style="display:block">{{ schedule.year }}</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>時期</th><th>行事・大会</th><th>場所</th><th></th></tr></thead>
+      <tbody>
+        {%- for s in schedule.items %}
+        <tr><td class="y">{{ s.date }}</td><td>{{ s.event }}{% if showTodo and s.todo %}<span class="todo">{{ s.todo }}</span>{% endif %}</td><td>{{ s.place }}</td><td>{% if s.watch %}観戦OK{% endif %}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{{ schedule.note }}</p>
+
+  <h3>{{ schedule.watch_title }}</h3>
+  <div class="lead">{{ schedule.watch_text | markdown | safe }}</div>
+  {%- if showTodo and schedule.watch_todo %}<p><span class="todo" style="margin-left:0">{{ schedule.watch_todo }}</span></p>{% endif %}
+
+  <p class="note" style="margin-top:40px"><a href="{{ '/results/' | url }}">過去の大会実績 ›</a> ／ <a href="{{ '/fresh/' | url }}">新入生の方へ ›</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介 ›</a> ／ <a href="{{ '/support/' | url }}">協賛のお願い ›</a></p>
+</div>

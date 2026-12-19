@@ -1,51 +1,18 @@
 ---
 layout: base.njk
 title: 部員紹介
-scripts:
-  - /assets/js/members.js
 en: Members
 cap: "Our Team"
 ---
-{%- set yearList = members.years | pubYears(dev) %}
 <div class="container page">
   {% include "page-title.njk" %}
-  <p class="lead">旧ホームページの部員紹介はXに移行しました。このページには、掲載に同意した部員だけを載せています。</p>
+  <p class="lead">部員は、名前を出さずに「愛車」で紹介しています。クルマ好きが集まった、芝浦の自動車部のようすをどうぞ。</p>
   {%- set gallery = photos.sections | sec("members") | where("alt", "「新入部員募集中！ 速くなろう。」の部員募集画像") %}
   {% include "gallery.njk" %}
 
-  {%- if yearList.length %}
-  {%- if yearList.length > 1 %}
-  <div class="year-tabs" role="group" aria-label="年度">
-    {%- for y in yearList %}
-    <button type="button" data-year="{{ y.year }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ y.year }}</button>
-    {%- endfor %}
-  </div>
-  {%- endif %}
-  {%- for y in yearList %}
-  <div class="year-panel" data-year="{{ y.year }}">
-    {%- if yearList.length > 1 %}<p class="year-heading">{{ y.year }}年度</p>{% endif %}
-    <ul class="members">
-      {%- for m in y.members %}
-      {%- set ph_src = m.photo %}{% set ph_alt = m.nickname %}{% set ph_tone = m.tone %}{% set ph_caption = "本人の写真（掲載同意者のみ）" %}
-      <li>
-        {% include "photo.njk" %}
-        <div class="who"><b>{{ m.nickname }}</b><small>{{ m.role }}</small>{% if dev and m | notPub %}<span class="todo">同意なし・公開サイトには出ません</span>{% endif %}</div>
-        <dl>
-          {%- if m.car %}<div><dt>愛車</dt><dd>{{ m.car }}</dd></div>{% endif %}
-          {%- if m.area %}<div><dt>担当</dt><dd>{{ m.area }}</dd></div>{% endif %}
-          {%- if m.comment %}<div><dt>ひとこと</dt><dd>{{ m.comment }}</dd></div>{% endif %}
-        </dl>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-  {%- endfor %}
-  {%- endif %}
-  {%- if members.note %}<p class="note">{{ members.note }}</p>{% endif %}
-
-  <h3 style="margin-top:72px">部員の愛車</h3>
-  <p class="lead">旧ホームページの部員紹介に載っていた、部員の愛車の写真です（入学年度別・名前は載せていません）。</p>
-  {%- for y in photos.carsByYear %}
+  <h3 style="margin-top:56px">部員の愛車</h3>
+  <p class="lead">部員の愛車の写真です。入学年度ごとに、新しい年度を上に並べています（名前は載せていません）。</p>
+  {%- for y in photos.carsByYear | sort(true, false, "year") %}
   {%- if y.items.length %}
   <p class="year-heading" style="display:block">{{ y.year }}年度入学</p>
   {%- set gallery = y.items %}
@@ -56,6 +23,7 @@ cap: "Our Team"
   <h3 style="margin-top:72px">OB・OG</h3>
   {%- set gallery = photos.sections | sec("members") | where("alt", "OB・現役の集合写真") %}
   {% include "gallery.njk" %}
+  <p class="note"><a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a>（現役へのお願い・ご連絡先）</p>
   <p class="note">OB・OGの名簿「元老院」は、旧ホームページ（FC2）にあります：<a href="http://sitsyabu.web.fc2.com/genrou.html" target="_blank" rel="noopener">元老院（旧ホームページ）</a></p>
   <p class="note"><a href="{{ '/cars/' | url }}">競技車両はこちら ›</a></p>
 </div>

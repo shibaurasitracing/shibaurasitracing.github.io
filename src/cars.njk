@@ -15,7 +15,7 @@ cap: "Our Machines"
   <ul class="cars">
     {%- for c in currentCars %}
     {%- set ph_src = c.photo %}{% set ph_alt = c.maker + " " + c.name %}{% set ph_tone = c.tone %}{% set ph_caption = "写真" %}
-    <li><a class="car-link" href="{{ ('/cars/' + c.id + '/') | url }}">{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span></a>{% if c.nickname or c.role %}<span class="car-meta">{% if c.nickname %}愛称：{{ c.nickname }}{% endif %}{% if c.nickname and c.role %}／{% endif %}{{ c.role }}</span>{% endif %}{% if dev and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}{% if dev and c | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</li>
+    <li><a class="car-link" href="{{ ('/cars/' + c.id + '/') | url }}">{% include "photo.njk" %}<span class="maker">{{ c.maker }}</span><span class="name">{{ c.name }}</span></a>{% if c.nickname or c.role %}<span class="car-meta">{% if c.nickname %}愛称：{{ c.nickname }}{% endif %}{% if c.nickname and c.role %}／{% endif %}{{ c.role }}</span>{% endif %}{% if showTodo and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}{% if dev and c | notPub %}<span class="todo">公開サイトには出ません</span>{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- if cars.note %}<p class="note">{{ cars.note }}</p>{% endif %}

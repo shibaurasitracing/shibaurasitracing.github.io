@@ -90,10 +90,10 @@ td.y,.year-heading{font-family:var(--latin);font-weight:500}
 .site-header .in{pointer-events:auto;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:12px 30px;display:flex;align-items:center;justify-content:flex-start;gap:30px;flex-wrap:nowrap;background:#fff;border-radius:999px}
 .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
 .logo .mark{height:30px;width:auto;display:block}
-.logo .wm{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.03em;padding-top:2px}
+.logo .wm{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.03em;padding-top:2px;white-space:nowrap}
 .gnav .nav-logo{display:none}
-.gnav .menu{display:flex;flex-wrap:nowrap;gap:0 24px;margin:0;padding:0;list-style:none}
-.gnav .menu a{display:block;font-family:var(--latin);font-size:15.5px;font-weight:500;letter-spacing:.01em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+.gnav .menu{display:flex;flex-wrap:nowrap;gap:0 clamp(13px,1.7vw,24px);margin:0;padding:0;list-style:none}
+.gnav .menu a{display:block;font-family:var(--latin);font-size:clamp(13.5px,1.3vw,15.5px);font-weight:500;letter-spacing:.01em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:opacity .2s}
 .gnav .menu a:hover{opacity:.55}
 .gnav .menu a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .gnav .ja{display:none}

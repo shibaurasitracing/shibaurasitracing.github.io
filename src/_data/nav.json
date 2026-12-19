@@ -25,14 +25,24 @@
     "en": "Results"
   },
   {
+    "label": "日程",
+    "url": "/schedule/",
+    "en": "Schedule"
+  },
+  {
+    "label": "活動報告",
+    "url": "/report/",
+    "en": "Report"
+  },
+  {
     "label": "写真",
     "url": "/photos/",
     "en": "Photos"
   },
   {
-    "label": "よくある質問",
-    "url": "/faq/",
-    "en": "FAQ"
+    "label": "新入生の方へ",
+    "url": "/fresh/",
+    "en": "Freshmen"
   },
   {
     "label": "協賛のお願い",

@@ -105,3 +105,5 @@ footer .logo .mark{height:36px}
 .plan-badge span{font-weight:400;opacity:.85}
 .plan-badge:hover{background:#000}
 @media (max-width:520px){.plan-badge span{display:none}}
+/* 要確認タグが長いときは折り返す（スマホで横にはみ出さない） */
+.todo{white-space:normal;overflow-wrap:anywhere}

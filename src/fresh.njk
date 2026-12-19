@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: 新入生の方へ
+en: Freshmen
+h2: 新入生の方へ
+cap: "For Freshmen"
+---
+<div class="container page">
+  {% include "page-title.njk" %}
+  <p class="lead">{{ fresh.lead }}</p>
+  <ul class="plans" style="list-style:none;padding:0;margin:28px 0 0">
+    {%- for p in fresh.points %}
+    <li class="plan"><h4>{{ p.title }}</h4><p style="margin:8px 0 0">{{ p.text }}</p></li>
+    {%- endfor %}
+  </ul>
+
+  <h3>まずは見学に来てください</h3>
+  <div class="lead"><p>{{ fresh.contact.text }}</p></div>
+  <dl class="facts">
+    {%- for f in about.facts %}{% if f.label == "活動日" or f.label == "活動場所" %}
+    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+    {%- endif %}{% endfor %}
+    {%- if site.contact.email %}<div><dt>メール</dt><dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>{% endif %}
+    <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a>　DMでも受け付けています</dd></div>
+    {%- if fresh.contact.line %}<div><dt>LINE</dt><dd>{{ fresh.contact.line.text }}{% if showTodo and fresh.contact.line.todo %}<span class="todo">{{ fresh.contact.line.todo }}</span>{% endif %}</dd></div>{% endif %}
+  </dl>
+  <div class="actions" style="margin-top:22px"><a class="btn fill" href="{{ '/join/' | url }}">入部希望フォームへ <span class="chev">›</span></a></div>
+
+  <h3>新歓イベント</h3>
+  <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.events_note }}</p>
+  <dl class="facts" style="margin-top:12px">
+    {%- for e in fresh.events %}
+    <div><dt>{{ e.date }}</dt><dd><b>{{ e.title }}</b>{% if e.place %}（{{ e.place }}）{% endif %}{% if e.text %}<br>{{ e.text }}{% endif %}{% if showTodo and e.todo %}<span class="todo">{{ e.todo }}</span>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+  <p class="note"><a href="{{ '/schedule/' | url }}">年間の日程を見る ›</a> ／ <a href="{{ '/about/' | url }}">一年の流れ（部について） ›</a></p>
+
+  <h3>入部までの流れ</h3>
+  <p class="note" style="margin:0 0 14px;max-width:40em">{{ fresh.flow_note }}</p>
+  <ol class="steps">
+    {%- for st in fresh.flow %}
+    <li><b>{{ st.title }}</b>{{ st.text }}{% if showTodo and st.todo %}<span class="todo">{{ st.todo }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+
+  <h3>かかるお金の目安</h3>
+  <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.cost_note }}</p>
+  <dl class="facts" style="margin-top:12px">
+    {%- for c in fresh.cost %}
+    <div><dt>{{ c.label }}</dt><dd>{{ c.value }}{% if showTodo and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}</dd></div>
+    {%- endfor %}
+  </dl>
+
+  <h3>新入生のよくある質問</h3>
+  <p class="lead">{{ faq.lead }}</p>
+  <dl class="faq">
+    {%- for f in faq.items %}
+    <dt>{{ f.q }}</dt>
+    <dd>{{ f.a | markdown | safe }}</dd>
+    {%- endfor %}
+  </dl>
+  <p class="note" style="margin-top:32px"><a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介</a> ／ <a href="{{ '/cars/' | url }}">競技車両</a> ／ <a href="{{ '/members/' | url }}">部員の愛車</a></p>
+</div>

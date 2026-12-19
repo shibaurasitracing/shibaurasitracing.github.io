@@ -14,7 +14,7 @@
 - 公開先は GitHub Pages。後輩が Git を使わず管理画面（Sveltia/Decap CMS）から更新できること
 - 編集される情報（部について、大会実績、競技車両、部員紹介、協賛企業）はデータファイルに分け、HTMLに直書きしない
 - 試作版の「要確認」タグ（.todo）は未確定情報。推測で埋めない
-- 部員紹介は本人の同意がある人だけ。個人情報（学籍番号、住所、個人SNS、ナンバープレート）は載せない
+- 部員紹介は**名前を出さず、愛車の写真だけ**（入学年度別・新しい年度が上。2026-12-19 決定）。個人情報（学籍番号、住所、個人SNS、ナンバープレート）は載せない
 - 写真は圧縮（WebP、長辺1600px程度）してからリポジトリに入れる。動画はYouTube埋め込み
 
 ## 外部サービス
@@ -27,7 +27,8 @@
 - 静的サイトジェネレーター Eleventy 3（`eleventy.config.js`）＋ 管理画面 Sveltia CMS（`src/admin/config.yml`）。詳細は README.md
 - 編集される内容は `src/_data/*.yml`。ページは `src/*.njk`。CSS は `src/assets/css/style.css`（試作版そのまま・直さない）・`extra.css`（追加分・全案共通）・`theme-b.css`（Plan B の見た目）
 - `npm run dev`（Plan B。`/admin/` も開ける）／ `npm run dev:A`（Plan A）／ `npm run dev:hub`（比較ページ）：要確認タグ・下書きも表示。`npm run build`（公開用。本体（B）＋ 内輪用の各案 ＋ 比較ページを `_site/` に出力。タグ・下書き・同意のない部員は出ない）／ `npm run build:one`（1案だけ素早く。環境変数 PLAN）／ `npm run check`（公開前チェック）
-- 未確定の項目は、データに `todo:`（開発画面だけにタグ表示）や `draft: true`（公開サイトに出さない）を付けて管理する。推測で埋めない
+- 未確定の項目は、データに `todo:` や `draft: true`（公開サイトに出さない）を付けて管理する。推測で埋めない。`todo` のオレンジのタグは、開発画面と、`site.yml` が `noindex: true` の間（まだ一般公開していない間）は公開サイトにも出る（`src/_data/showTodo.js`）。`noindex: false` にすると自動で消えるので、その前に `npm run check` で残りを確認する
+- ページ追加（2026-12-19）: 新入生の方へ `/fresh/`・日程 `/schedule/`・活動報告 `/report/`（`src/posts/*.md`）・OB・OGの方へ `/obog/`。いずれも早稲田・慶應の自動車部サイトを参考にしたひな形。メニューは `src/_data/nav.json`（FAQは新入生ページに統合、OB・OGは協賛ページと部員紹介ページのOB・OG欄から）
 - 管理画面の項目を変えたら `src/admin/config.yml` も同じ形に直す（データと config.yml の項目名を一致させる）
 - 公開サイトは `site.yml` の `noindex: true` の間は検索に載らない。公開準備ができたら false にして `url` を入れる
 - リポジトリは公開（GitHub Pages 無料枠の条件）。同意のない個人情報・元データは入れない（元データは `_inbox/`、Git管理外）

@@ -36,12 +36,11 @@ export default function (eleventyConfig) {
     (items || []).filter((it) => dev || (!it.draft && it.consent !== false))
   );
   eleventyConfig.addFilter("notPub", (it) => Boolean(it && (it.draft || it.consent === false)));
-  // 年度ごとの部員のうち、公開できるものがある年度だけ返す
-  eleventyConfig.addFilter("pubYears", (years, dev) =>
-    (years || [])
-      .map((y) => ({ year: y.year, members: (y.members || []).filter((m) => dev || (!m.draft && m.consent === true)) }))
-      .filter((y) => y.members.length)
-  );
+  // 日付（Date または YYYY-MM-DD）を「2026年12月19日」の形にする
+  eleventyConfig.addFilter("postDate", (d) => {
+    const x = new Date(d);
+    return isNaN(x) ? "" : `${x.getUTCFullYear()}年${x.getUTCMonth() + 1}月${x.getUTCDate()}日`;
+  });
   // 配列から「項目 key が val のもの」「val でないもの」だけを取り出す
   eleventyConfig.addFilter("where", (items, key, val) => (items || []).filter((it) => it[key] === val));
   eleventyConfig.addFilter("whereNot", (items, key, val) => (items || []).filter((it) => it[key] !== val));

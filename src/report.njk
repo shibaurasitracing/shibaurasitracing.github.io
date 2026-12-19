@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: 活動報告
+en: Report
+h2: 活動報告
+cap: "Report"
+---
+<div class="container page">
+  {% set editNote = "管理画面「活動報告」から投稿できます" %}{% include "page-title.njk" %}
+  <p class="lead">大会のようす、整備や合宿の日々を報告します。大会の結果は<a href="{{ '/results/' | url }}">大会実績</a>、写真は<a href="{{ '/photos/' | url }}">写真</a>のページにもあります。</p>
+  <ul class="plain posts">
+    {%- for p in collections.posts | reverse %}
+    {%- if showTodo or not p.data.draft %}
+    <li><a href="{{ p.url | url }}"><span class="y">{{ p.date | postDate }}</span> <b>{{ p.data.title }}</b></a>{% if p.data.category %}<small>　{{ p.data.category }}</small>{% endif %}{% if p.data.summary %}<br><span class="note" style="margin:0">{{ p.data.summary }}</span>{% endif %}{% if p.data.draft %}<span class="todo">下書き</span>{% endif %}</li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  <p class="note">X（<a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>）・Instagram（<a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">@sit_racing</a>）でも日々の活動を発信しています。</p>
+</div>

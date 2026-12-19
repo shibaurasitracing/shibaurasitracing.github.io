@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: OB・OGの方へ
+en: Alumni
+h2: OB・OGの方へ
+cap: "For Alumni"
+---
+<div class="container page">
+  {% include "page-title.njk" %}
+  <p class="lead">{{ obog.lead }}</p>
+  <div class="lead">{{ obog.greeting | markdown | safe }}{% if showTodo and obog.greeting_todo %}<p><span class="todo" style="margin-left:0">{{ obog.greeting_todo }}</span></p>{% endif %}</div>
+
+  <h3>{{ obog.requests_title }}</h3>
+  <ul class="plain">
+    {%- for r in obog.requests %}
+    <li><b>{{ r.title }}</b><br>{{ r.text }}{% if r.link %} <a href="{{ r.link }}" target="_blank" rel="noopener">{{ r.link_label or r.link }}</a>{% endif %}{% if showTodo and r.todo %}<span class="todo">{{ r.todo }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+
+  <h3>{{ obog.news_title }}</h3>
+  <ul class="plain">
+    <li><a href="{{ '/schedule/' | url }}">年間スケジュール</a>（観戦のご案内もあります）</li>
+    <li><a href="{{ '/report/' | url }}">活動報告</a></li>
+    <li><a href="{{ '/results/' | url }}">大会実績</a></li>
+    <li><a href="{{ '/cars/' | url }}">競技車両</a></li>
+  </ul>
+
+  <h3>ご連絡先</h3>
+  <p class="lead">{{ obog.contact_text }}</p>
+  <dl class="facts">
+    {%- set mail = site.contact.email_corp or site.contact.email %}
+    {%- if mail %}<div><dt>メール</dt><dd><a href="mailto:{{ mail }}">{{ mail }}</a></dd></div>{% endif %}
+    <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a></dd></div>
+    {%- if site.contact.address %}<div><dt>所在地</dt><dd>{{ site.contact.address_zip }} {{ site.contact.address }}</dd></div>{% endif %}
+  </dl>
+  <p class="note" style="margin-top:32px"><a href="{{ '/support/' | url }}">企業の方の協賛のお願い ›</a></p>
+</div>
