@@ -458,3 +458,13 @@ body{font-size:18px}
 .news-cards .more i{font-style:normal}
 .news-cards a:hover{background:var(--ink);color:#fff}.news-cards a:hover small{color:#ddd}
 @media (max-width:700px){.news-cards{grid-template-columns:1fr}}
+
+/* ===== 文章の折り返しを自然に（PC）：単語・文節の途中で切らない／行の長さをそろえる ===== */
+.container.page p,.container.page li,.container.page dd,.container.page dt,.container.page td,.alt p,.ev-rest,.xp-t{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+.container.page .lead,.container.page .note{max-width:46em!important}
+.container.page .lead p{max-width:none}
+.container.page .lead h3{margin-top:44px}
+@media (min-width:961px){
+  .container.page .lead{font-size:18.5px}
+  .container.page .lead{line-height:2.1}
+}

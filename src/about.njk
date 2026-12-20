@@ -28,25 +28,9 @@ cap: "Our Club"
   {%- endif %}
 
   {% set fig_src = "/assets/uploads/photos/about-circle.webp" %}{% set fig_alt = "走行会でパイロンの輪に並ぶ車たち" %}{% include "figure.njk" %}
-  {%- if about.competitions %}
-  <h3>出場する競技</h3>
-  <ul class="plain">
-    {%- for c in about.competitions %}
-    <li><b>{{ c.name }}</b>{% if c.note %}（{{ c.note }}）{% endif %}</li>
-    {%- endfor %}
-  </ul>
-  <p class="note"><a href="{{ '/competitions/' | url }}">競技紹介のページで詳しく見る ›</a></p>
-  {%- endif %}
+  <p class="note"><a href="{{ '/competitions/' | url }}">出場する競技の紹介を見る ›</a></p>
 
   {% set fig_src = "/assets/uploads/photos/about-garage-3.webp" %}{% set fig_alt = "整備中の車が並ぶガレージ" %}{% include "figure.njk" %}
-  {%- if about.place %}
-  <h3>{{ about.place.title }}</h3>
-  <div class="lead">
-    {{ about.place.text | markdown | safe }}
-    <p class="note" style="margin-top:0">{{ about.place.address }}</p>
-  </div>
-  {%- endif %}
-
   {%- if about.emblem %}
   <h3>エンブレム</h3>
   <div class="emblem"><img src="{{ about.emblem.file }}" alt="{{ about.emblem.alt }}"><p class="note" style="margin:12px 0 0">{{ about.emblem.text }}</p></div>
