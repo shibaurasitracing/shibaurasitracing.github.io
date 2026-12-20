@@ -3,6 +3,7 @@
 //   本文 → src/xlog-data/xlog.json（年度ごと・新しい順）。@名前とURLは消す
 // DMや他人の投稿の写真は使わない。使い方: node scripts/import-x.mjs
 import fs from "node:fs"; import path from "node:path"; import sharp from "sharp";
+import { toSurname } from "./surname.mjs";
 const inbox = "_inbox";
 const dir = fs.readdirSync(inbox).find(d => d.startsWith("twitter-"));
 const raw = fs.readFileSync(path.join(inbox, dir, "data", "tweets.js"), "utf8");
@@ -16,7 +17,8 @@ const posts = [];
 let imgN = 0, vid = 0;
 for (const t of own) {
   const j = new Date(new Date(t.created_at).getTime() + 9 * 3600e3).toISOString(); // JST
-  const text = decode(t.full_text).replace(/https?:\/\/t\.co\/\w+/g, "").replace(/(^|\s)@\w+/g, "$1").replace(/[ \u3000]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  let text = decode(t.full_text).replace(/https?:\/\/t\.co\/\w+/g, "").replace(/(^|\s)@\w+/g, "$1").replace(/[ \u3000]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  text = toSurname(text).replace(/聡悟朗/g, "部員");
   const media = t.extended_entities?.media || t.entities?.media || [];
   const img = [];
   let n = 0;
