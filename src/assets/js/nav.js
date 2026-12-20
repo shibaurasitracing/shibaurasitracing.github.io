@@ -43,3 +43,21 @@
   });
   upd();
 })();
+
+/* スクロールで、カード・写真・見出しがふわっと現れる */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = document.querySelectorAll(".alt, .fig, .plan, .ev-step, .xp, .news-cards li, .x-tiles li, .ev-list li, .container.page h3:not(.xm), .champion, .honor, .gallery li");
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  var vh = window.innerHeight;
+  els.forEach(function (el, i) {
+    if (el.getBoundingClientRect().top < vh * 0.9) return; // 最初から見えているものは動かさない
+    el.classList.add("rv");
+    el.style.transitionDelay = (i % 3) * 70 + "ms";
+    io.observe(el);
+  });
+})();

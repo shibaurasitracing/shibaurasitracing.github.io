@@ -4,14 +4,13 @@ title: 部員紹介
 en: Members
 cap: "Our Team"
 ---
-<div class="container page">
+<div class="container page members-page">
   {% include "page-title.njk" %}
-  <p class="lead">部員は、名前を出さずに「愛車」で紹介しています。クルマ好きが集まった、芝浦の自動車部のようすをどうぞ。</p>
+  <p class="lead">クルマ好きが集まった、芝浦の自動車部のようすをどうぞ。</p>
   {%- set gallery = photos.sections | sec("members") | where("alt", "「新入部員募集中！ 速くなろう。」の部員募集画像") %}
   {% include "gallery.njk" %}
 
-  <h3 style="margin-top:56px">部員の愛車</h3>
-  <p class="lead">部員の愛車の写真です。入学年度ごとに、新しい年度を上に並べています（名前は載せていません）。</p>
+  <h3 style="margin-top:56px">部員</h3>
   {%- for y in photos.carsByYear | sort(true, false, "year") %}
   {%- if y.items.length %}
   <p class="year-heading" style="display:block">{{ y.year }}年度入学</p>

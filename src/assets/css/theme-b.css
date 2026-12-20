@@ -468,3 +468,17 @@ body{font-size:18px}
   .container.page .lead{font-size:18.5px}
   .container.page .lead{line-height:2.1}
 }
+
+/* 部の概要などの1枚写真は、競技車両の写真くらいの大きさに */
+.fig{max-width:680px}
+/* 部員紹介：写真の枠線なし */
+.container.page.members-page .photo{outline:0}
+.container.page.members-page .gallery{padding:0}
+
+/* ===== スクロールで、ふわっと現れる（動きを減らす設定の人には出さない）===== */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .alt .photo.rv img,.js .fig.rv img{transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+  .js .alt .photo.rv.in img,.js .fig.rv.in img{transform:none}
+}
