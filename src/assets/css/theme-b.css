@@ -348,7 +348,7 @@ body{font-size:18px}
 .subnav a[aria-current="page"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
 .subnav a[aria-current="page"] .go::before{content:"●";font-size:9px}
 .page-head:not(.home){position:relative;overflow:hidden;isolation:isolate}
-.page-head:not(.home)::before{content:"133";position:absolute;z-index:-1;left:50%;top:66%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(150px,30vw,380px);line-height:1;letter-spacing:.02em;color:var(--gold);opacity:.55;pointer-events:none}
+.page-head:not(.home)::before{content:"133";position:absolute;z-index:-1;left:50%;top:66%;transform:translate(calc(-50% + var(--s,0) * 18vw),-50%) rotate(calc(var(--s,0) * 7deg));transform-origin:50% 60%;will-change:transform;font-family:var(--display);font-size:clamp(150px,30vw,380px);line-height:1;letter-spacing:.02em;color:var(--gold);opacity:calc(.55 - var(--s,0) * .3);pointer-events:none}
 .page-head:not(.home) h1 .en{font-size:clamp(52px,9vw,112px)}
 .container.page h2{font-size:clamp(26px,3vw,34px)}
 .container.page h3{font-size:clamp(22px,2.4vw,26px)}

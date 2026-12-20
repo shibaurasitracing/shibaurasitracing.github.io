@@ -61,3 +61,18 @@
     io.observe(el);
   });
 })();
+
+/* 見出しの後ろの黄色い「133」：スクロールに合わせて、少し流れて傾く */
+(function () {
+  var h = document.querySelector(".page-head:not(.home)");
+  if (!h) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var t = false;
+  var upd = function () {
+    t = false;
+    var p = Math.max(0, Math.min(1, window.scrollY / 700));
+    h.style.setProperty("--s", p.toFixed(3));
+  };
+  window.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
