@@ -1,0 +1,39 @@
+---
+layout: base.njk
+pagination:
+  data: events.items
+  size: 1
+  alias: e
+eleventyComputed:
+  title: "{{ e.fy }}年度 {{ e.name }}"
+permalink: "/results/{{ e.id }}/"
+en: Result
+cap: "Our Records"
+---
+<div class="container page">
+  {% set noEdit = true %}{% include "page-title.njk" %}
+  <div class="ev-top">
+    <p class="ev-date">{{ e.date }}{% if e.venue %}　{{ e.venue }}{% endif %}</p>
+    {%- if e.result %}<p class="ev-result{% if e.top %} top{% endif %}"><span class="gold">{{ e.result }}</span></p>{% endif %}
+  </div>
+  {%- if e.posts.length %}
+  <div class="ev-story">
+    {%- for p in e.posts %}
+    {%- set h = p.text | xhead %}
+    <section class="ev-step">
+      <p class="ev-time">{{ p.d | replace("-", ".") }}</p>
+      {%- if h.head %}<h2 class="ev-head{% if r/(優勝|1位|ベスト|日本一|表彰|勝)/.test(h.head) %} win{% endif %}">{{ h.head }}</h2>{% endif %}
+      {%- if h.rest %}<p class="ev-rest">{{ h.rest | br | safe }}</p>{% endif %}
+      {%- if p.img.length %}
+      <div class="xp-img n{{ p.img.length }}">
+        {%- for i in p.img %}<img eleventy:ignore src="{{ ('/assets/x/' + i[0]) | url }}" width="{{ i[1] }}" height="{{ i[2] }}" alt="" loading="lazy" decoding="async">{% endfor %}
+      </div>
+      {%- endif %}
+    </section>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="lead">この大会の投稿はまだ見つかっていません。</p>
+  {%- endif %}
+  <p class="note"><a href="{{ '/results/' | url }}">‹ 大会実績にもどる</a> ／ <a href="{{ ('/report/' + e.fy + '/') | url }}">{{ e.fy }}年度の活動報告 ›</a></p>
+</div>

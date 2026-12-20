@@ -52,6 +52,13 @@ export default function (eleventyConfig) {
     return x.url === "/" ? u === "/" : u === x.url || u.startsWith(x.url);
   });
   // 配列から「項目 key が val のもの」「val でないもの」だけを取り出す
+  // 投稿の本文を「見出し（最初の一文）」と「続き」に分ける（大会ページで見出しを大きく出す）
+  eleventyConfig.addFilter("xhead", (text) => {
+    const t = String(text || "").replace(/^ちは[！!]*\s*/, "").trim();
+    const m = t.match(/^(.{1,42}?[！!。？?]+)(?:\s|$)/);
+    if (m) return { head: m[1].trim(), rest: t.slice(m[0].length).trim() };
+    return { head: t.length <= 30 ? t : "", rest: t.length <= 30 ? "" : t };
+  });
   eleventyConfig.addFilter("where", (items, key, val) => (items || []).filter((it) => it[key] === val));
   eleventyConfig.addFilter("whereNot", (items, key, val) => (items || []).filter((it) => it[key] !== val));
   // 写真の区分（photos.yml の sections）から、id が合うものの写真リストを返す
@@ -82,6 +89,8 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
     eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
+    // Xから取り込んだ写真（加工済み）。重いので公開サイト本体のビルドだけに入れる
+    if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/x": "assets/x" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
   }
   // 管理画面の index.html はテンプレートとして処理させない（各案のフォルダに /planA/admin/ ができるのを防ぐ）

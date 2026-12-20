@@ -1,0 +1,10 @@
+{#- Xの投稿1件。p を set してから include。写真は加工済みなので画像変換を通さない -#}
+<article class="xp">
+  <p class="xp-d">{{ p.d | replace("-", ".") }}</p>
+  {%- if p.text %}<p class="xp-t">{{ p.text | br | safe }}</p>{% endif %}
+  {%- if p.img.length %}
+  <div class="xp-img n{{ p.img.length }}">
+    {%- for i in p.img %}<img eleventy:ignore src="{{ ('/assets/x/' + i[0]) | url }}" width="{{ i[1] }}" height="{{ i[2] }}" alt="" loading="lazy" decoding="async">{% endfor %}
+  </div>
+  {%- endif %}
+</article>

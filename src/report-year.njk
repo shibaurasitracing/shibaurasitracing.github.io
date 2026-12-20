@@ -1,0 +1,24 @@
+---
+layout: base.njk
+pagination:
+  data: xlog.main
+  size: 1
+  alias: y
+eleventyComputed:
+  title: "{{ y.label }}の活動報告"
+permalink: "/report/{{ y.fy }}/"
+en: Report
+cap: "Activity Log"
+---
+<div class="container page">
+  {% set noEdit = true %}{% include "page-title.njk" %}
+  {% set cur = y.fy %}{% include "fy-tabs.njk" %}
+  <h2 class="fy-h">{{ y.label }}　<small>投稿 {{ y.count }}件・写真 {{ y.photos }}枚</small></h2>
+  {%- for m in y.months %}
+  <h3 class="xm" id="m{{ m.ym }}">{{ m.label }}</h3>
+  <div class="xfeed">
+  {%- for p in m.posts %}{% include "xpost.njk" %}{% endfor %}
+  </div>
+  {%- endfor %}
+  <p class="note">もとの投稿は X（<a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>）で見られます。<a href="{{ '/report/' | url }}">‹ 活動報告にもどる</a></p>
+</div>

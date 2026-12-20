@@ -1,0 +1,4 @@
+{#- 年度の切り替え。cur=今の年度（なければ空） -#}
+<nav class="fy-tabs" aria-label="年度を選ぶ">
+  {%- for g in xlog.all %}<a href="{{ ('/report/' + g.fy + '/') | url }}"{% if cur == g.fy %} aria-current="page"{% endif %}>{{ g.fy }}<small>年度</small></a>{% endfor %}
+</nav>

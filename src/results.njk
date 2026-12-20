@@ -7,6 +7,23 @@ cap: "Our Records"
 <div class="container page">
   {% set editNote = "管理画面で編集可・Instagramから自動追加" %}{% include "page-title.njk" %}
   {% include "honor.njk" %}
+  <h3>大会ごとの報告</h3>
+  <p class="note" style="margin-top:0">押すと、当日のようすが写真つきで見られます。</p>
+  {%- for g in events.fys %}
+  <h3 class="ev-fy">{{ g.label }}</h3>
+  <ul class="ev-list">
+    {%- for e in g.events %}
+    <li><a href="{{ ('/results/' + e.id + '/') | url }}"{% if e.top %} class="top"{% endif %}>
+      <span class="d">{{ e.date }}</span>
+      <b>{{ e.name }}</b>
+      {%- if e.result %}<span class="r"><span class="gold">{{ e.result }}</span></span>{% endif %}
+      <span class="n">写真 {{ e.photos }}枚</span><span class="go" aria-hidden="true"></span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+
+  <h3>成績の一覧</h3>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>年度</th><th>大会</th><th>部門</th><th>結果</th></tr></thead>

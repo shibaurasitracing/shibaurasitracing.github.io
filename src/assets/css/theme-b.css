@@ -357,7 +357,7 @@ body{font-size:18px}
 
 /* ===== 新入生向けボタン（ヘッダー右端・目立たせる）===== */
 .gnav .menu li.is-cta{display:none}
-.fresh-cta{position:fixed;z-index:101;top:24px;right:clamp(12px,1.8vw,28px);height:54px;display:inline-flex;align-items:center;gap:12px;padding:0 8px 0 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:.08em;box-shadow:0 0 0 3px var(--gold);transition:transform .2s,background .2s}
+.fresh-cta{position:fixed;z-index:101;top:24px;right:clamp(12px,1.8vw,28px);height:54px;display:inline-flex;align-items:center;gap:12px;padding:0 8px 0 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:.08em;pointer-events:auto;transition:transform .2s,background .2s}
 .fresh-cta:hover{transform:translateY(-2px);background:#1B3D2F}
 .fresh-cta .rot{display:grid;min-width:6.6em}
 .fresh-cta .rot b{grid-area:1/1;font-weight:800;white-space:nowrap;text-align:center;opacity:0;animation:fresh-swap 6s infinite}
@@ -372,3 +372,45 @@ body{font-size:18px}
 }
 @media (max-width:359px){.fresh-cta .arr{display:none}.fresh-cta{padding:0 12px;right:116px}}
 @media (prefers-reduced-motion:reduce){.fresh-cta .rot b:nth-child(2){display:none}.fresh-cta .rot b:nth-child(1){animation:none;opacity:1}}
+
+/* ===== 活動報告（Xの投稿ログ）===== */
+.fy-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.fy-tabs a{display:inline-flex;align-items:baseline;gap:2px;padding:9px 16px;background:#fff;border:1px solid var(--ink);text-decoration:none;font-family:var(--latin);font-weight:600;font-size:18px;letter-spacing:.02em;transition:background .2s,color .2s}
+.fy-tabs a small{font-family:var(--serif);font-size:12px;font-weight:700}
+.fy-tabs a:hover{background:var(--ink);color:#fff}
+.fy-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fy-h{margin:0 0 8px}.fy-h small{font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:.04em}
+.xm{position:sticky;top:0;z-index:3;background:var(--bg);margin-top:40px}
+.xfeed{display:grid;gap:18px}
+.xp{background:#fff;border:1px solid var(--ink);padding:18px 20px 20px}
+.xp-d{margin:0 0 6px;font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.08em;color:var(--accent)}
+.xp-t{margin:0 0 14px;font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+.xp-img{display:grid;gap:6px}
+.xp-img.n1{grid-template-columns:1fr}.xp-img.n2,.xp-img.n4{grid-template-columns:1fr 1fr}.xp-img.n3{grid-template-columns:1fr 1fr}.xp-img.n3 img:first-child{grid-column:1/-1}
+.xp-img img{display:block;width:100%;height:auto;border-radius:0}
+@media (min-width:900px){.xfeed{grid-template-columns:1fr 1fr;align-items:start}.xp-img.n1 img{max-height:520px;object-fit:cover}}
+
+/* ===== 大会実績（一覧→大会ごとのページ）===== */
+.ev-fy{margin:36px 0 12px}
+.ev-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.ev-list a{display:grid;grid-template-columns:150px 1fr auto auto;align-items:center;gap:6px 18px;padding:16px 18px;background:#fff;border:1px solid var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.ev-list .d{font-family:var(--latin);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--accent)}
+.ev-list b{font-size:18px;font-weight:700;letter-spacing:.06em;line-height:1.5}
+.ev-list .r{grid-column:2;font-weight:700;font-size:15px;line-height:1.7}
+.ev-list .n{grid-column:3;grid-row:1;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.ev-list .go{grid-column:4;grid-row:1;width:30px;height:30px;border-radius:50%;background:var(--ink);position:relative}
+.ev-list .go::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px}
+.ev-list a:hover{background:var(--ink);color:#fff}.ev-list a:hover .d,.ev-list a:hover .n{color:#ddd}
+.ev-list a.top{border-width:2px;border-color:var(--accent)}
+@media (max-width:700px){.ev-list a{grid-template-columns:1fr auto}.ev-list .d,.ev-list b,.ev-list .r{grid-column:1/-1}.ev-list .n{grid-column:1;grid-row:auto}.ev-list .go{grid-column:2;grid-row:auto;justify-self:end}}
+.ev-top{margin:0 0 28px;padding:18px 20px;background:#fff;border:1px solid var(--ink)}
+.ev-date{margin:0;font-family:var(--latin);font-weight:600;letter-spacing:.06em;color:var(--accent);font-size:17px}
+.ev-result{margin:8px 0 0;font-weight:800;font-size:clamp(20px,3vw,30px);letter-spacing:.06em;line-height:1.6}
+.ev-story{display:grid;gap:clamp(36px,6vw,72px);margin:12px 0 36px}
+.ev-step{padding-top:20px;border-top:2px solid var(--ink)}
+.ev-time{margin:0 0 6px;font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--accent)}
+.ev-head{margin:0 0 14px;font-size:clamp(36px,8.4vw,80px);font-weight:800;line-height:1.3;letter-spacing:.04em;overflow-wrap:anywhere}
+.ev-head.win{font-size:clamp(42px,10vw,112px)}
+.ev-rest{margin:0 0 16px;font-size:17px;line-height:1.95;max-width:46em}
+.ev-step .xp-img{margin-top:6px}
+.ev-step .xp-img.n1 img{max-height:none}
