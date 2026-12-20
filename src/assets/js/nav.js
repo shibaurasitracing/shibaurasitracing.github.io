@@ -28,3 +28,18 @@
   if (mq.addEventListener) mq.addEventListener("change", onChange);
   else if (mq.addListener) mq.addListener(onChange);
 })();
+
+/* ページの一番上へ戻るボタン */
+(function () {
+  var b = document.querySelector(".to-top");
+  if (!b) return;
+  var tick = false;
+  var upd = function () { tick = false; b.classList.toggle("show", window.scrollY > 500); };
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  b.addEventListener("click", function (e) {
+    e.preventDefault();
+    var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" });
+  });
+  upd();
+})();
