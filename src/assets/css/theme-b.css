@@ -422,3 +422,12 @@ body{font-size:18px}
 .ev-rest{margin:0 0 16px;font-size:17px;line-height:1.95;max-width:46em}
 .ev-step .xp-img{margin-top:6px}
 .ev-step .xp-img.n1 img{max-height:none}
+
+/* ホームのX：Instagramと同じ正方形のタイル */
+.feed-row.single.xrow{grid-template-columns:minmax(0,1fr)}
+.x-tiles{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.8vw,10px)}
+.x-tiles a{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#111}
+.x-tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.x-tiles .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.68),transparent);color:#fff;font-size:clamp(11px,1.4vw,15px);font-weight:700;line-height:1.4;letter-spacing:.04em;opacity:0;transition:opacity .25s}
+.x-tiles a:hover img{transform:scale(1.05)}.x-tiles a:hover .cap,.x-tiles a:focus-visible .cap{opacity:1}
+@media (hover:none){.x-tiles .cap{display:none}}

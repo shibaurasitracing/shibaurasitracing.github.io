@@ -54,16 +54,17 @@ title: ""
     </div>
   </div>
 
-  {%- if xOn %}
+  {%- set xTiles = [] %}
+  {%- for g in xlog.all %}{% if loop.first %}{% for p in g.months %}{% for q in p.posts %}{% if q.img.length and xTiles.length < 6 %}{% set xTiles = (xTiles.push(q), xTiles) %}{% endif %}{% endfor %}{% endfor %}{% endif %}{% endfor %}
+  {%- if xTiles.length %}
   <div class="feed-row single xrow">
     <div>
       <h2 class="latin">X</h2>
-      <div class="x-embed">
-        {%- for u in xPosts %}
-        <blockquote class="twitter-tweet" data-lang="ja" data-conversation="none" data-width="300"><a href="{{ u | replace('https://x.com/', 'https://twitter.com/') }}">{{ u }}</a></blockquote>
+      <ul class="x-tiles">
+        {%- for q in xTiles %}
+        <li><a href="https://x.com/SIT_R/status/{{ q.id }}" target="_blank" rel="noopener"><img eleventy:ignore src="{{ ('/assets/x/' + q.img[0][0]) | url }}" alt="" loading="lazy" decoding="async"><span class="cap">{{ (q.text | xhead).head or q.text | truncate(30) }}</span></a></li>
         {%- endfor %}
-        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-      </div>
+      </ul>
       <div class="foot"><a class="btn" href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R を見る <span class="chev">›</span></a></div>
     </div>
   </div>
