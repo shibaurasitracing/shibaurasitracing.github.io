@@ -86,6 +86,7 @@
   if (!head || !mark || !document.createElement("canvas").getContext) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  document.documentElement.style.overscrollBehaviorY = "contain";
   var cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none";
@@ -122,7 +123,7 @@
     var cs = getComputedStyle(head, "::before");
     S = parseFloat(cs.fontSize) || 200;
     cx = W / 2; cy = H * 0.66;
-    cell = Math.max(3, Math.round(S / 52));
+    cell = Math.max(2, Math.round(S / 120));
 
     var t = document.createElement("canvas"); t.width = W; t.height = H;
     var tc = t.getContext("2d");
@@ -144,7 +145,7 @@
     var B = grab(ec.getImageData(0, 0, W, H), W, H, cell);
     if (A.length < 50 || B.length < 50) return false;
 
-    var N = Math.min(A.length, B.length, 2600);
+    var N = Math.min(A.length, B.length, 7000);
     parts = [];
     for (var i = 0; i < N; i++) {
       var a = A[Math.floor(i * A.length / N)], b = B[Math.floor(i * B.length / N)];
@@ -157,7 +158,7 @@
     var q0 = Math.max(0, Math.min(1, p));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    var crisp = smooth(0.9, 1, q0);
+    var crisp = smooth(0.86, 1, q0);
     var pa = 1 - crisp;
     if (pa > 0.001) {
       for (var i = 0; i < parts.length; i++) {
@@ -168,7 +169,7 @@
         var arc = Math.sin(Math.PI * k) * 0.38 * o.s;
         var x = o.x0 + dx * k - dy * arc, y = o.y0 + dy * k + dx * arc;
         var r = Math.round(255 + (17 - 255) * k), g = Math.round(201 + (17 - 201) * k), b = Math.round(26 + (17 - 26) * k);
-        var sz = cell * (1.12 - 0.42 * Math.sin(Math.PI * k));
+        var sz = cell * (1.2 - 0.3 * Math.sin(Math.PI * k));
         ctx.globalAlpha = (0.55 + 0.25 * k) * pa;
         ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
         ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
@@ -200,7 +201,7 @@
     if (active) {
       p += (tgt - p) * Math.min(1, dt * 16); v = 0;
       if (p > 0.97) holdUntil = now + 650;
-    } else if (now < holdUntil && p > 0.9) {
+    } else if (now < holdUntil && p > 0.05) {
       /* エンブレムのまま少し見せる */
     } else {
       v += (-196 * p - 15.4 * v) * dt;
@@ -228,19 +229,19 @@
 
   window.addEventListener("resize", function () { parts = null; }, { passive: true });
   window.addEventListener("touchstart", function (e) {
-    if (window.scrollY <= 0 && e.touches.length === 1) { touching = true; y0 = e.touches[0].clientY; pull = 0; }
+    if (window.scrollY <= 1 && e.touches.length === 1) { touching = true; y0 = e.touches[0].clientY; pull = 0; }
   }, { passive: true });
   window.addEventListener("touchmove", function (e) {
     if (e.touches.length !== 1) return;
     var y = e.touches[0].clientY;
-    if (window.scrollY > 0) { y0 = y; touching = false; pull = 0; return; }
+    if (window.scrollY > 1) { y0 = y; touching = false; pull = 0; return; }
     if (!touching) { touching = true; y0 = y; }
-    pull = Math.max(0, Math.min(1, (y - y0) / 170));
-    if (pull > 0.01) start();
-  }, { passive: true });
+    pull = Math.max(0, Math.min(1, (y - y0) / 130));
+    if (pull > 0.01) { start(); if (e.cancelable && y > y0) e.preventDefault(); }
+  }, { passive: false });
   function release() { touching = false; pull = 0; }
   window.addEventListener("touchend", release, { passive: true });
-  window.addEventListener("touchcancel", release, { passive: true });
+  window.addEventListener("touchcancel", function () { holdUntil = performance.now() + 500; release(); }, { passive: true });
   window.addEventListener("scroll", function () { if (window.scrollY < -1) start(); }, { passive: true });
   window.addEventListener("wheel", function (e) {
     if (window.scrollY > 0.5 || e.deltaY >= 0) { wheelAcc = 0; return; }
