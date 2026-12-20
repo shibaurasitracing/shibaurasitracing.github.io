@@ -75,7 +75,8 @@
         "label": "免許について",
         "url": "/license/"
       }
-    ]
+    ],
+    "cta": true
   },
   {
     "label": "協賛・OB・OG",

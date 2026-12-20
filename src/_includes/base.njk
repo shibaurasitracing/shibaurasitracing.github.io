@@ -59,13 +59,14 @@
       <a class="logo nav-logo" href="{{ '/' | url }}" tabindex="-1"><img class="mark" src="/assets/uploads/photos/emblem.webp" alt="" width="40" height="49"><span class="wm">SIT-R</span></a>
       <ul class="menu">
         {%- for item in nav %}
-        <li><a href="{{ item.url | url }}"{% if (nav | navGroup(page.url)) == item or page.url == item.url %} aria-current="page"{% endif %}><span class="en">{{ item.en or item.label }}</span><span class="ja">{{ item.label }}</span></a>
+        <li{% if item.cta %} class="is-cta"{% endif %}><a href="{{ item.url | url }}"{% if (nav | navGroup(page.url)) == item or page.url == item.url %} aria-current="page"{% endif %}><span class="en">{{ item.en or item.label }}</span><span class="ja">{{ item.label }}</span></a>
           {%- if item.children %}<ul class="sub">{% for c in item.children %}<li><a href="{{ c.url | url }}">{{ c.label }}</a></li>{% endfor %}</ul>{% endif %}</li>
         {%- endfor %}
       </ul>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span class="lbl">Menu</span><span class="ico" aria-hidden="true"><i></i><i></i></span></button>
   </div>
+  <a class="fresh-cta" href="{{ '/fresh/' | url }}"{% if page.url == "/fresh/" %} aria-current="page"{% endif %}><span class="rot"><b>新入生向け</b><b>#春から芝浦</b></span><i class="arr" aria-hidden="true">→</i></a>
 </header>
 {%- endif %}
 
