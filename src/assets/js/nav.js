@@ -210,7 +210,7 @@
     var active = touching || wheelOn || neg > 0.001;
     if (active) {
       p += (tgt - p) * Math.min(1, dt * 16); v = 0;
-      if (p > 0.97) holdUntil = now + 650;
+      if (p > 0.97) holdUntil = now + 220;
     } else if (now < holdUntil && p > 0.05) {
       /* エンブレムのまま少し見せる */
     } else {
@@ -242,7 +242,7 @@
     if (window.scrollY > 0.5) lastAbove = performance.now();
     if (window.scrollY < -1) start();
   }, { passive: true });
-  /* ホイール：上へ回すとたまっていき、下へ回すと減る。手を止めても、その形のまま約2秒は止まる */
+  /* ホイール：上へ回すとたまっていき、下へ回すと減る。手を止めても、その形のまま一瞬（約0.7秒）だけ止まってから戻る */
   function relax() { wheelOn = false; wheelAcc = 0; pull = 0; }
   window.addEventListener("wheel", function (e) {
     if (window.scrollY > 0.5) { if (wheelOn) relax(); return; }
@@ -250,7 +250,7 @@
     if (!wheelOn && (e.deltaY >= 0 || now - lastAbove < 400)) return; /* 勢いのついたスクロールが上端に着いただけの時は動かさない */
     wheelAcc = Math.max(0, wheelAcc - e.deltaY);
     pull = Math.min(1, wheelAcc / 520); wheelOn = true;
-    clearTimeout(wt); wt = setTimeout(relax, 2200);
+    clearTimeout(wt); wt = setTimeout(relax, 650);
     start();
   }, { passive: true });
   /* 動作確認用: ?morph=1 でも試せる */
