@@ -26,6 +26,7 @@ blocks:
     link: /results/
     photo: /assets/uploads/photos/home-podium.webp
     caption: 表彰台の上位入賞者3人
+    focus: 50% 20%
     tone: warm
   - title: 協賛のお願い
     text: |
