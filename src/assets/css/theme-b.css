@@ -444,3 +444,17 @@ body{font-size:18px}
 .to-top .ar{font-size:17px;line-height:1}
 .to-top .tx{font-family:var(--latin);font-weight:600;font-size:10.5px;letter-spacing:.12em;line-height:1}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+
+/* ホームのNEWS */
+.feed-row.single.news-row{grid-template-columns:minmax(0,1fr);padding-block:clamp(28px,5vw,64px) 0}
+.news-row h2.latin{text-align:center}
+.news-cards{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.news-cards a{display:grid;grid-template-columns:minmax(0,40%) 1fr;height:100%;background:#fff;border:1px solid var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.news-cards img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}
+.news-cards .nt{display:flex;flex-direction:column;gap:8px;padding:clamp(12px,1.6vw,20px)}
+.news-cards small{font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--accent)}
+.news-cards b{font-size:clamp(15px,1.5vw,18px);line-height:1.6;letter-spacing:.04em;overflow-wrap:anywhere}
+.news-cards .more{margin-top:auto;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.04em}
+.news-cards .more i{font-style:normal}
+.news-cards a:hover{background:var(--ink);color:#fff}.news-cards a:hover small{color:#ddd}
+@media (max-width:700px){.news-cards{grid-template-columns:1fr}}

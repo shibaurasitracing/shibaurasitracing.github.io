@@ -16,5 +16,7 @@ export default function () {
     }
     return { fy: g.fy, label: g.label, count: g.posts.length, photos: g.posts.reduce((a, p) => a + p.img.length, 0), months };
   });
-  return { all, main: isMain ? all : [] };
+  const byId = {};
+  for (const g of raw) for (const p of g.posts) byId[p.id] = p;
+  return { all, main: isMain ? all : [], byId };
 }

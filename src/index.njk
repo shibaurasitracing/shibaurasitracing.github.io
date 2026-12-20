@@ -34,6 +34,27 @@ title: ""
   {%- set pvId = site.embeds.pv_youtube_id %}
   {%- set xPosts = site.embeds.x_posts or [] %}
   {%- set xOn = xPosts.length > 0 %}
+  {%- set newsIds = site.embeds.x_posts or [] %}
+  {%- if newsIds.length %}
+  <div class="feed-row single news-row">
+    <div>
+      <h2 class="latin">News</h2>
+      <ul class="news-cards">
+        {%- for u in newsIds %}
+        {%- set q = xlog.byId[u.split("/") | last] %}
+        {%- if q %}
+        {%- set h = q.text | xhead %}
+        <li><a href="{{ u | replace('twitter.com', 'x.com') }}" target="_blank" rel="noopener">
+          {%- if q.img.length %}<img eleventy:ignore src="{{ ('/assets/x/' + q.img[0][0]) | url }}" alt="" loading="lazy" decoding="async">{% endif %}
+          <span class="nt"><small>{{ q.d | replace("-", ".") }}</small><b>{{ h.head or (q.text | truncate(40)) }}</b><span class="more">Xで続きを見る <i>→</i></span></span>
+        </a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  {%- endif %}
+
   <div class="feed-row single wide">
     <div>
       <h2 class="latin">Instagram</h2>
