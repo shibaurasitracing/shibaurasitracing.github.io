@@ -215,10 +215,10 @@ collections:
                   - { name: file, label: 写真, widget: image }
                   - { name: alt, label: 写真の説明（読み上げ用）, widget: string }
           - name: carsByYear
-            label: 部員の愛車（入学年度別。名前は載せない。新しい年度が上に並ぶ）
+            label: 部員の愛車（入部年度別。名前は載せない。新しい年度が上に並ぶ）
             widget: list
             fields:
-              - { name: year, label: 入学年度, widget: string }
+              - { name: year, label: 入部年度, widget: string }
               - name: items
                 label: 写真
                 widget: list

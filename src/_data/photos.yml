@@ -142,20 +142,34 @@ sections:
       - file: /assets/uploads/photos/ob-group.webp
         alt: OB・現役の集合写真
 carsByYear:
-  - year: '2016'
+  - year: '2019'
     items:
-      - file: /assets/uploads/members/2016-1.webp
-        alt: ホンダ フィットでジムカーナを走る
-      - file: /assets/uploads/members/2016-2.webp
-        alt: 赤いアルファロメオ 156
-      - file: /assets/uploads/members/2016-3.webp
-        alt: 紅葉の中のミニバン
-      - file: /assets/uploads/members/2016-4.webp
-        alt: 夜の駐車場の黒いスポーツカー
-      - file: /assets/uploads/members/2016-5.webp
-        alt: 青いスバル BRZ
-      - file: /assets/uploads/members/2016-6.webp
-        alt: 白いセダンのフロント
+      - file: /assets/uploads/members/2019-1.webp
+        alt: 夕日の前の白いミニバン
+      - file: /assets/uploads/members/2019-2.webp
+        alt: 白いトヨタ 86 のリア
+      - file: /assets/uploads/members/2019-3.webp
+        alt: 白いスカイライン GT-R（R34）のフロント
+  - year: '2018'
+    items:
+      - file: /assets/uploads/members/2018-1.webp
+        alt: 駐車場の青いアルファロメオ 147
+      - file: /assets/uploads/members/2018-2.webp
+        alt: 銀色のスバル インプレッサ
+      - file: /assets/uploads/members/2018-3.webp
+        alt: インプレッサのヘッドライト
+      - file: /assets/uploads/members/2018-4.webp
+        alt: 夜のロードスター
+      - file: /assets/uploads/members/2018-5.webp
+        alt: 青いスバル インプレッサ WRX
+      - file: /assets/uploads/members/2018-6.webp
+        alt: リフトアップしたジムニーのリア
+      - file: /assets/uploads/members/2018-7.webp
+        alt: 三菱 ランサーエボリューションX
+      - file: /assets/uploads/members/2018-8.webp
+        alt: 桜並木の白いスバル WRX
+      - file: /assets/uploads/members/2018-9.webp
+        alt: 黒いトヨタ ランドクルーザーのリア
   - year: '2017'
     items:
       - file: /assets/uploads/members/2017-1.webp
@@ -178,31 +192,167 @@ carsByYear:
         alt: 黒いロードスター
       - file: /assets/uploads/members/2017-10.webp
         alt: サーキットを走る白いシルビア
-  - year: '2018'
+  - year: '2016'
     items:
-      - file: /assets/uploads/members/2018-1.webp
-        alt: 駐車場の青いアルファロメオ 147
-      - file: /assets/uploads/members/2018-2.webp
-        alt: 銀色のスバル インプレッサ
-      - file: /assets/uploads/members/2018-3.webp
-        alt: インプレッサのヘッドライト
-      - file: /assets/uploads/members/2018-4.webp
-        alt: 夜のロードスター
-      - file: /assets/uploads/members/2018-5.webp
-        alt: 青いスバル インプレッサ WRX
-      - file: /assets/uploads/members/2018-6.webp
-        alt: リフトアップしたジムニーのリア
-      - file: /assets/uploads/members/2018-7.webp
-        alt: 三菱 ランサーエボリューションX
-      - file: /assets/uploads/members/2018-8.webp
-        alt: 桜並木の白いスバル WRX
-      - file: /assets/uploads/members/2018-9.webp
-        alt: 黒いトヨタ ランドクルーザーのリア
-  - year: '2019'
+      - file: /assets/uploads/members/2016-1.webp
+        alt: ホンダ フィットでジムカーナを走る
+      - file: /assets/uploads/members/2016-2.webp
+        alt: 赤いアルファロメオ 156
+      - file: /assets/uploads/members/2016-3.webp
+        alt: 紅葉の中のミニバン
+      - file: /assets/uploads/members/2016-4.webp
+        alt: 夜の駐車場の黒いスポーツカー
+      - file: /assets/uploads/members/2016-5.webp
+        alt: 青いスバル BRZ
+      - file: /assets/uploads/members/2016-6.webp
+        alt: 白いセダンのフロント
+  - year: '2013'
     items:
-      - file: /assets/uploads/members/2019-1.webp
-        alt: 夕日の前の白いミニバン
-      - file: /assets/uploads/members/2019-2.webp
-        alt: 白いトヨタ 86 のリア
-      - file: /assets/uploads/members/2019-3.webp
-        alt: 白いスカイライン GT-R（R34）のフロント
+      - file: /assets/uploads/members/2013-1.webp
+        alt: 駐車場で低い位置から撮った銀色のスポーツカー
+  - year: '2012'
+    items:
+      - file: /assets/uploads/members/2012-1.webp
+        alt: 赤いトヨタ セリカのリアウイング
+      - file: /assets/uploads/members/2012-2.webp
+        alt: シルバーのスバル レガシィ ツーリングワゴン
+      - file: /assets/uploads/members/2012-3.webp
+        alt: 夕焼けの土手に停まるクルマのシルエット
+  - year: '2011'
+    items:
+      - file: /assets/uploads/members/2011-1.webp
+        alt: 白いホンダ アコード
+      - file: /assets/uploads/members/2011-2.webp
+        alt: サーキットを走るホンダ シビック
+      - file: /assets/uploads/members/2011-3.webp
+        alt: 夜の道路の青いホンダ シビック
+      - file: /assets/uploads/members/2011-4.webp
+        alt: アメリカンタイプのバイク
+      - file: /assets/uploads/members/2011-5.webp
+        alt: 白い日産 フェアレディZ（Z32）のリア
+  - year: '2010'
+    items:
+      - file: /assets/uploads/members/2010-1.webp
+        alt: 青い日産 180SX
+      - file: /assets/uploads/members/2010-2.webp
+        alt: 夜の街を走るオープンカー
+      - file: /assets/uploads/members/2010-3.webp
+        alt: 白いホンダ インテグラ タイプR（DC2）
+      - file: /assets/uploads/members/2010-4.webp
+        alt: 駐車場のホンダ インテグラ タイプR（DC2）
+      - file: /assets/uploads/members/2010-5.webp
+        alt: 白い日産 シルビア（S15）
+      - file: /assets/uploads/members/2010-6.webp
+        alt: 雨の駐車場の白い日産 スカイライン
+      - file: /assets/uploads/members/2010-7.webp
+        alt: トンネルを走る白いスバル インプレッサ
+      - file: /assets/uploads/members/2010-8.webp
+        alt: 痛車仕様の黒い日産 スカイライン
+      - file: /assets/uploads/members/2010-9.webp
+        alt: 黄色いスバル インプレッサ
+      - file: /assets/uploads/members/2010-10.webp
+        alt: 夜の駐車場の赤いトヨタ MR2
+      - file: /assets/uploads/members/2010-11.webp
+        alt: 夜の駐車場のホンダ インテグラ
+  - year: '2009'
+    items:
+      - file: /assets/uploads/members/2009-1.webp
+        alt: 紺色のスバル レガシィ
+      - file: /assets/uploads/members/2009-2.webp
+        alt: シルバーの軽自動車のリア
+      - file: /assets/uploads/members/2009-3.webp
+        alt: 色を反転させた日産 プリメーラ
+      - file: /assets/uploads/members/2009-4.webp
+        alt: 古いトヨタ クラウン
+      - file: /assets/uploads/members/2009-5.webp
+        alt: 白いホンダ車のホイール
+      - file: /assets/uploads/members/2009-6.webp
+        alt: 黒いホンダ アコード
+      - file: /assets/uploads/members/2009-7.webp
+        alt: 水たまりに映るホンダ アコード
+      - file: /assets/uploads/members/2009-8.webp
+        alt: トンネルを走る黄色いマツダ ロードスター
+      - file: /assets/uploads/members/2009-9.webp
+        alt: 高架下のシルバーのミニバン
+  - year: '2008'
+    items:
+      - file: /assets/uploads/members/2008-1.webp
+        alt: 銀色の日産 スカイライン GT-R（R34）のリア
+      - file: /assets/uploads/members/2008-2.webp
+        alt: 黒いホンダ CR-X
+      - file: /assets/uploads/members/2008-3.webp
+        alt: 白いホンダ ステップワゴン
+      - file: /assets/uploads/members/2008-4.webp
+        alt: 日産 スカイライン GT-R（R32）
+      - file: /assets/uploads/members/2008-5.webp
+        alt: 黒い日産 180SX
+  - year: '2007'
+    items:
+      - file: /assets/uploads/members/2007-1.webp
+        alt: 霧の中の黄色いマツダ ロードスター
+      - file: /assets/uploads/members/2007-2.webp
+        alt: 白い日産 シルビア（S14）
+      - file: /assets/uploads/members/2007-3.webp
+        alt: 白いトヨタ マークII のリア
+      - file: /assets/uploads/members/2007-4.webp
+        alt: 白いトヨタ マークII のフロント
+      - file: /assets/uploads/members/2007-5.webp
+        alt: 黒い日産 フェアレディZ
+      - file: /assets/uploads/members/2007-6.webp
+        alt: シルバーの日産 プリメーラ
+  - year: '2006'
+    items:
+      - file: /assets/uploads/members/2006-1.webp
+        alt: 緑のスバル ヴィヴィオのリア
+      - file: /assets/uploads/members/2006-2.webp
+        alt: 緑のミニ
+      - file: /assets/uploads/members/2006-3.webp
+        alt: 白い日産 シルビア
+      - file: /assets/uploads/members/2006-4.webp
+        alt: 白いトヨタ アルテッツァ
+      - file: /assets/uploads/members/2006-5.webp
+        alt: 緑のホンダ CR-X デルソル
+      - file: /assets/uploads/members/2006-6.webp
+        alt: 黒い日産 シルビア（S14）
+      - file: /assets/uploads/members/2006-7.webp
+        alt: 白い日産 180SX のリア
+  - year: '2005'
+    items:
+      - file: /assets/uploads/members/2005-1.webp
+        alt: 炎のペイントの黒いスポーツカー
+      - file: /assets/uploads/members/2005-2.webp
+        alt: ホンダ シビック
+      - file: /assets/uploads/members/2005-3.webp
+        alt: 白いトヨタ カローラ フィールダー
+      - file: /assets/uploads/members/2005-4.webp
+        alt: 白いホンダ S2000
+      - file: /assets/uploads/members/2005-5.webp
+        alt: 桜並木のシルバーのマツダ ロードスター
+      - file: /assets/uploads/members/2005-6.webp
+        alt: 黒いスズキ アルトワークス
+  - year: '2004'
+    items:
+      - file: /assets/uploads/members/2004-1.webp
+        alt: 古いトヨタ クラウン
+      - file: /assets/uploads/members/2004-2.webp
+        alt: 古いトヨタ カリーナ
+  - year: '2003'
+    items:
+      - file: /assets/uploads/members/2003-1.webp
+        alt: 黒いホンダ シビック
+      - file: /assets/uploads/members/2003-2.webp
+        alt: 白いホンダ インテグラ
+      - file: /assets/uploads/members/2003-3.webp
+        alt: サーキットを走る黒いトヨタ スターレット
+      - file: /assets/uploads/members/2003-4.webp
+        alt: 青と白の日産 ローレル
+      - file: /assets/uploads/members/2003-5.webp
+        alt: 日産 スカイライン（R32）
+  - year: '2002'
+    items:
+      - file: /assets/uploads/members/2002-1.webp
+        alt: ドリフトする緑のホンダ
+      - file: /assets/uploads/members/2002-2.webp
+        alt: ドリフトする黒い日産 シルビア
+      - file: /assets/uploads/members/2002-3.webp
+        alt: ドリフトする白い日産 シルビア（S13）
