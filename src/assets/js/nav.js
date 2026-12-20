@@ -70,7 +70,7 @@
   var t = false;
   var upd = function () {
     t = false;
-    var p = Math.max(0, Math.min(1, window.scrollY / 700));
+    var p = Math.max(0, Math.min(1, window.scrollY / 450));
     h.style.setProperty("--s", p.toFixed(3));
   };
   window.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
