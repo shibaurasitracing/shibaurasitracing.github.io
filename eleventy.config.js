@@ -89,6 +89,8 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
     eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons": "assets/icons" });
+    // 133→エンブレムの変形用（ロゴ用は 40px に縮められるので、大きい元画像をそのまま置く）
+    eleventyConfig.addPassthroughCopy({ "src/assets/uploads/photos/emblem.webp": "assets/emblem.webp" });
     // Xから取り込んだ写真（加工済み）。重いので公開サイト本体のビルドだけに入れる
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/x": "assets/x" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });

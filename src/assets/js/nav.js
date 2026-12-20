@@ -78,25 +78,32 @@
   upd();
 })();
 
-/* 画面の上端で引っ張る（スマホの「引っ張って更新」／PCは上へホイール）と、
-   黄色い「133」が粒になって集まり、部のエンブレム（黒）に変形する。手を離すとバネで戻る。 */
+/* パソコン専用：画面の上端で上へホイール（トラックパッドの引き上げ）すると、
+   黄色い「133」が粒になって集まり、部のエンブレム（黒）に変形する。
+   途中でやめても、その形のまま少し止まる。下へ戻すと戻る。何もしないとバネで元に戻る。
+   スマホ（指で操作する端末）では動かさず、「133」が流れる表示だけにする。 */
 (function () {
+  var script = document.currentScript;
   var head = document.querySelector(".page-head:not(.home)");
   var mark = document.querySelector(".logo .mark");
   if (!head || !mark || !document.createElement("canvas").getContext) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia && window.matchMedia("(pointer: coarse), (hover: none)").matches) return;
 
-  document.documentElement.style.overscrollBehaviorY = "contain";
   var cv = document.createElement("canvas");
   cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none";
   head.appendChild(cv);
   var ctx = cv.getContext("2d");
   var img = new Image();
-  img.src = mark.currentSrc || mark.src;
+  /* ロゴ用は 40px に縮めてあるので、大きい元画像（assets/emblem.webp）を読む */
+  var big = script && script.src ? script.src.replace(/js\/nav\.js.*$/, "emblem.webp") : "";
+  img.onerror = function () { img.onerror = null; img.src = mark.currentSrc || mark.src; };
+  img.src = big || mark.currentSrc || mark.src;
+  img.onload = function () { parts = null; };
 
   var parts = null, W = 0, H = 0, dpr = 1, cell = 4, S = 200, cx = 0, cy = 0, EW = 0, EH = 0, ey = 0;
-  var pull = 0, p = 0, v = 0, touching = false, wheelOn = false, wheelAcc = 0, wt = 0, y0 = 0;
+  var pull = 0, p = 0, v = 0, touching = false, wheelOn = false, wheelAcc = 0, wt = 0, lastAbove = 0;
   var holdUntil = 0, running = false, last = 0, reached = false, popT = -1;
 
   function smooth(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
@@ -136,9 +143,11 @@
     tc.fillText("133", cx, cy - (asc + desc) / 2 + asc);
     var A = grab(tc.getImageData(0, 0, W, H), W, H, cell);
 
-    EH = Math.min(S * 1.05, H - 8);
+    /* 上は固定メニューの下、下は見出しの下端より少し上に収める（見切れ防止） */
+    var topPad = 64, botPad = 18;
+    EH = Math.max(60, Math.min(S * 0.95, H - topPad - botPad));
     EW = EH * img.naturalWidth / img.naturalHeight;
-    ey = Math.min(Math.max(cy, EH / 2 + 4), H - EH / 2 - 4);
+    ey = topPad + (H - topPad - botPad) / 2;
     var e = document.createElement("canvas"); e.width = W; e.height = H;
     var ec = e.getContext("2d");
     ec.drawImage(img, cx - EW / 2, ey - EH / 2, EW, EH);
@@ -186,8 +195,9 @@
       } else popT = -1;
     }
     if (crisp > 0.001) {
-      ctx.globalAlpha = 0.8 * crisp;
+      ctx.globalAlpha = 0.92 * crisp;
       var w = EW * pop, h = EH * pop;
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, cx - w / 2, ey - h / 2, w, h);
     }
     ctx.globalAlpha = 1;
@@ -228,27 +238,22 @@
   }
 
   window.addEventListener("resize", function () { parts = null; }, { passive: true });
-  window.addEventListener("touchstart", function (e) {
-    if (window.scrollY <= 1 && e.touches.length === 1) { touching = true; y0 = e.touches[0].clientY; pull = 0; }
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 0.5) lastAbove = performance.now();
+    if (window.scrollY < -1) start();
   }, { passive: true });
-  window.addEventListener("touchmove", function (e) {
-    if (e.touches.length !== 1) return;
-    var y = e.touches[0].clientY;
-    if (window.scrollY > 1) { y0 = y; touching = false; pull = 0; return; }
-    if (!touching) { touching = true; y0 = y; }
-    pull = Math.max(0, Math.min(1, (y - y0) / 130));
-    if (pull > 0.01) { start(); if (e.cancelable && y > y0) e.preventDefault(); }
-  }, { passive: false });
-  function release() { touching = false; pull = 0; }
-  window.addEventListener("touchend", release, { passive: true });
-  window.addEventListener("touchcancel", function () { holdUntil = performance.now() + 500; release(); }, { passive: true });
-  window.addEventListener("scroll", function () { if (window.scrollY < -1) start(); }, { passive: true });
+  /* ホイール：上へ回すとたまっていき、下へ回すと減る。手を止めても、その形のまま約2秒は止まる */
+  function relax() { wheelOn = false; wheelAcc = 0; pull = 0; }
   window.addEventListener("wheel", function (e) {
-    if (window.scrollY > 0.5 || e.deltaY >= 0) { wheelAcc = 0; return; }
-    wheelAcc += -e.deltaY; pull = Math.min(1, wheelAcc / 520); wheelOn = true;
-    clearTimeout(wt); wt = setTimeout(function () { wheelOn = false; wheelAcc = 0; pull = 0; }, 170);
+    if (window.scrollY > 0.5) { if (wheelOn) relax(); return; }
+    var now = performance.now();
+    if (!wheelOn && (e.deltaY >= 0 || now - lastAbove < 400)) return; /* 勢いのついたスクロールが上端に着いただけの時は動かさない */
+    wheelAcc = Math.max(0, wheelAcc - e.deltaY);
+    pull = Math.min(1, wheelAcc / 520); wheelOn = true;
+    clearTimeout(wt); wt = setTimeout(relax, 2200);
     start();
   }, { passive: true });
   /* 動作確認用: ?morph=1 でも試せる */
   window.__sitrMorph = function (x) { pull = x; touching = x > 0; start(); };
+  window.__sitrWheel = function (d) { window.dispatchEvent(new WheelEvent("wheel", { deltaY: d })); };
 })();
