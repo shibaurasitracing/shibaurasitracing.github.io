@@ -282,6 +282,15 @@ footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spa
 /* 短い項目（表の中身・リスト・エンブレムの説明）は、行の長さをそろえ、1〜2字だけの行を作らない */
 .facts dd,.plain li{text-wrap:balance}
 .facts dd .ev{display:inline-block}
+/* 歴史ページの大会成績：年度ごとのカードを横に並べ、横スクロールで過去へ */
+.yr-strip{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;margin:8px 0 0;-webkit-overflow-scrolling:touch}
+.yr{flex:0 0 min(270px,78vw);scroll-snap-align:start;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:0;padding:14px 16px}
+.yr h4{margin:0 0 8px;font-size:17px;letter-spacing:.08em}
+.yr ul{list-style:none;margin:0;padding:0}
+.yr li{display:flex;flex-direction:column;gap:0;padding:5px 0;border-top:1px solid rgba(0,0,0,.08);font-size:13px;line-height:1.5}
+.yr li:first-child{border-top:0}
+.yr li b{font-weight:700}
+.yr li .rs{font-weight:700;color:var(--accent)}
 .emblem .note{width:max-content;max-width:calc(100vw - 48px);text-wrap:balance}
 .honor-mini{text-wrap:balance;margin:0 0 10px;font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;line-height:1.5}
 .honor{margin:0 0 44px;padding:clamp(20px,3vw,36px);text-align:center;background:#fff;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:-7px;position:relative}

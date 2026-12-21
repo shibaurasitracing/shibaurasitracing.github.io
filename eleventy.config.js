@@ -35,6 +35,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pub", (items, dev) =>
     (items || []).filter((it) => dev || (!it.draft && it.consent !== false))
   );
+  // 成績の行を年度ごとにまとめる（新しい年度が先）
+  eleventyConfig.addFilter("byYear", (items) => {
+    const m = new Map();
+    for (const r of items || []) { if (!m.has(r.year)) m.set(r.year, []); m.get(r.year).push(r); }
+    return [...m].sort((a, b) => String(b[0]).localeCompare(String(a[0]))).map(([year, rows]) => ({ year, rows }));
+  });
   eleventyConfig.addFilter("notPub", (it) => Boolean(it && (it.draft || it.consent === false)));
   // 日付（Date または YYYY-MM-DD）を「2026年12月19日」の形にする
   eleventyConfig.addFilter("postDate", (d) => {

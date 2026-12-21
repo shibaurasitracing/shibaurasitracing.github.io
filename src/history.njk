@@ -18,7 +18,18 @@ cap: "Our History"
     <div><dt>{{ t.year }}</dt><dd>{{ t.text }}{% if showTodo and t.todo %}<span class="todo">{{ t.todo }}</span>{% endif %}</dd></div>
     {%- endfor %}
   </dl>
-  <h3>{{ history.older_title }}</h3>
-  <div class="lead">{{ history.older_text | markdown | safe }}{% if showTodo and history.older_todo %}<p><span class="todo" style="margin-left:0">{{ history.older_todo }}</span></p>{% endif %}</div>
-  <p class="note" style="margin-top:36px"><a href="{{ '/results/' | url }}">大会実績の一覧 ›</a> ／ <a href="{{ '/cars/' | url }}">歴代の競技車両 ›</a> ／ <a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a></p>
+  <h3>大会成績の一覧</h3>
+  <p class="note" style="margin-top:0">年度ごとのカードです。横にスクロールすると、過去の年度が見られます。</p>
+  <div class="yr-strip" tabindex="0" aria-label="年度ごとの大会成績（横にスクロールできます）">
+    {%- for y in results.items | pub(dev) | byYear %}
+    <section class="yr"><h4>{{ y.year }}年度</h4>
+      <ul>
+        {%- for r in y.rows %}
+        <li><b>{{ r.event | replace("学生ジムカーナ選手権大会", "学生ジムカーナ") }}</b><span>{{ r.category }}　<span class="rs">{{ r.result }}</span></span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+  <p class="note" style="margin-top:36px"><a href="{{ '/results/' | url }}">大会報告 ›</a> ／ <a href="{{ '/cars/' | url }}">歴代の競技車両 ›</a> ／ <a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a></p>
 </div>

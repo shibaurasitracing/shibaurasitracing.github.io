@@ -384,9 +384,6 @@ collections:
               - { name: year, label: 年, widget: string }
               - { name: text, label: できごと, widget: text }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
-          - { name: older_title, label: 昔のあゆみの見出し, widget: string }
-          - { name: older_text, label: 昔のあゆみの文章, widget: markdown }
-          - { name: older_todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
 
       - name: join
         label: 入部希望
