@@ -6,7 +6,7 @@ cap: "Get in Touch"
 ---
 <div class="container page">
   {% set noEdit = true %}{% include "page-title.njk" %}
-  <div class="lead"><p>取材やその他のお問い合わせは、{% if site.contact.email %}下記のメールアドレス、または{% endif %}X・InstagramのDMからご連絡ください。協賛については<a href="{{ '/support/' | url }}#sponsor-form">協賛のお願い</a>のフォームをご利用ください。ガレージの見学はいつでも歓迎しています（活動している日をお知らせします）。</p></div>
+  <div class="lead"><p>取材やその他のお問い合わせは、{% if site.contact.email %}下記のメールアドレス、または{% endif %}X・InstagramのDMからご連絡ください。ガレージの見学はいつでも歓迎しています（活動している日をお知らせします）。</p></div>
   {%- if site.contact.email %}
   <dl class="facts">
     <div><dt>部活への質問・見学</dt><dd style="font-family:var(--latin);font-size:18px"><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>

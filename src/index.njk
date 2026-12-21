@@ -106,11 +106,12 @@ title: ""
 
   {%- for b in home.blocks %}
   {%- set ph_src = b.photo %}{% set ph_alt = b.caption %}{% set ph_tone = b.tone %}{% set ph_caption = b.caption %}{% set ph_focus = b.focus %}
-  <div class="alt{% if loop.index0 % 2 == 1 %} rev{% endif %}">
+  <div class="alt fit{% if loop.index0 % 2 == 1 %} rev{% endif %}">
     <div class="txt">
       <h2>{{ b.title }}</h2>
-      {%- if b.honor %}<p class="honor-mini"><span class="gold">2026日本一</span></p>{% endif %}
+      {%- if b.honor %}<p class="honor-mini"><span class="gold">2026年度 <span class="nb">全日本学生ジムカーナ日本一</span></span></p>{% endif %}
       <p>{{ b.text | br | safe }}</p>
+      {%- if showTodo and b.todo %}<p class="note"><span class="todo">{{ b.todo }}</span></p>{% endif %}
       <a class="btn" href="{{ b.link | url }}">{{ b.button }} <span class="chev">›</span></a>
     </div>
     {% include "photo.njk" %}

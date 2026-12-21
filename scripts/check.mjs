@@ -52,7 +52,8 @@ if (site.noindex) add("設定", "site.yml の noindex が true です（検索�
 if (!site.url) add("設定", "site.yml の url が空です（sitemap.xml・OGP に必要）。");
 if (!site.contact?.email) add("設定", "部の共有メールアドレス（contact.email）が空です。");
 if (!site.forms?.join_url) add("設定", "入部希望フォームのURL（forms.join_url）が空です。");
-if (!site.forms?.sponsor_url) add("設定", "協賛お問い合わせフォームのURL（forms.sponsor_url）が空です。");
+// 協賛は部内で議論中のため非公開（2026-12-21）。再開するときはこの行の // を外す
+// if (!site.forms?.sponsor_url) add("設定", "協賛お問い合わせフォームのURL（forms.sponsor_url）が空です。");
 if (!site.embeds?.instagram_html) add("設定", "Behold の埋め込みコード（embeds.instagram_html）が空です。");
 if (!site.embeds?.pv_youtube_id) add("設定", "紹介PVのYouTube動画ID（embeds.pv_youtube_id）が空です。PV欄は公開サイトに出ません。");
 if (!site.sns?.youtube) add("設定", "YouTubeチャンネルURL（sns.youtube）が空です。");

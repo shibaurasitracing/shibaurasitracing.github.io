@@ -2,6 +2,7 @@
 # 旧ホームページ（Wix）の LINK・PHOTO・BLOG ページの内容を移したもの。
 groups:
   - title: 協力・協賛
+    text: 現在、次の企業・店舗の皆様にご協力いただいています。日頃の温かいご支援に、部員一同、心より感謝申し上げます。
     items:
       - name: 株式会社あたた
         url: https://atata-clinic.co.jp/

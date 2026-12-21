@@ -7,7 +7,7 @@ blocks:
   - title: SIT-Rについて
     text: |
       走りも、車も、自分たちの手で。
-      パイロンだけのコースに、0.01秒を刻む。
+      パイロンの間に、0.01秒を刻む。
       毎週水曜の放課後はガレージで整備、
       週末はジムカーナの走行会と大会へ。
     button: 詳細
@@ -15,38 +15,44 @@ blocks:
     photo: /assets/uploads/photos/home-garage.webp
     caption: ガレージでDC2を囲む部員の集合写真
     tone: cool
+    todo: 写真の撮影日を確認（部員の写真は、古くても1〜2年前までのものに）
   - title: 大会実績
     honor: true
     text: |
-      2026年 全日本学生ジムカーナ選手権大会
-      男子団体 第1位、男子個人 第1位。
-      旧規定の車両で臨んだ最後の全日本で、
-      日本一を掴みました。
+      全日本学生ジムカーナ選手権大会で、
+      男子団体・男子個人ともに第1位。
+      旧規定の車両で臨んだ
+      最後の全日本で、日本一を掴みました。
     button: 詳細
     link: /results/
     photo: /assets/uploads/photos/home-podium.webp
     caption: 表彰台の上位入賞者3人
     focus: 50% 20%
     tone: warm
-  - title: 協賛のお願い
-    text: |
-      学連の規定改定に伴い、競技車両の刷新が必要です。
-      次の日本一に向けて、
-      私たちの挑戦を支えてくださる
-      企業・団体の皆さまを募集しています。
-    button: 詳細
-    link: /support/
-    photo: /assets/uploads/photos/home-dc2.webp
-    caption: サーキットを走るDC2
-    tone: dark
+  # ── 協賛のお願いブロックは、部内で協賛について議論中のため一時的に外しています（2026-12-21）。
+  # 再開するときは、下の # を外し、support.njk の permalink: false を消し、nav.json に「協賛のお願い」を戻す。
+  #   - title: 協賛のお願い
+  #     text: |
+  #       学連の規定改定に伴い、競技車両の刷新が必要です。
+  #       次の日本一に向けて、
+  #       私たちの挑戦を支えてくださる
+  #       企業・団体の皆さまを募集しています。
+  #     button: 詳細
+  #     link: /support/
+  #     photo: /assets/uploads/photos/home-dc2.webp
+  #     caption: サーキットを走るDC2
+  #     tone: dark
   - title: 部員募集
     text: |
-      部員の多くは、大学で免許を取ってから始めています。
+      部員の多くは、大学で免許を
+      取ってから始めています。
       運転も整備も、先輩が一から教えます。
-      写真・動画・デザインが得意な人も大歓迎。
+      写真・動画・デザインが
+      得意な人も大歓迎。
       一緒に日本一を目指しませんか。
     button: 入部希望はこちら
     link: /join/
     photo: /assets/uploads/photos/home-tent.webp
     caption: 大会会場のテントの前の部員の集合写真
+    focus: 50% 78%
     tone: ''

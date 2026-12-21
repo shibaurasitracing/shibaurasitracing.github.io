@@ -96,7 +96,7 @@ collections:
             widget: list
             fields:
               - { name: title, label: 見出し, widget: string }
-              - { name: text, label: 本文（改行はそのまま反映）, widget: text }
+              - { name: text, label: 本文（改行はそのまま反映。1行は18字以内に）, widget: text }
               - { name: button, label: ボタンの文字, widget: string }
               - { name: link, label: リンク先（例 /about/）, widget: string }
               - { name: honor, label: 「全日本 日本一」の金のマークを付ける, widget: boolean, default: false, required: false }
@@ -104,6 +104,7 @@ collections:
               - { name: caption, label: 写真の説明, widget: string, required: false }
               - { name: tone, label: 写真が無いときの色, widget: select, options: [{ label: 標準, value: "" }, { label: 暖色, value: warm }, { label: 寒色, value: cool }, { label: 暗色, value: dark }], default: "", required: false }
               - { name: focus, label: 写真の見せる位置（例 50% 20% ＝ 上寄り）, widget: string, required: false }
+              - { name: todo, label: 要確認メモ（公開前だけ表示）, widget: string, required: false }
 
       - name: about
         label: SIT-Rについて
@@ -190,6 +191,7 @@ collections:
             widget: list
             fields:
               - { name: title, label: グループ名, widget: string }
+              - { name: text, label: グループの説明・お礼（任意）, widget: text, required: false }
               - name: items
                 label: リンク
                 widget: list

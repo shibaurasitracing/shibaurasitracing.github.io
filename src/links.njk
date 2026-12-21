@@ -13,6 +13,7 @@ cap: "Related Links"
   {%- if 'Googleフォト' not in g.title %}
   <div class="links-group">
     <p style="margin:36px 0 8px;font-weight:600;font-size:18px;letter-spacing:.06em">{{ g.title }}</p>
+    {%- if g.text %}<p class="note" style="margin:0 0 8px">{{ g.text }}</p>{% endif %}
     <ul class="links-list">
       {%- for l in g.items %}
       {%- if 'Googleフォト' not in l.name %}

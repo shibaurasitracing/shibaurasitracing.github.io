@@ -270,7 +270,16 @@ footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spa
 
 /* ===== 金の蛍光ペン ===== */
 .gold{background:linear-gradient(177deg,transparent 0 30%,var(--gold) 30% 90%,transparent 90%);padding:0 .22em;margin:0 -.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#1C1C1C}
-.honor-mini{margin:0 0 10px;font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;line-height:1.5}
+.honor-mini .nb{white-space:nowrap}
+/* ホームの文章ブロック：1行18字までの行が、どの画面幅でも折り返さず1行に収まるよう、文字の大きさを枠の幅に合わせる（字間1.08px＝18字で約19pxと余白を引いている） */
+.alt.fit{box-shadow:0 8px 26px rgba(0,0,0,.13)}
+.alt.fit .txt{container-type:inline-size}
+.alt.fit .txt p{font-size:clamp(12px,calc((100cqw - 26px) / 18),17.5px)}
+.alt.fit .txt .honor-mini{font-size:min(clamp(22px,2.6vw,30px),calc((100cqw - 4px) / 14.6))}
+@media(max-width:700px){.alt.fit .txt{padding-left:16px;padding-right:16px}}
+/* 見出しは、句のまとまりで折り返し、行の長さをそろえる */
+.container.page h2,.container.page h3{word-break:auto-phrase;text-wrap:balance}
+.honor-mini{text-wrap:balance;margin:0 0 10px;font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;line-height:1.5}
 .honor{margin:0 0 44px;padding:clamp(20px,3vw,36px);text-align:center;background:#fff;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:-7px;position:relative}
 .honor-eyebrow{margin:0 0 14px;font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.24em;color:var(--accent)}
 .honor-main{margin:0;font-weight:800;font-size:clamp(28px,6.4vw,64px);line-height:1.35;letter-spacing:.06em}
