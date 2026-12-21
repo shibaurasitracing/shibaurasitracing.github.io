@@ -133,6 +133,7 @@ collections:
             fields:
               - { name: month, label: 月, widget: string }
               - { name: event, label: 行事（複数は／で区切る）, widget: string }
+              - { name: todo, label: 要確認メモ（公開前だけ表示）, widget: string, required: false }
           - name: competitions
             label: 出場する競技
             widget: list

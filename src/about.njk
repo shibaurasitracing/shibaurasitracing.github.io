@@ -22,7 +22,7 @@ cap: "Our Club"
   <p class="note" style="margin:0 0 8px;max-width:40em">{{ about.schedule_note }}</p>
   <dl class="facts" style="margin-top:12px">
     {%- for m in about.schedule %}
-    <div><dt>{{ m.month }}</dt><dd>{{ m.event }}</dd></div>
+    <div><dt>{{ m.month }}</dt><dd>{% for e in m.event.split("／") %}<span class="ev">{{ e }}</span>{% if not loop.last %}／{% endif %}{% endfor %}{% if showTodo and m.todo %}<span class="todo">{{ m.todo }}</span>{% endif %}</dd></div>
     {%- endfor %}
   </dl>
   {%- endif %}

@@ -279,6 +279,10 @@ footer .credit{display:block;width:100%;margin-top:6px;font-size:11px;letter-spa
 @media(max-width:700px){.alt.fit .txt{padding-left:16px;padding-right:16px}}
 /* 見出しは、句のまとまりで折り返し、行の長さをそろえる */
 .container.page h2,.container.page h3{word-break:auto-phrase;text-wrap:balance}
+/* 短い項目（表の中身・リスト・エンブレムの説明）は、行の長さをそろえ、1〜2字だけの行を作らない */
+.facts dd,.plain li{text-wrap:balance}
+.facts dd .ev{display:inline-block}
+.emblem .note{width:max-content;max-width:calc(100vw - 48px);text-wrap:balance}
 .honor-mini{text-wrap:balance;margin:0 0 10px;font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.08em;line-height:1.5}
 .honor{margin:0 0 44px;padding:clamp(20px,3vw,36px);text-align:center;background:#fff;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:-7px;position:relative}
 .honor-eyebrow{margin:0 0 14px;font-family:var(--latin);font-weight:600;font-size:12px;letter-spacing:.24em;color:var(--accent)}
