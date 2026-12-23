@@ -519,3 +519,9 @@ body{font-size:18px}
 .faq-card .mk.q{background:var(--accent);color:#fff}
 .faq-card .mk.a{background:var(--gold);color:#111}
 @media(max-width:600px){.faq-card dt,.faq-card dd{gap:10px;padding-left:12px;padding-right:12px}.faq-card .mk{flex-basis:30px;height:30px;font-size:16px}}
+
+/* よくある質問：パソコンでは全幅を使って2列（カードの高さは中身に合わせる） */
+@media(min-width:900px){
+.faq.faq-card{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.faq-card .qa{margin:0}
+}
