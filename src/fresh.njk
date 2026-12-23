@@ -53,13 +53,5 @@ cap: "For Freshmen"
     {%- endfor %}
   </dl>
 
-  <h3>新入生のよくある質問</h3>
-  <p class="lead">{{ faq.lead }}</p>
-  <dl class="faq">
-    {%- for f in faq.items %}
-    <dt>{{ f.q }}</dt>
-    <dd>{{ f.a | markdown | safe }}</dd>
-    {%- endfor %}
-  </dl>
-  <p class="note" style="margin-top:32px"><a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介</a> ／ <a href="{{ '/cars/' | url }}">競技車両</a> ／ <a href="{{ '/members/' | url }}">部員の愛車</a></p>
+  <p class="note" style="margin-top:32px"><a href="{{ '/faq/' | url }}">よくある質問</a> ／ <a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介</a> ／ <a href="{{ '/cars/' | url }}">競技車両</a> ／ <a href="{{ '/members/' | url }}">部員の愛車</a></p>
 </div>
