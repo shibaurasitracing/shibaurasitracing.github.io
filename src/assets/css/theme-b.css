@@ -506,3 +506,16 @@ body{font-size:18px}
   .js .alt .photo.rv img,.js .fig.rv img{transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
   .js .alt .photo.rv.in img,.js .fig.rv.in img{transform:none}
 }
+
+/* よくある質問：Q・Aの丸印つきカード */
+.faq.faq-card{margin-top:32px}
+.faq-card .qa{margin:0 0 22px;background:var(--paper);border:1px solid rgba(44,90,71,.25);border-left:6px solid var(--accent);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.faq-card .qa:nth-child(even){border-left-color:var(--gold)}
+.faq-card dt,.faq-card dt:first-of-type{display:flex;gap:14px;align-items:flex-start;margin:0;padding:18px 20px;border:0;border-bottom:2px dashed rgba(44,90,71,.3);background:linear-gradient(90deg,rgba(255,201,26,.16),rgba(255,201,26,0))}
+.faq-card dt>span+span{font-weight:700;padding-top:4px}
+.faq-card dd{display:flex;gap:14px;align-items:flex-start;margin:0;padding:18px 20px 10px}
+.faq-card dd>div{flex:1;min-width:0;padding-top:3px}
+.faq-card .mk{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--latin);font-weight:700;font-size:19px;line-height:1}
+.faq-card .mk.q{background:var(--accent);color:#fff}
+.faq-card .mk.a{background:var(--gold);color:#111}
+@media(max-width:600px){.faq-card dt,.faq-card dd{gap:10px;padding-left:12px;padding-right:12px}.faq-card .mk{flex-basis:30px;height:30px;font-size:16px}}

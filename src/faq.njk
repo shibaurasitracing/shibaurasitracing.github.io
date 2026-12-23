@@ -10,10 +10,12 @@ cap: "Questions"
   <p class="lead">{{ faq.lead }}</p>
   {%- set gallery = photos.sections | sec("garage") | where("alt", "ピットでEKシビックのタイヤを交換する部員") %}
   {% include "gallery.njk" %}
-  <dl class="faq">
+  <dl class="faq faq-card">
     {%- for f in faq.items %}
-    <dt>{{ f.q }}</dt>
-    <dd>{{ f.a | markdown | safe }}</dd>
+    <div class="qa">
+      <dt><span class="mk q" aria-hidden="true">Q</span><span>{{ f.q }}</span></dt>
+      <dd><span class="mk a" aria-hidden="true">A</span><div>{{ f.a | markdown | safe }}</div></dd>
+    </div>
     {%- endfor %}
   </dl>
   <p class="note" style="margin-top:40px"><a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/join/' | url }}">入部希望はこちら</a> ／ <a href="{{ '/contact/' | url }}">お問い合わせ</a></p>
