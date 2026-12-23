@@ -305,8 +305,8 @@ items:
     nickname: 緑ロド（旧黄ロド）
     role: ''
     status: retired
-    period: 2010年〜2022年（ドラパレでクラッシュ）
-    end: 廃車（ドラパレでクラッシュ）
+    period: 2010年〜2022年（クラッシュ）
+    end: 廃車（クラッシュ）
     ord: 2022
     specs:
       - BP-ZE(1.8L) マツダスピードエンジン
@@ -561,12 +561,12 @@ items:
     nickname: ''
     role: ダートトライアル大会車両
     status: retired
-    period: 〜2009年（練習会で事故死）
-    end: 事故死（'09練習会）
+    period: 〜2009年（練習会でクラッシュ）
+    end: 廃車（'09練習会でクラッシュ）
     ord: 2009
     text: |-
       オレンジのグラフィックがイイ！
-      '09練習会にて事故死
+      '09練習会でクラッシュし、廃車
     photo: /assets/uploads/cars/old-ep82-dtr.webp
     small: true
     tone: ''
@@ -576,12 +576,12 @@ items:
     nickname: ''
     role: ダートトライアル練習車両
     status: retired
-    period: 〜2009年（練習中に転倒死）
-    end: 転倒死（'09練習中）
+    period: 〜2009年（練習中に横転）
+    end: 廃車（'09練習中に横転）
     ord: 2009
     text: |-
       転がり屋さん
-      '09練習中転倒死
+      '09練習中に横転し、廃車
     photo: /assets/uploads/cars/old-ep82-prac.webp
     small: true
     tone: ''
@@ -591,12 +591,12 @@ items:
     nickname: ''
     role: ジムカーナ練習車両
     status: retired
-    period: 〜2008年（夏合宿で死亡）
-    end: 死亡（'08夏合宿）
+    period: 〜2008年（夏合宿でクラッシュ）
+    end: 廃車（'08夏合宿でクラッシュ）
     ord: 2008
     text: |-
       VTEC移植！
-      残念ながら'08夏合宿で死亡
+      残念ながら'08夏合宿でクラッシュし、廃車
     photo: /assets/uploads/cars/old-eg4.webp
     small: true
     tone: ''
@@ -607,9 +607,9 @@ items:
     role: 軽6耐大会車両
     status: retired
     period: 年は未確認（2008年より前と思われる）
-    end: 廃車（転がって）
+    end: 廃車（横転）
     ord: 2007
-    text: 転がって廃車に……
+    text: 横転して廃車に……
     photo: /assets/uploads/cars/old-vivio-momo.webp
     small: true
     tone: ''
@@ -646,9 +646,9 @@ items:
     role: ジムカーナ練習車両
     status: retired
     period: 年は未確認（2008年より前と思われる）
-    end: 引退（ブレーキ故障中）
+    end: 引退（ブレーキ故障）
     ord: 2007
-    text: ブレーキ故障中
+    text: ブレーキの故障により引退
     photo: /assets/uploads/cars/old-ef3.webp
     small: true
     tone: ''
