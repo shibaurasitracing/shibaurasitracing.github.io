@@ -1,6 +1,6 @@
 # 大会実績。管理画面「大会実績」から編集できます（新しいものを上に）。
 # draft: true の行は公開サイトに出ません（確認がとれたら外す）。
-# 2021年度以降の多くは競技車両の車歴から、2019年度以前は旧ホームページ（Wix）から移したもの。
+# 2021年度以降の多くは競技車両の車歴から、2019年度以前は旧ホームページ（Wix・FC2）から移したもの。
 note: 2020〜2025年度は競技車両の車歴をもとに掲載しています。抜けている大会は、Xの投稿から順次追加します。
 items:
   - year: "2026"
@@ -202,4 +202,49 @@ items:
     result: ツインリンクもてぎで開催。ロードスターをオールペン＆MT換装して参加
     draft: true
     todo: 旧サイトの年度表記が食い違う（開催月と年度が合わない）。年度を確認して公開
+    source: manual
+  - year: "2006"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 8位（23校中）
+    source: manual
+  - year: "2006"
+    event: 全関東学生ダートトライアル選手権大会
+    category: 団体
+    result: 11位（18校中）
+    source: manual
+  - year: "2006"
+    event: 軽自動車6時間耐久レース
+    category: 学生の部
+    result: 5位入賞
+    source: manual
+  - year: "2006"
+    event: 軽自動車6時間耐久レース
+    category: OB・一般の部
+    result: 2位
+    source: manual
+  - year: "2005"
+    event: 軽自動車6時間耐久レース
+    category: 学生の部
+    result: 35周（周回数が足りず公式の順位なし）
+    source: manual
+  - year: "2004"
+    event: 全日本学生ジムカーナ選手権大会
+    category: 団体
+    result: 9位（38校中）
+    source: manual
+  - year: "2004"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 団体
+    result: 3位（22校中）
+    source: manual
+  - year: "2004"
+    event: 全関東学生ジムカーナ選手権大会
+    category: 個人
+    result: 日向 4位、佛淵 5位（70人中）
+    source: manual
+  - year: "2004"
+    event: 全関東学生ダートトライアル選手権大会
+    category: 団体
+    result: 9位（18校中）・カラーリング賞
     source: manual

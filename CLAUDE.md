@@ -28,7 +28,19 @@
 - 編集される内容は `src/_data/*.yml`。ページは `src/*.njk`。CSS は `src/assets/css/style.css`（試作版そのまま・直さない）・`extra.css`（追加分・全案共通）・`theme-b.css`（Plan B の見た目）
 - `npm run dev`（Plan B。`/admin/` も開ける）／ `npm run dev:A`（Plan A）／ `npm run dev:hub`（比較ページ）：要確認タグ・下書きも表示。`npm run build`（公開用。本体（B）＋ 内輪用の各案 ＋ 比較ページを `_site/` に出力。タグ・下書き・同意のない部員は出ない）／ `npm run build:one`（1案だけ素早く。環境変数 PLAN）／ `npm run check`（公開前チェック）
 - 未確定の項目は、データに `todo:` や `draft: true`（公開サイトに出さない）を付けて管理する。推測で埋めない。`todo` のオレンジのタグは、開発画面と、`site.yml` が `noindex: true` の間（まだ一般公開していない間）は公開サイトにも出る（`src/_data/showTodo.js`）。`noindex: false` にすると自動で消えるので、その前に `npm run check` で残りを確認する
-- ページ追加（2026-12-19）: 新入生の方へ `/fresh/`・日程 `/schedule/`・活動報告 `/report/`（`src/posts/*.md`）・OB・OGの方へ `/obog/`。いずれも早稲田・慶應の自動車部サイトを参考にしたひな形。メニューは `src/_data/nav.json`（FAQは新入生ページに統合、OB・OGは協賛ページと部員紹介ページのOB・OG欄から）
+- ページ追加（2026-12-19）: 新入生の方へ `/fresh/`・日程 `/schedule/`・活動報告 `/report/`（`src/posts/*.md`）・OB・OGの方へ `/obog/`。いずれも早稲田・慶應の自動車部サイトを参考にしたひな形。メニューは `src/_data/nav.json`（よくある質問は /faq/ にまとめる（2026-12-23）、OB・OGは協賛ページと部員紹介ページのOB・OG欄から）
 - 管理画面の項目を変えたら `src/admin/config.yml` も同じ形に直す（データと config.yml の項目名を一致させる）
 - 公開サイトは `site.yml` の `noindex: true` の間は検索に載らない。公開準備ができたら false にして `url` を入れる
 - リポジトリは公開（GitHub Pages 無料枠の条件）。同意のない個人情報・元データは入れない（元データは `_inbox/`、Git管理外）
+
+## Drive からの写真更新（2026-12-23）
+- ユーザーに「Drive の写真を反映して」と言われたら: `python scripts/drive-pull.py`（表示のみ）→ 内容をユーザーに見せる → `--apply` → 画像を1枚ずつ見てナンバープレート・顔を確認 → `npm run build` で確認 → 公開は指示があってから
+- 「サイトの写真（ページ別）」内の番号付き写真は自動で差し替え（対応表 `scripts/drive-map.json`）。追加の写真・部員紹介・その他は `_inbox/drive/` に保存されるので、置き場所を決めて手で組み込む（部員紹介は名前を出さない・入学年度別）
+- 同じ画像ファイルを複数ページで使っている場合は、全ページが変わる
+- フォルダIDは `_inbox/drive/folder-id.txt`（Git管理外）。編集可の共有リンクなので公開リポジトリに書かない
+
+## SITシャブログ！（2026-12-26）
+- /report/ の名前は「SITシャブログ！」。Xの投稿（`src/xlog-data/xlog.json`）に、旧ブログの記事（`src/xlog-data/blog.json`、写真 `src/assets/uploads/blog/`）を年度ごとに混ぜて表示する
+- `blog.json` は `python scripts/import-blog.py` が `_inbox/old-site/blog/raw` から作る（手で直さない）。ナンバーのぼかし位置は `_inbox/old-site/blog-blur.json`、氏名は名字だけにする
+- 「大会ごとの報告」は `src/events-data/events.yml`。`blog: [記事番号]` の大会は旧ブログの記事、ほかは日付の範囲のXの投稿。開催日が本文にない大会は `day` を書かない（年度だけ表示）
+- OB・OG名簿「元老院」は個人情報のため公開サイト・公開リポジトリ・確認用サイトに載せない（内部サイト用。`Claude team/OB・OG名簿（元老院）内部サイト用/`）

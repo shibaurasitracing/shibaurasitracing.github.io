@@ -525,3 +525,16 @@ body{font-size:18px}
 .faq.faq-card{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .faq-card .qa{margin:0}
 }
+
+/* 大会ごとの報告（写真つきボタン）と旧ブログの記事 */
+.evb{list-style:none;margin:10px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.evb a{display:block;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.1);color:inherit;text-decoration:none;height:100%;transition:transform .2s}
+.evb a:hover{transform:translateY(-3px)}
+.evb img,.evb .noimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.evb b{display:block;padding:10px 12px 0;font-size:14px;line-height:1.6;word-break:normal;line-break:strict}
+.evb small{display:block;padding:2px 12px 12px;color:var(--accent)}
+.evb-fy{margin:18px 0 0}
+.xp-h{font-weight:700;margin:0 0 6px}
+.xp-src{font-size:11px;border:1px solid var(--accent);color:var(--accent);padding:0 6px}
+@media(max-width:520px){.evb{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evb b{font-size:12.5px}}
+.gallery .cap-s{font-size:11.5px;line-height:1.5;margin:4px 0 0}

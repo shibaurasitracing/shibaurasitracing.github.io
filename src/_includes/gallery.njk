@@ -2,7 +2,7 @@
 {%- if gallery and gallery.length %}
 <ul class="gallery">
   {%- for g in gallery %}
-  <li><div class="photo has-img"><img src="{{ g.file }}" alt="{{ g.alt }}"></div></li>
+  <li><div class="photo has-img"><img src="{{ g.file }}" alt="{{ g.alt }}"></div>{% if g.caption %}<p class="cap-s">{{ g.caption }}</p>{% endif %}</li>
   {%- endfor %}
 </ul>
 {%- endif %}

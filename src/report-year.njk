@@ -5,7 +5,7 @@ pagination:
   size: 1
   alias: y
 eleventyComputed:
-  title: "{{ y.label }}の活動報告"
+  title: "SITシャブログ！ {{ y.label }}"
 permalink: "/report/{{ y.fy }}/"
 en: Report
 cap: "Activity Log"
@@ -20,5 +20,5 @@ cap: "Activity Log"
   {%- for p in m.posts %}{% include "xpost.njk" %}{% endfor %}
   </div>
   {%- endfor %}
-  <p class="note">もとの投稿は X（<a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>）で見られます。<a href="{{ '/report/' | url }}">‹ 活動報告にもどる</a></p>
+  <p class="note">もとの投稿は X（<a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>）で見られます。旧ブログの記事は、当時の「SITシャブログ！」から移したものです。<a href="{{ '/report/' | url }}">‹ SITシャブログ！にもどる</a></p>
 </div>

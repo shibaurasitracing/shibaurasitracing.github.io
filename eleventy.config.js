@@ -43,6 +43,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("notPub", (it) => Boolean(it && (it.draft || it.consent === false)));
   // 日付（Date または YYYY-MM-DD）を「2026年12月19日」の形にする
+  eleventyConfig.addFilter("isoDate", (d) => { const x = new Date(d); return isNaN(x) ? "" : x.toISOString().slice(0, 10); });
   eleventyConfig.addFilter("postDate", (d) => {
     const x = new Date(d);
     return isNaN(x) ? "" : `${x.getUTCFullYear()}年${x.getUTCMonth() + 1}月${x.getUTCDate()}日`;
@@ -99,6 +100,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ "src/assets/uploads/photos/emblem.webp": "assets/emblem.webp" });
     // Xから取り込んだ写真（加工済み）。重いので公開サイト本体のビルドだけに入れる
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/x": "assets/x" });
+    if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/blog": "assets/blog" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
   }
   // 管理画面の index.html はテンプレートとして処理させない（各案のフォルダに /planA/admin/ ができるのを防ぐ）

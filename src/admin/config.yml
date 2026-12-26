@@ -217,6 +217,7 @@ collections:
                 fields:
                   - { name: file, label: 写真, widget: image }
                   - { name: alt, label: 写真の説明（読み上げ用）, widget: string }
+                  - { name: caption, label: 写真の下の文字, widget: string, required: false }
           - name: carsByYear
             label: 部員の愛車（入部年度別。名前は載せない。新しい年度が上に並ぶ）
             widget: list
@@ -455,7 +456,7 @@ collections:
               - { name: todo, label: 要確認メモ, widget: string, required: false }
 
   - name: posts
-    label: 活動報告
+    label: SITシャブログ！
     folder: src/posts
     create: true
     extension: md

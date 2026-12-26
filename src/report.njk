@@ -1,21 +1,34 @@
 ---
 layout: base.njk
-title: 活動報告
+title: SITシャブログ！
 en: Report
-h2: 活動報告
+h2: SITシャブログ！
 cap: "Report"
 ---
 <div class="container page">
-  {% set editNote = "管理画面「活動報告」から投稿できます" %}{% include "page-title.njk" %}
+  {% set editNote = "管理画面「SITシャブログ！」から投稿できます" %}{% include "page-title.njk" %}
   <p class="lead">大会のようす、整備や合宿の日々を報告します。大会の結果は<a href="{{ '/results/' | url }}">大会実績</a>、写真は<a href="{{ '/photos/' | url }}">写真</a>のページにもあります。</p>
   <h3>年度をえらぶ</h3>
-  <p class="note" style="margin-top:0">Xの投稿を、年度ごとにそのまま並べています。</p>
+  <p class="note" style="margin-top:0">Xの投稿と旧ブログの記事を、年度ごとにそのまま並べています。</p>
   {%- set cur = "" %}{% include "fy-tabs.njk" %}
-  <h3>特集の報告</h3>
+  <h3>大会ごとの報告</h3>
+  <p class="note" style="margin-top:0">大会を押すと、当日のようすが写真で見られます。</p>
+  {%- for g in events.fys %}
+  <h4 class="evb-fy">{{ g.label }}</h4>
+  <ul class="evb">
+    {%- for e in g.events %}
+    <li><a href="{{ ('/results/' + e.id + '/') | url }}">
+      {%- if e.thumb %}<img eleventy:ignore src="{{ ('/assets/' + e.thumb) | url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="noimg"></span>{% endif %}
+      <b>{{ e.name }}</b><small>写真 {{ e.photos }}枚</small>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+  <h3>そのほかの報告</h3>
   <ul class="plain posts">
     {%- for p in collections.posts | reverse %}
-    {%- if showTodo or not p.data.draft %}
-    <li><a href="{{ p.url | url }}"><span class="y">{{ p.date | postDate }}</span> <b>{{ p.data.title }}</b></a>{% if p.data.category %}<small>　{{ p.data.category }}</small>{% endif %}{% if p.data.summary %}<br><span class="note" style="margin:0">{{ p.data.summary }}</span>{% endif %}{% if p.data.draft %}<span class="todo">下書き</span>{% endif %}</li>
+    {%- if p.data.category != "大会" and (showTodo or not p.data.draft) %}
+    <li><a href="{{ p.url | url }}"><span class="y">{{ p.date | postDate }}</span> <b>{{ p.data.title }}</b></a>{% if p.data.draft %}<span class="todo">下書き</span>{% endif %}</li>
     {%- endif %}
     {%- endfor %}
   </ul>
