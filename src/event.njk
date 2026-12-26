@@ -1,14 +1,14 @@
 ---
 layout: base.njk
 pagination:
-  data: events.items
+  data: events.pages
   size: 1
   alias: e
 eleventyComputed:
   title: "{{ e.fy }}年度 {{ e.name }}"
-permalink: "/results/{{ e.id }}/"
-en: Result
-cap: "Our Records"
+permalink: "{{ e.path }}"
+en: Report
+cap: "Activity Log"
 ---
 <div class="container page">
   {% set noEdit = true %}{% include "page-title.njk" %}
@@ -35,6 +35,6 @@ cap: "Our Records"
   {%- else %}
   <p class="lead">この大会の投稿はまだ見つかっていません。</p>
   {%- endif %}
-  <p class="note"><a href="{{ '/results/' | url }}">‹ 大会実績にもどる</a> ／ <a href="{{ ('/report/' + e.fy + '/') | url }}">{{ e.fy }}年度のSITシャブログ！ ›</a></p>
-  {%- for p in collections.posts %}{% set pd = p.date | isoDate %}{% if p.data.category == "大会" and pd >= e.start and pd <= e.end and (showTodo or not p.data.draft) %}<p class="note"><a href="{{ p.url | url }}">{{ p.data.title }}（まとめ） ›</a></p>{% endif %}{% endfor %}
+  <p class="note">{% if e.camp %}<a href="{{ '/report/' | url }}">‹ SITシャブログ！にもどる</a>{% else %}<a href="{{ '/results/' | url }}">‹ 大会実績にもどる</a>{% endif %} ／ <a href="{{ ('/report/' + e.fy + '/') | url }}">{{ e.fy }}年度のSITシャブログ！ ›</a></p>
+  {%- for p in collections.posts %}{% set pd = p.date | isoDate %}{% if p.data.category == ("合宿" if e.camp else "大会") and pd >= e.start and pd <= e.end and (showTodo or not p.data.draft) %}<p class="note"><a href="{{ p.url | url }}">{{ p.data.title }}（まとめ） ›</a></p>{% endif %}{% endfor %}
 </div>

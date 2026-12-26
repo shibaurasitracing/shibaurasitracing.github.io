@@ -11,13 +11,13 @@ cap: "Report"
   <h3>年度をえらぶ</h3>
   <p class="note" style="margin-top:0">Xの投稿と旧ブログの記事を、年度ごとにそのまま並べています。</p>
   {%- set cur = "" %}{% include "fy-tabs.njk" %}
-  <h3>大会ごとの報告</h3>
-  <p class="note" style="margin-top:0">大会を押すと、当日のようすが写真で見られます。</p>
-  {%- for g in events.fys %}
+  <h3>特集</h3>
+  <p class="note" style="margin-top:0">整備合宿や夏合宿を押すと、合宿のようすが写真で見られます。大会ごとの報告は<a href="{{ '/results/' | url }}">大会実績</a>にあります。</p>
+  {%- for g in events.campFys %}
   <h4 class="evb-fy">{{ g.label }}</h4>
   <ul class="evb">
     {%- for e in g.events %}
-    <li><a href="{{ ('/results/' + e.id + '/') | url }}">
+    <li><a href="{{ e.path | url }}">
       {%- if e.thumb %}<img eleventy:ignore src="{{ ('/assets/' + e.thumb) | url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="noimg"></span>{% endif %}
       <b>{{ e.name }}</b><small>写真 {{ e.photos }}枚</small>
     </a></li>

@@ -48,3 +48,6 @@
 ## おもひで写真館（2026-12-26）
 - 写真ページ /photos/ の名前は「おもひで写真館」。旧写真館（2004〜2010年度）は `python scripts/import-omoide.py` で作る（`src/omoide-data/omoide.json`、`src/assets/uploads/omoide/`）
 - 載せない写真は `_inbox/old-site/omoide-skip.json`、ナンバーのぼかしは `omoide-blur.json`。行事ごとのページは /photos/<フォルダ名>/
+
+## 合宿の特集（2026-12-26）
+- SITシャブログ！の「特集」は合宿（`src/events-data/camps.yml`、ページは /report/camp/<id>/）。大会ごとの報告は大会実績ページだけに置く。合宿があったら camps.yml の上に1行足す
