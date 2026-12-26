@@ -44,3 +44,7 @@
 - `blog.json` は `python scripts/import-blog.py` が `_inbox/old-site/blog/raw` から作る（手で直さない）。ナンバーのぼかし位置は `_inbox/old-site/blog-blur.json`、氏名は名字だけにする
 - 「大会ごとの報告」は `src/events-data/events.yml`。`blog: [記事番号]` の大会は旧ブログの記事、ほかは日付の範囲のXの投稿。開催日が本文にない大会は `day` を書かない（年度だけ表示）
 - OB・OG名簿「元老院」は個人情報のため公開サイト・公開リポジトリ・確認用サイトに載せない（内部サイト用。`Claude team/OB・OG名簿（元老院）内部サイト用/`）
+
+## おもひで写真館（2026-12-26）
+- 写真ページ /photos/ の名前は「おもひで写真館」。旧写真館（2004〜2010年度）は `python scripts/import-omoide.py` で作る（`src/omoide-data/omoide.json`、`src/assets/uploads/omoide/`）
+- 載せない写真は `_inbox/old-site/omoide-skip.json`、ナンバーのぼかしは `omoide-blur.json`。行事ごとのページは /photos/<フォルダ名>/

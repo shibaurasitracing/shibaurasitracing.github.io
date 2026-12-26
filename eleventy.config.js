@@ -101,6 +101,7 @@ export default function (eleventyConfig) {
     // Xから取り込んだ写真（加工済み）。重いので公開サイト本体のビルドだけに入れる
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/x": "assets/x" });
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/blog": "assets/blog" });
+    if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/omoide": "assets/omoide" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
   }
   // 管理画面の index.html はテンプレートとして処理させない（各案のフォルダに /planA/admin/ ができるのを防ぐ）
