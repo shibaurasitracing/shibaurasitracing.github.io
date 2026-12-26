@@ -14,10 +14,5 @@ requests:
   - title: 寄付・ご支援
     text: 活動費の一部は、部員の部費やアルバイトで賄っています。ご支援をご検討いただける方は、ご連絡ください。
     todo: 大学の寄付制度や振込先があるか確認して書く（なければ「ご連絡ください」のままにする）
-  - title: OB・OGの名簿
-    text: 卒業された方の名簿「元老院」は、旧ホームページに残っています。
-    todo: 新しい名簿の作り方・登録方法を決める
-    link: http://sitsyabu.web.fc2.com/genrou.html
-    link_label: 元老院（旧ホームページ）
 news_title: 現役の活動を見る
 contact_text: ご連絡は下記のメールアドレス、またはX・InstagramのDMから受け付けています。
