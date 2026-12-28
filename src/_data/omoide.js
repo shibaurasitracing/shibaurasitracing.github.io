@@ -18,5 +18,9 @@ export default function () {
   const all = [...old, ...list].sort((a, b) => (b.fy || 0) - (a.fy || 0) || key(b) - key(a));
   const fys = [...new Set(all.map((e) => e.fy || 0))].map((fy) => ({ fy, label: fy ? `${fy}年度` : "そのほか", events: all.filter((e) => (e.fy || 0) === fy) }));
   const isMain = (process.env.INCLUDE_ADMIN === "1" || process.env.ELEVENTY_RUN_MODE === "serve") && process.env.SITE_MODE !== "hub";
-  return { main: isMain ? all : [], fys: isMain ? fys : [], count: all.reduce((a, e) => a + e.photos.length, 0) };
+  // 「厳選shot!」（photos.yml の home）は、写真館のいちばん上のボタンから開くページにする
+  const pf = "src/_data/photos.yml";
+  const home = fs.existsSync(pf) ? (yaml.load(fs.readFileSync(pf, "utf8")).sections || []).find((s) => s.id === "home") : null;
+  const best = home && home.items && home.items.length ? { id: "best", name: home.title, photos: home.items.map((p) => ({ src: p.file, alt: p.alt, plain: false })) } : null;
+  return { main: isMain ? (best ? [best, ...all] : all) : [], best: isMain ? best : null, fys: isMain ? fys : [], count: all.reduce((a, e) => a + e.photos.length, 0) };
 }

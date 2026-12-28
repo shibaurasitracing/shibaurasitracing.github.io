@@ -2,7 +2,7 @@
 # 文字が入ったスローガン・告知の画像は slogan にまとめる。ナンバープレートが読めるものは簡易ぼかし済み。
 sections:
   - id: home
-    title: ホームのスライドショー
+    title: 厳選shot!
     items:
       - file: /assets/uploads/photos/home-hero.webp
         alt: SCUDERIA S.I.T. のロゴが入ったDC2のドアとヘルメットのドライバー

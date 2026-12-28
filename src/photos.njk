@@ -6,13 +6,22 @@ cap: "Our Moments"
 ---
 <div class="container page">
   {% include "page-title.njk" %}
-  <p class="lead">ホームの写真、行事ごとの写真、スローガンや告知の画像を集めています。写真はこれからも足していきます。</p>
+  <p class="lead">厳選した写真、スローガンや告知の画像、行事ごとの写真を集めています。写真はこれからも足していきます。</p>
+
+  {%- if omoide.best %}
+  <ul class="evb wide">
+    <li><a href="{{ '/photos/best/' | url }}">
+      <img src="{{ omoide.best.photos[0].src }}" alt="">
+      <b>{{ omoide.best.name }}</b><small>写真 {{ omoide.best.photos.length }}枚</small>
+    </a></li>
+  </ul>
+  {%- endif %}
 
   {%- for s in photos.sections %}
-  {%- if s.id == "home" and s.items.length %}
+  {%- if s.id == "slogan" and s.items.length %}
   <h3>{{ s.title }}</h3>
   {%- set gallery = s.items %}
-  {% include "gallery.njk" %}
+  <div class="whole">{% include "gallery.njk" %}</div>
   {%- endif %}
   {%- endfor %}
 
@@ -32,12 +41,4 @@ cap: "Our Moments"
   </ul>
   {%- endfor %}
   {%- endif %}
-
-  {%- for s in photos.sections %}
-  {%- if s.id == "slogan" and s.items.length %}
-  <h3>{{ s.title }}</h3>
-  {%- set gallery = s.items %}
-  <div class="whole">{% include "gallery.njk" %}</div>
-  {%- endif %}
-  {%- endfor %}
 </div>

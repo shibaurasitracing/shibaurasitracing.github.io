@@ -552,3 +552,6 @@ body{font-size:18px}
 .whole .gallery{align-items:start}
 .whole .photo{aspect-ratio:auto}
 .whole .photo.has-img img{position:static;height:auto}
+/* 写真館の「厳選shot!」ボタンは横長 */
+.evb.wide{grid-template-columns:minmax(0,560px)}
+.evb.wide img{aspect-ratio:16/9}
