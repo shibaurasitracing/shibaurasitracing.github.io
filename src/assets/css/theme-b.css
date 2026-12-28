@@ -557,3 +557,39 @@ body{font-size:18px}
 .evb.wide img{aspect-ratio:16/9}
 /* パソコンでは「SITシャブログ！」などのボタンの文字を折り返さない */
 @media (min-width:521px){.subnav ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.subnav a b{white-space:nowrap}}
+/* 日本一の枠（パソコン）：本文の文字サイズ指定に上書きされて全部同じ大きさになるのを防ぐ */
+@media (min-width:721px){
+.container.page .honor .honor-eyebrow{font-size:14px}
+.container.page .honor .honor-main{font-size:clamp(30px,4.2vw,54px)}
+.container.page .honor .honor-sub{font-size:clamp(19px,1.9vw,26px)}
+.container.page .honor .honor-note{font-size:15.5px}
+}
+/* ===== 日程：月ごとの年表 ===== */
+.sch{list-style:none;margin:18px 0 20px;padding:0}
+.container.page .sch li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 16px;margin:0}
+.sch-month{position:relative;text-align:center;padding-top:12px}
+.sch-month::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);opacity:.25}
+.sch li:first-child .sch-month::before{top:12px}
+.sch-month span{position:relative;display:inline-block;width:100%;padding:8px 0;background:var(--accent);color:#fff;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
+.sch-month b{font-family:var(--latin);font-size:26px;margin-right:2px}
+.sch-card{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) auto;align-items:center;gap:6px 20px;margin-bottom:10px;padding:16px 20px;background:#fff;border-left:6px solid #b9b9b9;box-shadow:0 8px 26px rgba(0,0,0,.08);font-size:16px;line-height:1.7}
+.sch-race .sch-card{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(255,201,26,.16),#fff 45%)}
+.sch-camp .sch-card{border-left-color:var(--accent)}
+.sch-run .sch-card{border-left-color:var(--ink)}
+.sch-date{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.sch-tag{flex:none;padding:0 9px;font-size:12px;font-weight:700;letter-spacing:.1em;border:1px solid currentColor;color:#777}
+.sch-race .sch-tag{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.sch-camp .sch-tag{background:var(--accent);border-color:var(--accent);color:#fff}
+.sch-run .sch-tag{background:var(--ink);border-color:var(--ink);color:#fff}
+.sch-name{font-weight:800;font-size:19px;letter-spacing:.04em}
+.sch-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 14px;color:var(--ink-2)}
+.sch-watch{padding:1px 12px;border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap}
+@media (max-width:860px){
+.container.page .sch li{grid-template-columns:54px minmax(0,1fr);gap:0 10px}
+.sch-month b{display:block;margin:0;font-size:22px;line-height:1.2}
+.sch-card{display:block;padding:12px 14px;font-size:14.5px}
+.sch-name{margin:4px 0 2px;font-size:16.5px}
+.sch-side{justify-content:flex-start}
+.sch-side:empty{display:none}
+}
+.sch-place{word-break:keep-all;overflow-wrap:anywhere}

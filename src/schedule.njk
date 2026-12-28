@@ -8,17 +8,26 @@ cap: "Schedule"
 <div class="container page">
   {% include "page-title.njk" %}
   <p class="lead">{{ schedule.lead }}</p>
-  <p class="year-heading" style="display:block">{{ schedule.year }}</p>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>時期</th><th>行事・大会</th><th>場所</th><th></th></tr></thead>
-      <tbody>
-        {%- for s in schedule.items %}
-        <tr><td class="y">{{ s.date }}</td><td>{{ s.event }}{% if showTodo and s.todo %}<span class="todo">{{ s.todo }}</span>{% endif %}</td><td>{{ s.place }}</td><td>{% if s.watch %}観戦OK{% endif %}</td></tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-  </div>
+  <h3>{{ schedule.year }}</h3>
+  {#- 月ごとの年表。種類は行事名の言葉で色分けする（スマホでも横スクロールしない） #}
+  <ol class="sch">
+    {%- for s in schedule.items %}
+    {%- set m = s.date.split("月")[0] %}
+    {%- set first = loop.first or schedule.items[loop.index0 - 1].date.split("月")[0] != m %}
+    {%- if "選手権" in s.event %}{% set kind = "race" %}{% set label = "大会" %}
+    {%- elif "合宿" in s.event %}{% set kind = "camp" %}{% set label = "合宿" %}
+    {%- elif "走行会" in s.event or "練習" in s.event %}{% set kind = "run" %}{% set label = "走行" %}
+    {%- else %}{% set kind = "event" %}{% set label = "行事" %}{% endif %}
+    <li class="sch-{{ kind }}{% if first %} sch-new{% endif %}">
+      <div class="sch-month">{% if first %}<span><b>{{ m }}</b>月</span>{% endif %}</div>
+      <div class="sch-card">
+        <div class="sch-date"><span class="sch-tag">{{ label }}</span>{{ s.date }}</div>
+        <div class="sch-name">{{ s.event }}{% if showTodo and s.todo %}<span class="todo">{{ s.todo }}</span>{% endif %}</div>
+        <div class="sch-side">{% if s.place %}<span class="sch-place">{{ s.place }}</span>{% endif %}{% if s.watch %}<span class="sch-watch">観戦OK</span>{% endif %}</div>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
   <p class="note">{{ schedule.note }}</p>
 
   {% set fig_src = "/assets/uploads/photos/about-course.webp" %}{% set fig_alt = "ジムカーナ会場のコースと見守る人たち" %}{% include "figure.njk" %}
