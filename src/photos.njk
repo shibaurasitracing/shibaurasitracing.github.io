@@ -6,17 +6,26 @@ cap: "Our Moments"
 ---
 <div class="container page">
   {% include "page-title.njk" %}
-  <p class="lead">旧ホームページに載っていた写真などを、ここに集めています。合宿・イベントのアルバムは外部のGoogleフォトにあります。</p>
+  <p class="lead">ホームの写真、行事ごとの写真、スローガンや告知の画像を集めています。写真はこれからも足していきます。</p>
+
+  {%- for s in photos.sections %}
+  {%- if s.id == "home" and s.items.length %}
+  <h3>{{ s.title }}</h3>
+  {%- set gallery = s.items %}
+  {% include "gallery.njk" %}
+  {%- endif %}
+  {%- endfor %}
 
   {%- if omoide.fys.length %}
-  <h3>行事ごとの写真（2004〜2010年度）</h3>
-  <p class="note" style="margin-top:0">行事を押すと、当時の写真が見られます。</p>
+  <h3>行事ごとの写真</h3>
+  <p class="note" style="margin-top:0">行事を押すと、写真が見られます。</p>
   {%- for g in omoide.fys %}
   <h4 class="evb-fy">{{ g.label }}</h4>
   <ul class="evb">
     {%- for e in g.events %}
+    {%- set p = e.photos[0] %}
     <li><a href="{{ ('/photos/' + e.id + '/') | url }}">
-      <img eleventy:ignore src="{{ ('/assets/omoide/' + e.photos[0][0]) | url }}" alt="" loading="lazy" decoding="async">
+      {% if p.plain %}<img eleventy:ignore src="{{ p.src | url }}" alt="" loading="lazy" decoding="async">{% else %}<img src="{{ p.src }}" alt="">{% endif %}
       <b>{{ e.name }}</b><small>写真 {{ e.photos.length }}枚</small>
     </a></li>
     {%- endfor %}
@@ -25,22 +34,10 @@ cap: "Our Moments"
   {%- endif %}
 
   {%- for s in photos.sections %}
-  {%- if s.items.length %}
+  {%- if s.id == "slogan" and s.items.length %}
   <h3>{{ s.title }}</h3>
   {%- set gallery = s.items %}
-  {% include "gallery.njk" %}
+  <div class="whole">{% include "gallery.njk" %}</div>
   {%- endif %}
   {%- endfor %}
-
-  {%- set albums = links.groups | where("title", "活動の記録（旧ホームページ・外部サイト）") %}
-  {%- if albums.length %}
-  <h3>アルバム（Googleフォト）</h3>
-  <ul class="links-list">
-    {%- for l in albums[0].items %}
-    {%- if 'Googleフォト' in l.name %}
-    <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
-    {%- endif %}
-    {%- endfor %}
-  </ul>
-  {%- endif %}
 </div>

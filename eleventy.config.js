@@ -102,6 +102,7 @@ export default function (eleventyConfig) {
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/x": "assets/x" });
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/blog": "assets/blog" });
     if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/omoide": "assets/omoide" });
+    if (withAdmin) eleventyConfig.addPassthroughCopy({ "src/assets/uploads/events": "assets/events" });
     eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
   }
   // 管理画面の index.html はテンプレートとして処理させない（各案のフォルダに /planA/admin/ ができるのを防ぐ）

@@ -1,8 +1,8 @@
 # 写真の一覧。管理画面「写真」から追加・並べ替えできます。
-# 旧ホームページ(Wix)の写真をすべて移したもの。ナンバープレートが読めるものは簡易ぼかし済み。
+# 文字が入ったスローガン・告知の画像は slogan にまとめる。ナンバープレートが読めるものは簡易ぼかし済み。
 sections:
   - id: home
-    title: ホームのスライドショー（旧ホームページより）
+    title: ホームのスライドショー
     items:
       - file: /assets/uploads/photos/home-hero.webp
         alt: SCUDERIA S.I.T. のロゴが入ったDC2のドアとヘルメットのドライバー
@@ -14,8 +14,6 @@ sections:
         alt: サーキットを走るDC2
       - file: /assets/uploads/photos/home-tent.webp
         alt: 大会会場のテントの前の部員の集合写真
-      - file: /assets/uploads/photos/home-thanks.webp
-        alt: 全日本学生ジムカーナ選手権 個人1位・4位・6位、団体1位の報告画像
       - file: /assets/uploads/photos/home-dc2-team.webp
         alt: DC2と部員の集合写真
       - file: /assets/uploads/photos/home-133.webp
@@ -93,34 +91,8 @@ sections:
         alt: ダートトライアルの車（古い写真）
       - file: /assets/uploads/photos/dirt-3.webp
         alt: ダートトライアルの練習風景（古い写真）
-  - id: album
-    title: 合宿・イベントの写真
-    items:
-      - file: /assets/uploads/photos/album-camp.webp
-        alt: 旅館の前での部員の集合写真
-      - file: /assets/uploads/photos/album-edc.webp
-        alt: 全日本エコドライブチャンピオンシップ2017の会場
-      - file: /assets/uploads/photos/album-garage.webp
-        alt: ガレージの前に並ぶ練習車とジャッキ
-      - file: /assets/uploads/photos/album-carrier.webp
-        alt: 車両運搬用のキャリアカー
-      - file: /assets/uploads/photos/album-kart.webp
-        alt: カートに乗る人たち
-      - file: /assets/uploads/photos/album-na.webp
-        alt: 走行する緑のロードスター
-      - file: /assets/uploads/photos/album-banner.webp
-        alt: 旧ホームページのヘッダー画像「体育会自動車部」
-  - id: diary
-    title: シャブログ（活動日誌）の写真
-    items:
-      - file: /assets/uploads/photos/diary-1.webp
-        alt: 車の塗装作業をする部員
-      - file: /assets/uploads/photos/diary-2.webp
-        alt: ボンネットを開けて整備する銀色のインプレッサ
-      - file: /assets/uploads/photos/diary-3.webp
-        alt: DC2の前に並ぶ3人のドライバー
   - id: more
-    title: そのほか（リンク・お問い合わせページの写真、免許の運搬車）
+    title: リンク・お問い合わせ・免許ページの写真
     items:
       - file: /assets/uploads/photos/license-1.webp
         alt: 積載する車両を載せた平ボディのトラック
@@ -130,128 +102,20 @@ sections:
         alt: コースを走るEKシビック
       - file: /assets/uploads/photos/contact-1.webp
         alt: エンジンを吊って作業する部員
-      - file: /assets/uploads/photos/contact-2.webp
-        alt: EKシビックと部員の集合写真
-      - file: /assets/uploads/photos/contact-3.webp
-        alt: 夕焼けの会場に並ぶ競技車両
   - id: members
     title: 部員募集・OB
     items:
-      - file: /assets/uploads/photos/members-hero.webp
-        alt: 「新入部員募集中！ 速くなろう。」の部員募集画像
       - file: /assets/uploads/photos/ob-group.webp
         alt: OB・現役の集合写真
-  - id: oldevents
-    title: 旧ホームページの行事の写真（2011〜2017年）
+  - id: slogan
+    title: スローガン・告知の画像
     items:
-      - file: /assets/uploads/photos/old-event-01.webp
-        alt: 2017年度新歓カート
-        caption: 2017年度新歓カート（2017年4月30日）
-      - file: /assets/uploads/photos/old-event-03.webp
-        alt: 2017年新人ジムカーナ選手権大会
-        caption: 2017年新人ジムカーナ選手権大会（2017年2月24日）
-      - file: /assets/uploads/photos/old-event-04.webp
-        alt: 2015年度春本合宿
-        caption: 2015年度春本合宿（2016年3月1日）
-      - file: /assets/uploads/photos/old-event-05.webp
-        alt: 2015年度夏本合宿
-        caption: 2015年度夏本合宿（2015年8月20日）
-      - file: /assets/uploads/photos/old-event-07.webp
-        alt: 2015年度全関練習会2
-        caption: 2015年度全関練習会2（2015年4月30日）
-      - file: /assets/uploads/photos/old-event-08.webp
-        alt: 2015年度全関練習会１
-        caption: 2015年度全関練習会１（2015年4月25日）
-      - file: /assets/uploads/photos/old-event-11.webp
-        alt: 2014年度春本合宿
-        caption: 2014年度春本合宿（2015年3月3日～7日）
-      - file: /assets/uploads/photos/old-event-12.webp
-        alt: 2014年度夏本合宿
-        caption: 2014年度夏本合宿（2014年9月6日～13日）
-      - file: /assets/uploads/photos/old-event-13.webp
-        alt: 2014年度全日本学生ジムカーナ選手権大会
-        caption: 2014年度全日本学生ジムカーナ選手権大会（2014年8月24日～26日）
-      - file: /assets/uploads/photos/old-event-14.webp
-        alt: 2014年度全関東学生ジムカーナ大会
-        caption: 2014年度全関東学生ジムカーナ大会（2014年5月10日）
-      - file: /assets/uploads/photos/old-event-15.webp
-        alt: 2014年度新歓カート
-        caption: 2014年度新歓カート（2014年5月5日）
-      - file: /assets/uploads/photos/old-event-16.webp
-        alt: 2014年度全関練習2
-        caption: 2014年度全関練習2（2014年4月26日）
-      - file: /assets/uploads/photos/old-event-17.webp
-        alt: 2014年度全関練習1
-        caption: 2014年度全関練習1（2014年4月12日）
-      - file: /assets/uploads/photos/old-event-18.webp
-        alt: 2014年度新入生勧誘会
-        caption: 2014年度新入生勧誘会（2014年3月31日・4月2日）
-      - file: /assets/uploads/photos/old-event-20.webp
-        alt: 2013年度春本合宿
-        caption: 2013年度春本合宿（2014年3月3日～7日）
-      - file: /assets/uploads/photos/old-event-22.webp
-        alt: 2013年度夏合宿
-        caption: 2013年度夏合宿（2013年8月29日～9月5日）
-      - file: /assets/uploads/photos/old-event-23.webp
-        alt: 2013年度全日学生ジムカーナ選手権大会
-        caption: 2013年度全日学生ジムカーナ選手権大会（2013年8月23～25日）
-      - file: /assets/uploads/photos/old-event-24.webp
-        alt: 2013年度全日練習１
-        caption: 2013年度全日練習１（2013年7月7日）
-      - file: /assets/uploads/photos/old-event-25.webp
-        alt: 2013年度全関東学生ジムカーナ選手権大会
-        caption: 2013年度全関東学生ジムカーナ選手権大会（2013年5月11日）
-      - file: /assets/uploads/photos/old-event-26.webp
-        alt: 2013年新入生歓迎カート
-        caption: 2013年新入生歓迎カート（2013年5月6日）
-      - file: /assets/uploads/photos/old-event-27.webp
-        alt: 2013年全関練習2
-        caption: 2013年全関練習2（2013年4月27日）
-      - file: /assets/uploads/photos/old-event-29.webp
-        alt: 2013年全関練習１
-        caption: 2013年全関練習１（2013年4月13日）
-      - file: /assets/uploads/photos/old-event-30.webp
-        alt: 2013年新入生勧誘会
-        caption: 2013年新入生勧誘会（2012年4月1日、4月3日）
-      - file: /assets/uploads/photos/old-event-32.webp
-        alt: 2012年度春合宿
-        caption: 2012年度春合宿（2013年3月4～8日）
-      - file: /assets/uploads/photos/old-event-33.webp
-        alt: 2012年度南千葉サーキット走行会
-        caption: 2012年度南千葉サーキット走行会（2012年12月27日）
-      - file: /assets/uploads/photos/old-event-35.webp
-        alt: 2012年度軽自動車六時間耐久大会
-        caption: 2012年度軽自動車六時間耐久大会（2012年10月8日）
-      - file: /assets/uploads/photos/old-event-36.webp
-        alt: 2012年度夏合宿
-        caption: 2012年度夏合宿（2012年9月3日～9月10日）
-      - file: /assets/uploads/photos/old-event-37.webp
-        alt: 2012年度全日本ジムカーナ選手権大会
-        caption: 2012年度全日本ジムカーナ選手権大会（2012年8月24～8月27日）
-      - file: /assets/uploads/photos/old-event-38.webp
-        alt: 2012年度全関ジムカーナ大会
-        caption: 2012年度全関ジムカーナ大会（2012年5月20日）
-      - file: /assets/uploads/photos/old-event-39.webp
-        alt: 2012年度新入生歓迎会
-        caption: 2012年度新入生歓迎会（2012年4月20～4月21日）
-      - file: /assets/uploads/photos/old-event-40.webp
-        alt: 2011年度春合宿
-        caption: 2011年度春合宿（2012年3月5日～3月9日）
-      - file: /assets/uploads/photos/old-event-41.webp
-        alt: 2011年度桶川走行会
-        caption: 2011年度桶川走行会（2011年12月3日）
-      - file: /assets/uploads/photos/old-event-42.webp
-        alt: 2011年度ジムカーナ夏合宿
-        caption: 2011年度ジムカーナ夏合宿（2011年8月29日～9月5日）
-      - file: /assets/uploads/photos/old-event-43.webp
-        alt: 2011年度全関ジムカーナ大会
-        caption: 2011年度全関ジムカーナ大会（2011年5月29日）
-      - file: /assets/uploads/photos/old-event-45.webp
-        alt: 2011年度新入生歓迎コンパ＆カート大会
-        caption: 2011年度新入生歓迎コンパ＆カート大会（2011年4月28日，29日）
-      - file: /assets/uploads/photos/old-event-46.webp
-        alt: 2010年度ジムカーナ春合宿
-        caption: 2010年度ジムカーナ春合宿（2011年3月1日～3月5日）
+      - file: /assets/uploads/photos/members-hero.webp
+        alt: 「新入部員募集中！ 速くなろう。」の部員募集画像
+      - file: /assets/uploads/photos/album-banner.webp
+        alt: 「体育会自動車部」の文字が入った画像
+      - file: /assets/uploads/photos/home-thanks.webp
+        alt: 全日本学生ジムカーナ選手権 個人1位・4位・6位、団体1位の報告画像
 carsByYear:
   - year: '2019'
     items:

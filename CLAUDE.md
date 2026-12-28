@@ -48,6 +48,9 @@
 ## おもひで写真館（2026-12-26）
 - 写真ページ /photos/ の名前は「おもひで写真館」。旧写真館（2004〜2010年度）は `python scripts/import-omoide.py` で作る（`src/omoide-data/omoide.json`、`src/assets/uploads/omoide/`）
 - 載せない写真は `_inbox/old-site/omoide-skip.json`、ナンバーのぼかしは `omoide-blur.json`。行事ごとのページは /photos/<フォルダ名>/
+- 2026-12-28 に構成変更：写真館は「ホームのスライドショー」「行事ごとの写真」「スローガン・告知の画像」の3つだけ。他ページに出ている写真は写真館に重ねて貼らない。「旧ホームページ」の表記は付けない
+- 2011年以降の行事は `src/_data/photoEvents.yml`（管理画面「行事ごとの写真」）。写真をまとめて足すときは `src/assets/uploads/events/<folder>/` に入れて `folder:` を書く（顔の大写し・飲み会は載せない、ナンバーはぼかす）。文字入りの画像は `photos.yml` の `slogan` にまとめる
+- Googleフォトのリンクは廃止し、写真を取り込んだ（`scripts/import-gphoto.py`、元は `_inbox/gphoto/`、確認結果 `review.json`）
 
 ## 合宿の特集（2026-12-26）
 - SITシャブログ！の「特集」は合宿（`src/events-data/camps.yml`、ページは /report/camp/<id>/）。大会ごとの報告は大会実績ページだけに置く。合宿があったら camps.yml の上に1行足す

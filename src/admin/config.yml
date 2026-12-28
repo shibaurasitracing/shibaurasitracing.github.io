@@ -230,6 +230,28 @@ collections:
                   - { name: file, label: 写真（ナンバープレートは隠す）, widget: image }
                   - { name: alt, label: 写真の説明, widget: string }
 
+      - name: photoEvents
+        label: 行事ごとの写真（おもひで写真館）
+        file: src/_data/photoEvents.yml
+        fields:
+          - name: events
+            label: 行事
+            widget: list
+            summary: "{{fields.fy}}年度 {{fields.name}}"
+            fields:
+              - { name: id, label: ページの名前（半角英数。ほかと重ならないもの）, widget: string }
+              - { name: fy, label: 年度, widget: number, value_type: int, required: false }
+              - { name: name, label: 行事の名前, widget: string }
+              - { name: date, label: 日付（例 2027年5月20日）, widget: string, required: false }
+              - { name: folder, label: まとめて取り込んだ写真のフォルダ（ふつうは空）, widget: string, required: false }
+              - name: photos
+                label: 写真（ナンバープレートは隠す）
+                widget: list
+                required: false
+                fields:
+                  - { name: file, label: 写真, widget: image }
+                  - { name: alt, label: 写真の説明, widget: string }
+
       - name: news
         label: 旧ホームページの更新履歴
         file: src/_data/news.yml

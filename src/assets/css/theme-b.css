@@ -547,3 +547,8 @@ body{font-size:18px}
 .ev-list .go{grid-column:4;grid-row:1 / span 3}
 @media (max-width:700px){.ev-list a{grid-template-columns:112px 1fr auto;gap:4px 12px;padding:10px}.ev-list .th{grid-row:1 / span 4;align-self:start}.ev-list .d,.ev-list b,.ev-list .r{grid-column:2 / -1}.ev-list b{font-size:15px}.ev-list .r{font-size:13px}.ev-list .n{grid-column:2;grid-row:auto}.ev-list .go{grid-column:3;grid-row:auto;justify-self:end}}
 .ev-list .r{word-break:auto-phrase}
+.evb img{height:auto}
+/* 文字入りの画像は切らずに全体を出す */
+.whole .gallery{align-items:start}
+.whole .photo{aspect-ratio:auto}
+.whole .photo.has-img img{position:static;height:auto}

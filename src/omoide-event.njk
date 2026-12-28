@@ -5,17 +5,17 @@ pagination:
   size: 1
   alias: e
 eleventyComputed:
-  title: "{{ e.fy }}年度 {{ e.name }}"
+  title: "{% if e.fy %}{{ e.fy }}年度 {% endif %}{{ e.name }}"
 permalink: "/photos/{{ e.id }}/"
 en: Photos
 cap: "Our Moments"
 ---
 <div class="container page">
   {% set noEdit = true %}{% include "page-title.njk" %}
-  <p class="ev-date">{{ e.date }}　写真 {{ e.photos.length }}枚</p>
+  <p class="ev-date">{% if e.date %}{{ e.date }}　{% endif %}写真 {{ e.photos.length }}枚</p>
   <ul class="gallery">
-    {%- for i in e.photos %}
-    <li><div class="photo has-img"><img eleventy:ignore src="{{ ('/assets/omoide/' + i[0]) | url }}" width="{{ i[1] }}" height="{{ i[2] }}" alt="{{ e.name }}の写真 {{ loop.index }}" loading="lazy" decoding="async"></div></li>
+    {%- for p in e.photos %}
+    <li><div class="photo has-img">{% if p.plain %}<img eleventy:ignore src="{{ p.src | url }}" alt="{{ e.name }}の写真 {{ loop.index }}" loading="lazy" decoding="async">{% else %}<img src="{{ p.src }}" alt="{{ p.alt or e.name }}">{% endif %}</div></li>
     {%- endfor %}
   </ul>
   <p class="note"><a href="{{ '/photos/' | url }}">‹ おもひで写真館にもどる</a></p>
