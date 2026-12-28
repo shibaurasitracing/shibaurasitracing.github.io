@@ -36,17 +36,17 @@ cap: "Our Club"
   <div class="emblem"><img src="{{ about.emblem.file }}" alt="{{ about.emblem.alt }}"><p class="note" style="margin:12px 0 0">{{ about.emblem.text }}</p></div>
   {%- endif %}
 
-  {%- if about.gallery and about.gallery.length %}
-  <h3>ガレージと走行会の写真</h3>
-  {%- set gallery = about.gallery %}
-  {% include "gallery.njk" %}
-  {%- endif %}
-
-  <h3>あわせて読む</h3>
-  <ul class="plain">
-    <li><a href="{{ '/competitions/' | url }}">競技紹介</a></li>
-    <li><a href="{{ '/license/' | url }}">免許について</a></li>
-    <li><a href="{{ '/faq/' | url }}">よくあるご質問</a></li>
-    <li><a href="{{ '/links/' | url }}">リンク（関係団体・旧ホームページ）</a></li>
-  </ul>
+  <h3>もっと見る</h3>
+  <nav class="gocards" aria-label="シャブログと写真館">
+    <a class="gocard" href="{{ '/report/' | url }}">
+      <img src="/assets/uploads/photos/about-garage-2.webp" alt="" loading="lazy">
+      <span class="gocard-txt"><span class="gocard-en">Report</span><b>SITシャブログ！</b><small>部の日々と大会の報告</small></span>
+      <span class="gocard-go" aria-hidden="true">→</span>
+    </a>
+    <a class="gocard" href="{{ '/photos/' | url }}">
+      <img src="/assets/uploads/photos/home-tent.webp" alt="" loading="lazy">
+      <span class="gocard-txt"><span class="gocard-en">Photos</span><b>おもひで写真館</b><small>これまでの行事と走りの写真</small></span>
+      <span class="gocard-go" aria-hidden="true">→</span>
+    </a>
+  </nav>
 </div>

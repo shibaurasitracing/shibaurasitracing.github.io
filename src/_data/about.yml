@@ -105,25 +105,6 @@ competitions:
         alt: ダートトライアルの車（古い写真）
       - file: /assets/uploads/photos/dirt-3.webp
         alt: ダートトライアルの練習風景（古い写真）
-gallery:
-  - file: /assets/uploads/photos/about-course.webp
-    alt: ジムカーナ会場のコースと見守る人たち
-  - file: /assets/uploads/photos/about-kart.webp
-    alt: 新歓カート大会のようす
-  - file: /assets/uploads/photos/about-kart-2.webp
-    alt: カートレースのようす
-  - file: /assets/uploads/photos/about-garage-1.webp
-    alt: シルバーのロードスターを囲んで整備する部員
-  - file: /assets/uploads/photos/about-driver.webp
-    alt: 競技用スーツを着たドライバー
-  - file: /assets/uploads/photos/about-circle.webp
-    alt: 走行会でパイロンの輪に並ぶ車たち
-  - file: /assets/uploads/photos/about-run.webp
-    alt: 走行会で並んで走る2台
-  - file: /assets/uploads/photos/about-garage-2.webp
-    alt: 車の下にもぐって整備する部員
-  - file: /assets/uploads/photos/about-garage-3.webp
-    alt: 整備中の車が並ぶガレージ
 emblem:
   file: /assets/uploads/photos/emblem.webp
   alt: SCUDERIA S.I.T. のエンブレム

@@ -156,13 +156,6 @@ collections:
               - { name: file, label: 画像, widget: image }
               - { name: alt, label: 画像の説明, widget: string }
               - { name: text, label: 説明文, widget: string, required: false }
-          - name: gallery
-            label: ガレージと走行会の写真
-            widget: list
-            required: false
-            fields:
-              - { name: file, label: 写真, widget: image }
-              - { name: alt, label: 写真の説明, widget: string }
 
       - name: faq
         label: よくある質問・免許について（新入生の方へ・入部希望ページ）

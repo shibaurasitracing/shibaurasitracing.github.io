@@ -284,6 +284,8 @@ events:
     alt: ガレージの前に並ぶ練習車とジャッキ
   - file: /assets/uploads/photos/album-carrier.webp
     alt: 車両運搬用のキャリアカー
+  - file: /assets/uploads/photos/about-garage-2.webp
+    alt: 車の下にもぐって整備する部員
 - id: run
   name: 走行・大会のようす
   photos:
@@ -293,6 +295,10 @@ events:
     alt: カートに乗る人たち
   - file: /assets/uploads/photos/contact-3.webp
     alt: 夕焼けの会場に並ぶ競技車両
+  - file: /assets/uploads/photos/about-run.webp
+    alt: 走行会で並んで走る2台
+  - file: /assets/uploads/photos/about-kart-2.webp
+    alt: カートレースのようす
 - id: people
   name: 部員の写真
   photos:
@@ -300,3 +306,5 @@ events:
     alt: DC2の前に並ぶ3人のドライバー
   - file: /assets/uploads/photos/contact-2.webp
     alt: EKシビックと部員の集合写真
+  - file: /assets/uploads/photos/about-driver.webp
+    alt: 競技用スーツを着たドライバー
