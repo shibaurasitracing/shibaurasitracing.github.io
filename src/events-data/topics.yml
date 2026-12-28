@@ -1,4 +1,6 @@
 # SITシャブログ！の「特集を見る」に、年度ごとに出す話題。words のどれかが題か本文にある投稿が集まります（合宿の特集に入っている投稿は除く）。
+# min = 出すのに必要な記事数（書かなければ5）。calendar: true = 1〜12月で区切る。matome = この種類の「まとめ」記事へのリンクも出す
+- {id: shinkan, name: 新歓フェス, words: [新歓フェス], min: 1, calendar: true, matome: 新歓}
 - {id: taikai, name: 大会, words: [大会]}
 - {id: gymkhana, name: ジムカーナ, words: [ジムカーナ]}
 - {id: seibi, name: 整備, words: [整備]}

@@ -12,7 +12,7 @@ cap: "Report"
   <p class="note" style="margin-top:0">Xの投稿と旧ブログの記事を、年度ごとにそのまま並べています。</p>
   {%- set cur = "" %}{% include "fy-tabs.njk" %}
   <h3>特集を見る</h3>
-  <p class="note" style="margin-top:0">合宿や、大会・ジムカーナ・整備の記事を、年度ごとに写真で見られます。大会ごとの成績は<a href="{{ '/results/' | url }}">大会実績</a>にあります。</p>
+  <p class="note" style="margin-top:0">合宿や、新歓フェス・大会・ジムカーナ・整備の記事を、年度ごとに写真で見られます。大会ごとの成績は<a href="{{ '/results/' | url }}">大会実績</a>にあります。</p>
   {%- for g in events.campFys %}
   <h4 class="evb-fy">{{ g.label }}</h4>
   <ul class="evb">
@@ -24,13 +24,5 @@ cap: "Report"
     {%- endfor %}
   </ul>
   {%- endfor %}
-  <h3>そのほかの報告</h3>
-  <ul class="plain posts">
-    {%- for p in collections.posts | reverse %}
-    {%- if p.data.category != "大会" and (showTodo or not p.data.draft) %}
-    <li><a href="{{ p.url | url }}"><span class="y">{{ p.date | postDate }}</span> <b>{{ p.data.title }}</b></a>{% if p.data.draft %}<span class="todo">下書き</span>{% endif %}</li>
-    {%- endif %}
-    {%- endfor %}
-  </ul>
   <p class="note">X（<a href="{{ site.sns.x }}" target="_blank" rel="noopener">@SIT_R</a>）・Instagram（<a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">@sit_racing</a>）でも日々の活動を発信しています。</p>
 </div>
