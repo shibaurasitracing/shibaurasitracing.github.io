@@ -555,3 +555,5 @@ body{font-size:18px}
 /* 写真館の「厳選shot!」ボタンは横長 */
 .evb.wide{grid-template-columns:minmax(0,560px)}
 .evb.wide img{aspect-ratio:16/9}
+/* パソコンでは「SITシャブログ！」などのボタンの文字を折り返さない */
+@media (min-width:521px){.subnav ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.subnav a b{white-space:nowrap}}

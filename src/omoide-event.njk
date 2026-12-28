@@ -13,10 +13,13 @@ cap: "Our Moments"
 <div class="container page">
   {% set noEdit = true %}{% include "page-title.njk" %}
   <p class="ev-date">{% if e.date %}{{ e.date }}　{% endif %}写真 {{ e.photos.length }}枚</p>
+  {#- 厳選shot! は頭が切れないように、切り抜かず全体を出す #}
+  <div{% if e.id == "best" %} class="whole"{% endif %}>
   <ul class="gallery">
     {%- for p in e.photos %}
     <li><div class="photo has-img">{% if p.plain %}<img eleventy:ignore src="{{ p.src | url }}" alt="{{ e.name }}の写真 {{ loop.index }}" loading="lazy" decoding="async">{% else %}<img src="{{ p.src }}" alt="{{ p.alt or e.name }}">{% endif %}</div></li>
     {%- endfor %}
   </ul>
+  </div>
   <p class="note"><a href="{{ '/photos/' | url }}">‹ おもひで写真館にもどる</a></p>
 </div>
