@@ -1,24 +1,12 @@
 ---
-layout: base.njk
-title: 入部希望
-en: Join
-cap: "Join Us"
+permalink: /join/index.html
+eleventyExcludeFromCollections: true
 ---
-<div class="container page">
-  {% include "page-title.njk" %}
-  <div class="lead">
-    <p>{{ join.lead }}</p>
-    {%- if join.visit %}<p>{{ join.visit }}</p>{% endif %}
-  </div>
-  <div class="form">
-    {%- if site.forms.join_url %}
-    <div class="actions"><a class="btn fill" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">入部希望フォームを開く <span class="chev">›</span></a></div>
-    {%- else %}
-    <p>入部希望フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if showTodo %}<span class="todo">site.yml の forms.join_url にGoogleフォームのURLを設定</span>{% endif %}</p>
-    {%- endif %}
-    <p class="privacy">{{ join.privacy }}</p>
-  </div>
-
-  <h3>入部を考えている方へ</h3>
-  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/"] %}{% include "gocards.njk" %}
-</div>
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ '/fresh/#join' | url }}">
+<title>入部希望 | {{ site.name_ja }}</title>
+<p><a href="{{ '/fresh/#join' | url }}">入部希望の案内は「新入生の方へ」に移りました</a></p>
+</html>

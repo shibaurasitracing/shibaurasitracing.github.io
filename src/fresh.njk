@@ -8,14 +8,15 @@ cap: "For Freshmen"
 <div class="container page">
   {% include "page-title.njk" %}
   <p class="lead">{{ fresh.lead }}</p>
-  {% set fig_src = "/assets/uploads/photos/about-garage-1.webp" %}{% set fig_alt = "シルバーのロードスターを囲んで整備する部員" %}{% include "figure.njk" %}
-  <ul class="plans" style="list-style:none;padding:0;margin:28px 0 0">
+  {% set go = ["/fresh/#visit", "/fresh/#join"] %}{% set goLabel = "このページの中の案内" %}{% include "gocards.njk" %}
+  <ul class="plans four" style="list-style:none;padding:0;margin:28px 0 0">
     {%- for p in fresh.points %}
     <li class="plan"><h4>{{ p.title }}</h4><p style="margin:8px 0 0">{{ p.text }}</p></li>
     {%- endfor %}
   </ul>
 
-  <h3>まずは見学に来てください</h3>
+  {% set fig_src = "/assets/uploads/photos/about-garage-1.webp" %}{% set fig_alt = "シルバーのロードスターを囲んで整備する部員" %}{% include "figure.njk" %}
+  <h3 id="visit">まずは見学に来てください</h3>
   <div class="lead"><p>{{ fresh.contact.text }}</p></div>
   <dl class="facts">
     {%- for f in about.facts %}{% if f.label == "活動日" or f.label == "活動場所" %}
@@ -25,7 +26,7 @@ cap: "For Freshmen"
     <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a>　DMでも受け付けています</dd></div>
     {%- if fresh.contact.line %}<div><dt>LINE</dt><dd>{{ fresh.contact.line.text }}{% if showTodo and fresh.contact.line.todo %}<span class="todo">{{ fresh.contact.line.todo }}</span>{% endif %}</dd></div>{% endif %}
   </dl>
-  <div class="actions" style="margin-top:22px"><a class="btn fill" href="{{ '/join/' | url }}">入部希望フォームへ <span class="chev">›</span></a></div>
+  <div class="actions" style="margin-top:22px"><a class="btn fill" href="#join">入部希望の送り方へ <span class="chev">›</span></a></div>
 
   <h3>新歓イベント</h3>
   <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.events_note }}</p>
@@ -53,6 +54,17 @@ cap: "For Freshmen"
     {%- endfor %}
   </dl>
 
-  <h3>もっと見る</h3>
-  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/", "/members/"] %}{% include "gocards.njk" %}
+  <h3 id="join">入部希望</h3>
+  <div class="lead"><p>{{ join.lead }}</p></div>
+  <div class="form">
+    {%- if site.forms.join_url %}
+    <div class="actions"><a class="btn fill" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">入部希望フォームを開く <span class="chev">›</span></a></div>
+    {%- else %}
+    <p>入部希望フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if showTodo %}<span class="todo">site.yml の forms.join_url にGoogleフォームのURLを設定</span>{% endif %}</p>
+    {%- endif %}
+    <p class="privacy">{{ join.privacy }}</p>
+  </div>
+
+  <h3>入部を考えている方へ</h3>
+  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/", "/members/"] %}{% set goLabel = "" %}{% include "gocards.njk" %}
 </div>

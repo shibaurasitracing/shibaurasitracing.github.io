@@ -312,7 +312,7 @@ collections:
         fields:
           - { name: lead, label: 冒頭の文, widget: text }
           - name: points
-            label: 3つのポイント
+            label: ポイント
             widget: list
             fields:
               - { name: title, label: 見出し, widget: string }
@@ -416,11 +416,10 @@ collections:
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
 
       - name: join
-        label: 入部希望
+        label: 入部希望（新入生の方への中の欄）
         file: src/_data/join.yml
         fields:
           - { name: lead, label: 案内文, widget: text }
-          - { name: visit, label: 見学の案内文, widget: text, required: false }
           - { name: privacy, label: 個人情報の扱い, widget: text }
 
   - name: results

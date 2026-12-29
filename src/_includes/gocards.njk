@@ -1,10 +1,10 @@
 {#- 写真を使った大きなボタン。使い方: {% set go = ["/report/", "/photos/"] %}{% include "gocards.njk" %} #}
-<nav class="gocards n{{ go.length }}" aria-label="ほかのページ">
+<nav class="gocards n{{ go.length }}" aria-label="{{ goLabel or 'ほかのページ' }}">
   {%- for u in go %}{% set c = gocards[u] %}
   <a class="gocard" href="{{ u | url }}">
     <img src="{{ c.img }}" alt="" loading="lazy"{% if c.pos %} style="object-position:{{ c.pos }}"{% endif %}>
     <span class="gocard-txt"><span class="gocard-en">{{ c.en }}</span><b>{{ c.title }}</b><small>{{ c.sub }}</small></span>
-    <span class="gocard-go" aria-hidden="true">→</span>
+    <span class="gocard-go" aria-hidden="true">{{ c.arrow if (c.arrow and page.url == "/fresh/") else "→" }}</span>
   </a>
   {%- endfor %}
 </nav>

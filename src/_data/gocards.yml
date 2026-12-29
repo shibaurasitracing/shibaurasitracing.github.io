@@ -46,11 +46,19 @@
   title: 免許について
   sub: 準中型免許のおすすめ
   img: /assets/uploads/photos/license-2.webp
-"/join/":
+"/fresh/#visit":
+  en: Visit
+  title: 見学に来る
+  sub: ガレージはいつでも見学できます
+  img: /assets/uploads/photos/home-garage.webp
+  pos: 50% 60%
+  arrow: ↓
+"/fresh/#join":
   en: Join
   title: 入部希望
   sub: 入部を考えている方はこちら
   img: /assets/uploads/photos/home-dc2-team.webp
+  arrow: ↓
 "/contact/":
   en: Contact
   title: お問い合わせ
