@@ -111,7 +111,21 @@ collections:
         file: src/_data/about.yml
         fields:
           - { name: catch, label: キャッチコピー, widget: string }
-          - { name: text, label: 本文（空行で段落が分かれる）, widget: markdown }
+          - { name: text, label: 本文（空行で段落が分かれる。### で始まる行が段の見出し）, widget: markdown }
+          - name: photos
+            label: 段ごとの写真（上から順：冒頭、見出しごと）
+            widget: list
+            required: false
+            fields:
+              - { name: file, label: 写真, widget: image }
+              - { name: alt, label: 写真の説明, widget: string }
+          - name: schedule_photo
+            label: 一年の流れの写真
+            widget: object
+            required: false
+            fields:
+              - { name: file, label: 写真, widget: image }
+              - { name: alt, label: 写真の説明, widget: string }
           - name: facts
             label: チーム概要の表
             widget: list

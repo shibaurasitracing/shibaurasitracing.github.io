@@ -637,3 +637,39 @@ body{font-size:18px}
 .gocards.n3,.gocards.n4,.gocards.n5{grid-template-columns:1fr;gap:12px}
 .gocards.n3 .gocard,.gocards.n4 .gocard,.gocards.n5 .gocard,.gocards.n3 .gocard:last-child,.gocards.n5 .gocard:last-child{grid-column:auto;aspect-ratio:2/1}
 }
+/* ===== 部の概要：冒頭のエンブレムと、段ごとの写真 ===== */
+.emblem.top{max-width:none;margin:0 0 40px;text-align:center}
+.emblem.top img{width:clamp(140px,17vw,200px);margin:0 auto}
+.container.page .emblem.top .note{margin:12px auto 0}
+.asec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin:0 0 56px}
+.asec.solo{grid-template-columns:minmax(0,1fr)}
+.asec figure{margin:0}
+.asec figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.asec.flip figure{order:-1}
+.asec .catch,.asec h3{margin-top:0}
+.asec .lead>:last-child{margin-bottom:0}
+.asec.flow{margin-top:56px;margin-bottom:24px}
+.asec.flow .facts div{grid-template-columns:3.5em minmax(0,1fr)}
+@media (max-width:860px){
+.asec{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
+.asec.flip figure{order:0}
+}
+/* ===== 関連リンク：白いカードで落ち着いた見た目 ===== */
+.lk{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.container.page .lk li{margin:0}
+.lk a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:18px 48px 16px 20px;background:#fff;border:1px solid rgba(0,0,0,.16);color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.lk a::after{content:"↗";position:absolute;right:18px;top:16px;font-family:var(--latin);font-size:16px;color:#999;transition:color .2s}
+.lk a:hover{border-color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-2px)}
+.lk a:hover::after{color:var(--ink)}
+.lk b{font-size:17.5px;line-height:1.6;letter-spacing:.04em}
+.lk-text{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.lk-host{margin-top:auto;font-family:var(--latin);font-size:12px;letter-spacing:.06em;color:#888;overflow-wrap:anywhere}
+.facts.lk-news{background:#fff;border-color:rgba(0,0,0,.16)}
+.facts.lk-news div{border-color:rgba(0,0,0,.12)}
+.facts.lk-news dt{border-right-color:rgba(0,0,0,.12)}
+@media (max-width:720px){.lk{grid-template-columns:minmax(0,1fr)}}
+.container.page .lk .lk-text,.container.page .lk b{text-wrap:wrap;word-break:normal;line-break:strict;text-align:left}
+.container.page .lk-photo .gallery{grid-template-columns:minmax(0,1fr)}
+.container.page .lk-photo .photo{aspect-ratio:16/6}
+.container.page .lk-photo .photo img{object-position:50% 55%}
+@media (max-width:640px){.container.page .lk-photo .photo{aspect-ratio:4/3}}

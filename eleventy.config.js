@@ -71,6 +71,14 @@ export default function (eleventyConfig) {
   // 写真の区分（photos.yml の sections）から、id が合うものの写真リストを返す
   eleventyConfig.addFilter("sec", (secs, id) => ((secs || []).find((s) => s.id === id) || { items: [] }).items);
   eleventyConfig.addFilter("markdown", (s) => md.render(String(s || "")));
+  // 本文を見出し（### ）ごとに分ける。段ごとに写真を置くために使う
+  eleventyConfig.addFilter("h3split", (s) =>
+    String(s || "").split(/^###[ \t]+/m).map((part, i) => {
+      if (i === 0) return { title: "", body: part.trim() };
+      const nl = part.indexOf("\n");
+      return { title: (nl < 0 ? part : part.slice(0, nl)).trim(), body: nl < 0 ? "" : part.slice(nl + 1).trim() };
+    })
+  );
   // 改行だけを <br> にする（HTMLはエスケープ）。{{ x | br | safe }} で使う
   eleventyConfig.addFilter("br", (s) =>
     String(s || "").trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")

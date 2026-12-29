@@ -20,6 +20,19 @@ text: |
   芝浦工業大学には、自動車関係の部活が2つあります。学生フォーミュラは、フォーミュラ規格のレーシングカーを一から製作する団体です。私たち自動車部は、スイフトスポーツやロードスターなど市販の車（いわゆる箱車）を整備し、レース用の車に仕上げる団体です。
 
   フォーミュラが設計から組み上げるのに対して、私たちの勝負は、出来上がっている車を、いかに速く、そして壊れないように仕上げるかにあります。
+# 段ごとの写真（上から順：冒頭、本文の見出し（###）ごと）
+photos:
+  - file: /assets/uploads/photos/home-garage.webp
+    alt: ガレージでDC2を囲む部員の集合写真
+  - file: /assets/uploads/photos/about-circle.webp
+    alt: 走行会でパイロンの輪に並ぶ車たち
+  - file: /assets/uploads/photos/about-garage-1.webp
+    alt: シルバーのロードスターを囲んで整備する部員
+  - file: /assets/uploads/photos/about-garage-3.webp
+    alt: 整備中の車が並ぶガレージ
+schedule_photo:
+  file: /assets/uploads/photos/about-course.webp
+  alt: ジムカーナ会場のコースと見守る人たち
 facts:
   - label: チーム名
     value: SCUDERIA S.I.T.（SIT-R）

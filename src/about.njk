@@ -6,11 +6,28 @@ cap: "Our Club"
 ---
 <div class="container page">
   {% include "page-title.njk" %}
-  <p class="catch">{{ about.catch }}</p>
-  <div class="lead">
-    {{ about.text | markdown | safe }}
-  </div>
-  {% set fig_src = "/assets/uploads/photos/home-garage.webp" %}{% set fig_alt = "ガレージでDC2を囲む部員の集合写真" %}{% include "figure.njk" %}
+  {%- if about.emblem %}
+  <div class="emblem top"><img src="{{ about.emblem.file }}" alt="{{ about.emblem.alt }}"><p class="note">{{ about.emblem.text }}</p></div>
+  {%- endif %}
+
+  {#- 本文は見出し（###）ごとに段を分け、段ごとに写真を1枚。左右は交互 #}
+  {%- for part in about.text | h3split %}
+  {%- set ph = about.photos[loop.index0] %}
+  <section class="asec{% if loop.index0 % 2 %} flip{% endif %}{% if not ph %} solo{% endif %}">
+    <div class="asec-txt">
+      {%- if loop.first %}
+      <p class="catch">{{ about.catch }}</p>
+      {%- else %}
+      <h3>{{ part.title }}</h3>
+      {%- endif %}
+      <div class="lead">{{ part.body | markdown | safe }}</div>
+    </div>
+    {%- if ph %}
+    <figure><img src="{{ ph.file }}" alt="{{ ph.alt }}"></figure>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+
   <dl class="facts">
     {%- for f in about.facts %}
     <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if showTodo and f.todo %}<span class="todo">{{ f.todo }}</span>{% endif %}</dd></div>
@@ -18,23 +35,22 @@ cap: "Our Club"
   </dl>
 
   {%- if about.schedule %}
-  <h3>一年の流れ</h3>
-  <p class="note" style="margin:0 0 8px;max-width:40em">{{ about.schedule_note }}</p>
-  <dl class="facts" style="margin-top:12px">
-    {%- for m in about.schedule %}
-    <div><dt>{{ m.month }}</dt><dd>{% for e in m.event.split("／") %}<span class="ev">{{ e }}</span>{% if not loop.last %}／{% endif %}{% endfor %}{% if showTodo and m.todo %}<span class="todo">{{ m.todo }}</span>{% endif %}</dd></div>
-    {%- endfor %}
-  </dl>
+  <section class="asec flow{% if not about.schedule_photo %} solo{% endif %}">
+    <div class="asec-txt">
+      <h3>一年の流れ</h3>
+      <p class="note" style="margin:0 0 8px;max-width:40em">{{ about.schedule_note }}</p>
+      <dl class="facts" style="margin-top:12px">
+        {%- for m in about.schedule %}
+        <div><dt>{{ m.month }}</dt><dd>{% for e in m.event.split("／") %}<span class="ev">{{ e }}</span>{% if not loop.last %}／{% endif %}{% endfor %}{% if showTodo and m.todo %}<span class="todo">{{ m.todo }}</span>{% endif %}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+    {%- if about.schedule_photo %}
+    <figure><img src="{{ about.schedule_photo.file }}" alt="{{ about.schedule_photo.alt }}"></figure>
+    {%- endif %}
+  </section>
   {%- endif %}
-
-  {% set fig_src = "/assets/uploads/photos/about-circle.webp" %}{% set fig_alt = "走行会でパイロンの輪に並ぶ車たち" %}{% include "figure.njk" %}
   <p class="note"><a href="{{ '/competitions/' | url }}">出場する競技の紹介を見る ›</a></p>
-
-  {% set fig_src = "/assets/uploads/photos/about-garage-3.webp" %}{% set fig_alt = "整備中の車が並ぶガレージ" %}{% include "figure.njk" %}
-  {%- if about.emblem %}
-  <h3>エンブレム</h3>
-  <div class="emblem"><img src="{{ about.emblem.file }}" alt="{{ about.emblem.alt }}"><p class="note" style="margin:12px 0 0">{{ about.emblem.text }}</p></div>
-  {%- endif %}
 
   <h3>もっと見る</h3>
   {% set go = ["/report/", "/photos/"] %}{% include "gocards.njk" %}

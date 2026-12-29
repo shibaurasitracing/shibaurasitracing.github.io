@@ -8,16 +8,20 @@ cap: "Related Links"
   {% include "page-title.njk" %}
   <p class="lead">この部に関係のある団体・個人の皆様のホームページです。</p>
   {%- set gallery = photos.sections | sec("more") | where("alt", "コースを走るEKシビック") %}
-  {% include "gallery.njk" %}
+  <div class="lk-photo">{% include "gallery.njk" %}</div>
   {%- for g in links.groups %}
   {%- if 'Googleフォト' not in g.title %}
   <div class="links-group">
-    <p style="margin:36px 0 8px;font-weight:600;font-size:18px;letter-spacing:.06em">{{ g.title }}</p>
-    {%- if g.text %}<p class="note" style="margin:0 0 8px">{{ g.text }}</p>{% endif %}
-    <ul class="links-list">
+    <h3>{{ g.title }}</h3>
+    {%- if g.text %}<p class="note" style="margin:0 0 12px">{{ g.text }}</p>{% endif %}
+    <ul class="lk">
       {%- for l in g.items %}
       {%- if 'Googleフォト' not in l.name %}
-      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if l.text %}<p>{{ l.text }}</p>{% endif %}</li>
+      <li><a href="{{ l.url }}" target="_blank" rel="noopener">
+        <b>{{ l.name }}</b>
+        {%- if l.text %}<span class="lk-text">{{ l.text }}</span>{% endif %}
+        <span class="lk-host">{{ (l.url.split("//")[1] or l.url).split("/")[0].replace("www.", "") }}</span>
+      </a></li>
       {%- endif %}
       {%- endfor %}
     </ul>
@@ -27,7 +31,7 @@ cap: "Related Links"
 
   <h3>旧ホームページの更新履歴</h3>
   <p class="note" style="margin-top:0">2017〜2019年に旧ホームページ（Wix）のトップに載っていたお知らせです。</p>
-  <dl class="facts">
+  <dl class="facts lk-news">
     {%- for n in news.items %}
     <div><dt>{{ n.date }}</dt><dd>{{ n.text }}</dd></div>
     {%- endfor %}
