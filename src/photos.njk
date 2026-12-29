@@ -21,7 +21,7 @@ cap: "Our Moments"
   {%- if s.id == "slogan" and s.items.length %}
   <h3>{{ s.title }}</h3>
   {%- set gallery = s.items %}
-  <div class="whole">{% include "gallery.njk" %}</div>
+  <div class="whole wall">{% include "gallery.njk" %}</div>
   {%- endif %}
   {%- endfor %}
 

@@ -664,12 +664,13 @@ body{font-size:18px}
 .lk b{font-size:17.5px;line-height:1.6;letter-spacing:.04em}
 .lk-text{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
 .lk-host{margin-top:auto;font-family:var(--latin);font-size:12px;letter-spacing:.06em;color:#888;overflow-wrap:anywhere}
-.facts.lk-news{background:#fff;border-color:rgba(0,0,0,.16)}
-.facts.lk-news div{border-color:rgba(0,0,0,.12)}
-.facts.lk-news dt{border-right-color:rgba(0,0,0,.12)}
 @media (max-width:720px){.lk{grid-template-columns:minmax(0,1fr)}}
 .container.page .lk .lk-text,.container.page .lk b{text-wrap:wrap;word-break:normal;line-break:strict;text-align:left}
 .container.page .lk-photo .gallery{grid-template-columns:minmax(0,1fr)}
 .container.page .lk-photo .photo{aspect-ratio:16/6}
 .container.page .lk-photo .photo img{object-position:50% 55%}
 @media (max-width:640px){.container.page .lk-photo .photo{aspect-ratio:4/3}}
+/* スローガン・告知：縦長と横長が混ざるので、すき間なく縦に詰める */
+.container.page .wall .gallery{display:block;columns:3;column-gap:14px}
+.wall .gallery li{break-inside:avoid;margin:0 0 14px}
+@media (max-width:860px){.container.page .wall .gallery{columns:2}}

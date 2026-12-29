@@ -116,6 +116,32 @@ sections:
         alt: 「体育会自動車部」の文字が入った画像
       - file: /assets/uploads/photos/home-thanks.webp
         alt: 全日本学生ジムカーナ選手権 個人1位・4位・6位、団体1位の報告画像
+      - file: /assets/uploads/slogan/2026-tamashii.webp
+        alt: 「魂で走れ。」の文字が入ったスイフトの走行写真
+      - file: /assets/uploads/slogan/2025-boshu.webp
+        alt: 「魂で走れ。 新入部員募集中」のチラシ
+      - file: /assets/uploads/slogan/2023-festa.webp
+        alt: 全関東自動車部新歓フェスタ（富士スピードウェイ）の告知
+      - file: /assets/uploads/slogan/2021-flyer.webp
+        alt: 「ガレージにて君の入部を待つ」の勧誘チラシ
+      - file: /assets/uploads/slogan/2020-setsumei.webp
+        alt: 2020年度 部活動説明の表紙
+      - file: /assets/uploads/slogan/2020-newyear.webp
+        alt: 2020年の新年あいさつ画像
+      - file: /assets/uploads/slogan/2017-menkyo.webp
+        alt: 「自動車部って運転免許いらないから」の画像
+      - file: /assets/uploads/slogan/2017-hana.webp
+        alt: 「工業大の花、自動車部」の画像
+      - file: /assets/uploads/slogan/2017-kyomi.webp
+        alt: 「モータースポーツに興味ありませんか？」の画像
+      - file: /assets/uploads/slogan/2017-koko.webp
+        alt: 「此処でしか、できないことがある。」の画像
+      - file: /assets/uploads/slogan/2017-hashiro.webp
+        alt: 「さあ、走ろう。」の勧誘ポスター
+      - file: /assets/uploads/slogan/2012-poster.webp
+        alt: 「Enjoy! MotorSports!!」の勧誘ポスター
+      - file: /assets/uploads/slogan/2011-poster.webp
+        alt: 「新入部員募集中」の手作り勧誘ポスター
 carsByYear:
   - year: '2019'
     items:

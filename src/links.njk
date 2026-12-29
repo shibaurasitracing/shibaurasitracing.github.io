@@ -28,12 +28,4 @@ cap: "Related Links"
   </div>
   {%- endif %}
   {%- endfor %}
-
-  <h3>旧ホームページの更新履歴</h3>
-  <p class="note" style="margin-top:0">2017〜2019年に旧ホームページ（Wix）のトップに載っていたお知らせです。</p>
-  <dl class="facts lk-news">
-    {%- for n in news.items %}
-    <div><dt>{{ n.date }}</dt><dd>{{ n.text }}</dd></div>
-    {%- endfor %}
-  </dl>
 </div>
