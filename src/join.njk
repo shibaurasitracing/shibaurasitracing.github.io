@@ -20,10 +20,5 @@ cap: "Join Us"
   </div>
 
   <h3>入部を考えている方へ</h3>
-  <ul class="plain">
-    <li><a href="{{ '/faq/' | url }}">よくあるご質問</a>（入部資格、免許、整備、活動日、車の購入 など）</li>
-    <li><a href="{{ '/license/' | url }}">免許について</a>（準中型免許のおすすめ）</li>
-    <li><a href="{{ '/competitions/' | url }}">競技紹介</a></li>
-    <li><a href="{{ '/cars/' | url }}">競技車両</a></li>
-  </ul>
+  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/"] %}{% include "gocards.njk" %}
 </div>

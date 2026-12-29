@@ -20,7 +20,7 @@ cap: "Our Team"
   <h3 style="margin-top:72px">OB・OG</h3>
   {%- set gallery = photos.sections | sec("members") | where("alt", "OB・現役の集合写真") %}
   {% include "gallery.njk" %}
-  <p class="note"><a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a>（現役へのお願い・ご連絡先）</p>
 
-  <p class="note"><a href="{{ '/cars/' | url }}">競技車両はこちら ›</a></p>
+  <h3>もっと見る</h3>
+  {% set go = ["/obog/", "/cars/"] %}{% include "gocards.njk" %}
 </div>

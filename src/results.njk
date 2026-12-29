@@ -42,5 +42,6 @@ cap: "Our Records"
   <h3>大会の写真</h3>
   {%- set gallery = photos.sections | sec("results") %}
   {% include "gallery.njk" %}
-  <p class="note"><a href="{{ '/photos/' | url }}">写真をすべて見る ›</a> ／ <a href="{{ '/schedule/' | url }}">これからの日程 ›</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介 ›</a> ／ <a href="{{ '/report/' | url }}">SITシャブログ！ ›</a></p>
+  <h3>もっと見る</h3>
+  {% set go = ["/photos/", "/schedule/", "/competitions/", "/report/"] %}{% include "gocards.njk" %}
 </div>

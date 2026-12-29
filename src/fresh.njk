@@ -53,5 +53,6 @@ cap: "For Freshmen"
     {%- endfor %}
   </dl>
 
-  <p class="note" style="margin-top:32px"><a href="{{ '/faq/' | url }}">よくある質問</a> ／ <a href="{{ '/license/' | url }}">免許について（準中型免許のおすすめ）</a> ／ <a href="{{ '/competitions/' | url }}">競技紹介</a> ／ <a href="{{ '/cars/' | url }}">競技車両</a> ／ <a href="{{ '/members/' | url }}">部員の愛車</a></p>
+  <h3>もっと見る</h3>
+  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/", "/members/"] %}{% include "gocards.njk" %}
 </div>

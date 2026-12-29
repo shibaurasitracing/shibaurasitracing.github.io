@@ -620,3 +620,20 @@ body{font-size:18px}
 .gocard:hover .gocard-go{background:var(--gold)}
 @media (max-width:640px){.gocards{grid-template-columns:1fr}}
 .container.page .emblem .note{max-width:min(46em,calc(100vw - 48px))!important}
+/* 写真ボタンの並び方（数ごと） */
+.gocards.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gocards.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gocards.n5 .gocard{grid-column:span 2}
+.gocards.n5 .gocard:nth-child(-n+2){grid-column:span 3}
+.gocards.n4 .gocard,.gocards.n5 .gocard:nth-child(-n+2){aspect-ratio:2/1}
+.gocards.n3 .gocard,.gocards.n5 .gocard:nth-child(n+3){aspect-ratio:4/3}
+.gocards.n3 .gocard b,.gocards.n5 .gocard:nth-child(n+3) b{font-size:clamp(19px,2vw,26px)}
+@media (max-width:900px){
+.gocards.n3,.gocards.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gocards.n5 .gocard,.gocards.n5 .gocard:nth-child(-n+2){grid-column:auto}
+.gocards.n3 .gocard:last-child,.gocards.n5 .gocard:last-child{grid-column:1/-1;aspect-ratio:5/2}
+}
+@media (max-width:640px){
+.gocards.n3,.gocards.n4,.gocards.n5{grid-template-columns:1fr;gap:12px}
+.gocards.n3 .gocard,.gocards.n4 .gocard,.gocards.n5 .gocard,.gocards.n3 .gocard:last-child,.gocards.n5 .gocard:last-child{grid-column:auto;aspect-ratio:2/1}
+}

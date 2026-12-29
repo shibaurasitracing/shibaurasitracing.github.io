@@ -37,16 +37,5 @@ cap: "Our Club"
   {%- endif %}
 
   <h3>もっと見る</h3>
-  <nav class="gocards" aria-label="シャブログと写真館">
-    <a class="gocard" href="{{ '/report/' | url }}">
-      <img src="/assets/uploads/photos/about-garage-2.webp" alt="" loading="lazy">
-      <span class="gocard-txt"><span class="gocard-en">Report</span><b>SITシャブログ！</b><small>部の日々と大会の報告</small></span>
-      <span class="gocard-go" aria-hidden="true">→</span>
-    </a>
-    <a class="gocard" href="{{ '/photos/' | url }}">
-      <img src="/assets/uploads/photos/home-tent.webp" alt="" loading="lazy">
-      <span class="gocard-txt"><span class="gocard-en">Photos</span><b>おもひで写真館</b><small>これまでの行事と走りの写真</small></span>
-      <span class="gocard-go" aria-hidden="true">→</span>
-    </a>
-  </nav>
+  {% set go = ["/report/", "/photos/"] %}{% include "gocards.njk" %}
 </div>

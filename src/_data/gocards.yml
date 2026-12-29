@@ -1,0 +1,76 @@
+# 各ページ下の写真ボタン（gocards.njk）。行き先のURLごとに、見出し・説明・写真を決める
+"/report/":
+  en: Report
+  title: SITシャブログ！
+  sub: 部の日々と大会の報告
+  img: /assets/uploads/photos/about-garage-2.webp
+  pos: 50% 20%
+"/photos/":
+  en: Photos
+  title: おもひで写真館
+  sub: これまでの行事と走りの写真
+  img: /assets/uploads/photos/home-tent.webp
+"/results/":
+  en: Results
+  title: 大会実績
+  sub: これまでの成績と大会の報告
+  img: /assets/uploads/photos/home-podium.webp
+  pos: 50% 20%
+"/schedule/":
+  en: Schedule
+  title: 日程
+  sub: 一年の大会と行事・観戦のご案内
+  img: /assets/uploads/photos/about-course.webp
+"/competitions/":
+  en: Motorsport
+  title: 競技紹介
+  sub: ジムカーナなど出場する競技
+  img: /assets/uploads/photos/gym-2.webp
+"/cars/":
+  en: Cars
+  title: 競技車両
+  sub: 部の車と歴代の車
+  img: /assets/uploads/photos/home-dc2.webp
+"/members/":
+  en: Members
+  title: 部員の愛車
+  sub: 入学年度ごとの愛車の写真
+  img: /assets/uploads/photos/about-circle.webp
+"/faq/":
+  en: FAQ
+  title: よくある質問
+  sub: 入部資格・整備・車の購入など
+  img: /assets/uploads/photos/faq-ek4.webp
+"/license/":
+  en: License
+  title: 免許について
+  sub: 準中型免許のおすすめ
+  img: /assets/uploads/photos/license-2.webp
+"/join/":
+  en: Join
+  title: 入部希望
+  sub: 入部を考えている方はこちら
+  img: /assets/uploads/photos/home-dc2-team.webp
+"/contact/":
+  en: Contact
+  title: お問い合わせ
+  sub: ご質問・ご連絡はこちら
+  img: /assets/uploads/photos/contact-1.webp
+  pos: 50% 35%
+"/fresh/":
+  en: Freshmen
+  title: 新入生の方へ
+  sub: 入部前に知ってほしいこと
+  img: /assets/uploads/photos/about-kart.webp
+"/obog/":
+  en: Alumni
+  title: OB・OGの方へ
+  sub: 現役へのお願い・ご連絡先
+  img: /assets/uploads/photos/ob-group.webp
+  pos: 50% 65%
+"/about/":
+  en: About
+  title: SIT-Rについて
+  sub: 部の概要と一年の流れ
+  img: /assets/uploads/photos/home-garage.webp
+  pos: 50% 60%

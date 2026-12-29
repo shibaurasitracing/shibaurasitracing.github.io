@@ -31,5 +31,6 @@ cap: "Our History"
     </section>
     {%- endfor %}
   </div>
-  <p class="note" style="margin-top:36px"><a href="{{ '/results/' | url }}">大会報告 ›</a> ／ <a href="{{ '/cars/' | url }}">歴代の競技車両 ›</a> ／ <a href="{{ '/obog/' | url }}">OB・OGの方へ ›</a></p>
+  <h3>もっと見る</h3>
+  {% set go = ["/results/", "/cars/", "/obog/"] %}{% include "gocards.njk" %}
 </div>

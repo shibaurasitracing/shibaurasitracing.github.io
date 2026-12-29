@@ -17,5 +17,6 @@ cap: "Our Races"
   {%- set gallery = c.photos | default([]) %}
   {% include "gallery.njk" %}
   {%- endfor %}
-  <p class="note" style="margin-top:40px"><a href="{{ '/about/' | url }}">← SIT-Rについてへ</a> ／ <a href="{{ '/results/' | url }}">大会実績へ</a></p>
+  <h3>もっと見る</h3>
+  {% set go = ["/about/", "/results/"] %}{% include "gocards.njk" %}
 </div>
