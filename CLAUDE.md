@@ -61,3 +61,4 @@
 - 入部希望は「新入生の方へ」（/fresh/#join）に統合した（2026-12-29）。/join/ は転送だけ。メニューに「Join」は置かない（2026-12-30。入口は右上の緑のボタン）。右上の緑のボタンは4つの言葉が順に出る（`base.njk` の `.rot`、増減したら theme-b.css の `fresh-swap` の秒数と遅れも直す）
 - 入部は「入部面談」（/fresh/ の流れ STEP 3、#join）。予約は部のアカウント（shibaurasitracing@gmail.com）の Google フォーム「入部希望面談 予約フォーム」で、URL は `site.yml` の `join_url`。質問の変更はフォーム側で行う。回答はフォームの「回答」タブ（個人情報なのでリポジトリに持ち込まない）
 - ガレージの場所の図は `src/_includes/garage-map.njk`（大学公式の大宮キャンパスマップで位置を確認して描いた自前の略図。大学の地図画像は転載しない）
+- 新入生の方へ（/fresh/）だけ、見出しの周りに緑の帯が漂う（ほかのページと区別するため）。front matter の `deco: sash` → `src/_includes/sash.njk`、見た目は theme-b.css の `.sash`

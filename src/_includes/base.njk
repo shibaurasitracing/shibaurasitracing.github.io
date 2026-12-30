@@ -72,7 +72,8 @@
 
 <main id="main">
 {%- if plan == "B" and en %}
-<div class="page-head">
+<div class="page-head{% if deco %} has-{{ deco }}{% endif %}">
+  {%- if deco == "sash" %}{% include "sash.njk" %}{% endif %}
   <p class="cap">{{ cap or "SCUDERIA S.I.T." }}</p>
   <h1><span class="en">{{ en }}</span><span class="ja">{{ title }}</span></h1>
 </div>

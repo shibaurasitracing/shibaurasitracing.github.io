@@ -723,3 +723,12 @@ body{font-size:18px}
 .garage-map figcaption{margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink-2)}
 /* 1列になる幅では、項目名の右の縦線を出さない */
 @media (max-width:520px){.facts dt,.fresh-page .facts dt{border-right:0;padding-right:0}}
+/* 新入生の方へだけ：見出しの周りを薄く漂う緑の帯（ほかのページと見分けるため） */
+.page-head.has-sash{background:linear-gradient(to bottom,rgba(44,90,71,.10),rgba(44,90,71,0))}
+.page-head .sash{position:absolute;z-index:-2;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+.sash path{fill:var(--accent);transform-box:view-box;animation:sash-drift 16s ease-in-out infinite alternate}
+.sash .b1{opacity:.14}
+.sash .b2{opacity:.22;animation-duration:12s;animation-delay:-7s;animation-direction:alternate-reverse}
+.sash .b3{fill:none;stroke:var(--accent);stroke-width:4;opacity:.3;animation-duration:20s;animation-delay:-4s}
+@keyframes sash-drift{from{transform:translate(-110px,-8px)}to{transform:translate(110px,10px)}}
+@media (prefers-reduced-motion:reduce){.sash path{animation:none}}
