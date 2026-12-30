@@ -695,4 +695,13 @@ body{font-size:18px}
 .ev-card h4{margin:6px 0 0;font-size:20px;letter-spacing:.06em}
 .container.page .ev-card p{margin:8px 0 0;font-size:16px;line-height:1.95}
 @media (max-width:640px){.ev-cards{grid-template-columns:minmax(0,1fr)}}
+/* 免許について: 料金表と出典 */
+.license table{min-width:0;max-width:760px;margin:20px 0 10px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.license th,.license td{padding:12px 16px;border-color:rgba(0,0,0,.09)}
+.license thead th{color:var(--accent);border-bottom:2px solid var(--accent)}
+.license td:last-child,.license th:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.license h4{margin:28px 0 8px;font-size:17px;letter-spacing:.08em}
+.container.page .license h4 + ul li{font-size:15.5px}
+.license h4 + ul a{color:var(--accent);text-underline-offset:4px}
+@media (max-width:640px){.license th,.license td{padding:10px 10px;font-size:15px}.license th:last-child,.license td:last-child{font-size:15px}}
 .container.page h3[id]{scroll-margin-top:100px}
