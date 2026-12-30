@@ -336,6 +336,7 @@ collections:
             fields:
               - { name: date, label: 時期・日付, widget: string }
               - { name: title, label: イベント名, widget: string }
+              - { name: img, label: 写真, widget: image, required: false }
               - { name: place, label: 場所, widget: string, required: false }
               - { name: text, label: 説明, widget: text, required: false }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }

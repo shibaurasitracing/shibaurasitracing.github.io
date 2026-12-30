@@ -681,4 +681,18 @@ body{font-size:18px}
 .fresh-cards .gocards{margin:14px 0 0}
 .fresh-cards .gocards.n2 .gocard{aspect-ratio:2/1}
 .fresh-cards .gocards.n2 .gocard b{font-size:clamp(19px,2vw,26px)}
+/* 新入生の方へ: 枠をそろえる（白地・細い線・うすい影・角は丸めない） */
+.fresh-page .plan,.fresh-page .ev-card,.fresh-page .steps li,.fresh-page .facts,.fresh-page .form{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.fresh-page .plan,.fresh-page .steps li{border-top:3px solid var(--accent);padding:20px 22px 22px}
+.fresh-page .facts div{border-color:rgba(0,0,0,.09)}
+.fresh-page .facts dt{border-right-color:rgba(0,0,0,.09)}
+.fresh-page .form{max-width:none}
+.ev-cards{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.container.page .ev-card{margin:0;display:flex;flex-direction:column}
+.ev-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ev-card-body{padding:16px 20px 20px}
+.ev-card-date{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+.ev-card h4{margin:6px 0 0;font-size:20px;letter-spacing:.06em}
+.container.page .ev-card p{margin:8px 0 0;font-size:16px;line-height:1.95}
+@media (max-width:640px){.ev-cards{grid-template-columns:minmax(0,1fr)}}
 .container.page h3[id]{scroll-margin-top:100px}

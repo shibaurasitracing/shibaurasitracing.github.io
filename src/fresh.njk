@@ -5,7 +5,7 @@ en: Freshmen
 h2: 新入生の方へ
 cap: "For Freshmen"
 ---
-<div class="container page">
+<div class="container page fresh-page">
   {% include "page-title.njk" %}
   <p class="lead">{{ fresh.lead }}</p>
   <h3>入部を考えている方へ</h3>
@@ -19,8 +19,8 @@ cap: "For Freshmen"
     {%- endfor %}
   </ul>
 
-  {% set fig_src = "/assets/uploads/photos/about-garage-1.webp" %}{% set fig_alt = "シルバーのロードスターを囲んで整備する部員" %}{% include "figure.njk" %}
-  <h3 id="visit">まずは見学に来てください</h3>
+
+  <h3 id="visit">ぜひ見学に来てください！</h3>
   <div class="lead"><p>{{ fresh.contact.text }}</p></div>
   <dl class="facts">
     {%- for f in about.facts %}{% if f.label == "活動日" or f.label == "活動場所" %}
@@ -34,14 +34,21 @@ cap: "For Freshmen"
 
   <h3>新歓イベント</h3>
   <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.events_note }}</p>
-  <dl class="facts" style="margin-top:12px">
+  <ul class="ev-cards">
     {%- for e in fresh.events %}
-    <div><dt>{{ e.date }}</dt><dd><b>{{ e.title }}</b>{% if e.place %}（{{ e.place }}）{% endif %}{% if e.text %}<br>{{ e.text }}{% endif %}{% if showTodo and e.todo %}<span class="todo">{{ e.todo }}</span>{% endif %}</dd></div>
+    <li class="ev-card">
+      {%- if e.img %}<img src="{{ e.img }}" alt="{{ e.title }}のようす" loading="lazy">{% endif %}
+      <div class="ev-card-body">
+        <span class="ev-card-date">{{ e.date }}{% if e.place %}　{{ e.place }}{% endif %}</span>
+        <h4>{{ e.title }}</h4>
+        {%- if e.text %}<p>{{ e.text }}</p>{% endif %}
+        {%- if showTodo and e.todo %}<span class="todo">{{ e.todo }}</span>{% endif %}
+      </div>
+    </li>
     {%- endfor %}
-  </dl>
+  </ul>
   <p class="note"><a href="{{ '/schedule/' | url }}">年間の日程を見る ›</a> ／ <a href="{{ '/about/' | url }}">一年の流れ（部について） ›</a></p>
 
-  {% set fig_src = "/assets/uploads/photos/about-kart.webp" %}{% set fig_alt = "新歓カート大会のようす" %}{% include "figure.njk" %}
   <h3>入部までの流れ</h3>
   <ol class="steps">
     {%- for st in fresh.flow %}
