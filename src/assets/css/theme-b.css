@@ -684,6 +684,7 @@ body{font-size:18px}
 /* 新入生の方へ: 枠をそろえる（白地・細い線・うすい影・角は丸めない） */
 .fresh-page .plan,.fresh-page .ev-card,.fresh-page .steps li,.fresh-page .facts,.fresh-page .form{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .fresh-page .plan,.fresh-page .steps li{border-top:3px solid var(--accent);padding:20px 22px 22px}
+.fresh-page .steps li::before{font-size:19px;font-weight:600;margin-bottom:2px}
 .fresh-page .facts div{border-color:rgba(0,0,0,.09)}
 .fresh-page .facts dt{border-right-color:rgba(0,0,0,.09)}
 .fresh-page .form{max-width:none}
