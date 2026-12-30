@@ -24,13 +24,11 @@ cap: "For Freshmen"
   <div class="lead"><p>{{ fresh.contact.text }}</p></div>
   <dl class="facts">
     {%- for f in about.facts %}{% if f.label == "活動日" or f.label == "活動場所" %}
-    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.label == "活動場所" %}{% include "garage-map.njk" %}{% endif %}</dd></div>
     {%- endif %}{% endfor %}
-    {%- if site.contact.email %}<div><dt>メール</dt><dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>{% endif %}
     <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a></dd></div>
     {%- if fresh.contact.line %}<div><dt>LINE</dt><dd>{{ fresh.contact.line.text }}{% if showTodo and fresh.contact.line.todo %}<span class="todo">{{ fresh.contact.line.todo }}</span>{% endif %}</dd></div>{% endif %}
   </dl>
-  <div class="actions" style="margin-top:22px"><a class="btn fill" href="#join">入部面談の予約へ <span class="chev">›</span></a></div>
 
   <h3>新歓イベント</h3>
   <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.events_note }}</p>
@@ -57,7 +55,7 @@ cap: "For Freshmen"
       {%- if site.forms.join_url %}
       <a class="btn fill step-btn" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">面談を予約する <span class="chev">›</span></a>
       {%- else %}
-      <span class="step-wait">予約フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。</span>
+      <span class="step-wait">予約フォームは準備中です。X・InstagramのDMからご連絡ください。</span>
       {%- endif %}
       {%- endif %}
     </li>

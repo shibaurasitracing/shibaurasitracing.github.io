@@ -712,3 +712,14 @@ body{font-size:18px}
 .license h4 + ul a{color:var(--accent);text-underline-offset:4px}
 @media (max-width:640px){.license th,.license td{padding:10px 10px;font-size:15px}.license th:last-child,.license td:last-child{font-size:15px}}
 .container.page h3[id]{scroll-margin-top:100px}
+/* 新入生の方へ：ガレージの場所の図 */
+.fresh-page .garage-map{margin:14px 0 4px;max-width:520px}
+.garage-map svg{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12)}
+.garage-map text{font-family:var(--serif);font-size:15px;fill:#1d1d1d;letter-spacing:.02em}
+.garage-map text.s{font-size:13px;fill:#55574f}
+.garage-map text.b,.garage-map text.a{font-weight:700}
+.garage-map text.a{fill:var(--accent,#2d5a45);font-size:16px}
+.garage-map text.w{fill:#fff;font-weight:700}
+.garage-map figcaption{margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+/* 1列になる幅では、項目名の右の縦線を出さない */
+@media (max-width:520px){.facts dt,.fresh-page .facts dt{border-right:0;padding-right:0}}
