@@ -695,6 +695,13 @@ body{font-size:18px}
 .ev-card h4{margin:6px 0 0;font-size:20px;letter-spacing:.06em}
 .container.page .ev-card p{margin:8px 0 0;font-size:16px;line-height:1.95}
 @media (max-width:640px){.ev-cards{grid-template-columns:minmax(0,1fr)}}
+.ev-card-date a{color:inherit;text-underline-offset:4px}
+.fresh-page .steps li.has-form{display:flex;flex-direction:column;scroll-margin-top:110px}
+.fresh-page .step-btn{align-self:flex-start;margin-top:14px;padding-left:18px;gap:10px;white-space:nowrap}
+/* 中くらいの幅では流れを2列に（4列だと文とボタンが細かく折り返す） */
+@media (min-width:521px) and (max-width:1100px){.fresh-page .steps{grid-template-columns:repeat(2,1fr)}}
+.fresh-page .step-wait{display:block;margin-top:12px;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.fresh-page .step-privacy{margin:12px 0 0;font-size:13.5px;line-height:1.9}
 /* 免許について: 料金表と出典 */
 .license table{min-width:0;max-width:760px;margin:20px 0 10px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .license th,.license td{padding:12px 16px;border-color:rgba(0,0,0,.09)}

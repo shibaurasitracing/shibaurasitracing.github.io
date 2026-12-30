@@ -23,7 +23,7 @@ sns:
   facebook: https://www.facebook.com/shibauraracing/
 forms:
   # Googleフォームの「送信者に表示されるリンク」。未入力の間は「準備中」と表示します
-  join_url: ""
+  join_url: "https://docs.google.com/forms/d/e/1FAIpQLSfHGTmgy176Ptj5Cpu5A1QSIeUlIBOwXEJoi_qvJBSZNYPagA/viewform"
   sponsor_url: ""
 embeds:
   # Behold の管理画面でコピーした埋め込みコードをそのまま貼る。未入力ならInstagram写真欄は出さず、リンクだけ表示

@@ -30,7 +30,7 @@ cap: "For Freshmen"
     <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a></dd></div>
     {%- if fresh.contact.line %}<div><dt>LINE</dt><dd>{{ fresh.contact.line.text }}{% if showTodo and fresh.contact.line.todo %}<span class="todo">{{ fresh.contact.line.todo }}</span>{% endif %}</dd></div>{% endif %}
   </dl>
-  <div class="actions" style="margin-top:22px"><a class="btn fill" href="#join">入部希望の送り方へ <span class="chev">›</span></a></div>
+  <div class="actions" style="margin-top:22px"><a class="btn fill" href="#join">入部面談の予約へ <span class="chev">›</span></a></div>
 
   <h3>新歓イベント</h3>
   <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.events_note }}</p>
@@ -39,7 +39,7 @@ cap: "For Freshmen"
     <li class="ev-card">
       {%- if e.img %}<img src="{{ e.img }}" alt="{{ e.title }}のようす" loading="lazy">{% endif %}
       <div class="ev-card-body">
-        <span class="ev-card-date">{{ e.date }}{% if e.place %}　{{ e.place }}{% endif %}</span>
+        <span class="ev-card-date">{{ e.date }}{% if e.place %}　{% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.place }} ↗</a>{% else %}{{ e.place }}{% endif %}{% endif %}</span>
         <h4>{{ e.title }}</h4>
         {%- if e.text %}<p>{{ e.text }}</p>{% endif %}
         {%- if showTodo and e.todo %}<span class="todo">{{ e.todo }}</span>{% endif %}
@@ -52,9 +52,18 @@ cap: "For Freshmen"
   <h3>入部までの流れ</h3>
   <ol class="steps">
     {%- for st in fresh.flow %}
-    <li><b>{{ st.title }}</b>{{ st.text }}{% if showTodo and st.todo %}<span class="todo">{{ st.todo }}</span>{% endif %}</li>
+    <li{% if st.form %} id="join" class="has-form"{% endif %}><b>{{ st.title }}</b>{{ st.text }}{% if showTodo and st.todo %}<span class="todo">{{ st.todo }}</span>{% endif %}
+      {%- if st.form %}
+      {%- if site.forms.join_url %}
+      <a class="btn fill step-btn" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">面談を予約する <span class="chev">›</span></a>
+      {%- else %}
+      <span class="step-wait">予約フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。</span>
+      {%- endif %}
+      {%- endif %}
+    </li>
     {%- endfor %}
   </ol>
+  <p class="note step-privacy">{{ join.privacy }}</p>
 
   <h3>かかるお金の目安</h3>
   <dl class="facts" style="margin-top:12px">
@@ -62,15 +71,4 @@ cap: "For Freshmen"
     <div><dt>{{ c.label }}</dt><dd>{{ c.value }}{% if showTodo and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}</dd></div>
     {%- endfor %}
   </dl>
-
-  <h3 id="join">入部希望</h3>
-  <div class="lead"><p>{{ join.lead }}</p></div>
-  <div class="form">
-    {%- if site.forms.join_url %}
-    <div class="actions"><a class="btn fill" href="{{ site.forms.join_url }}" target="_blank" rel="noopener">入部希望フォームを開く <span class="chev">›</span></a></div>
-    {%- else %}
-    <p>入部希望フォームは準備中です。{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> またはX・InstagramのDM{% else %}X・InstagramのDM{% endif %}からご連絡ください。{% if showTodo %}<span class="todo">site.yml の forms.join_url にGoogleフォームのURLを設定</span>{% endif %}</p>
-    {%- endif %}
-    <p class="privacy">{{ join.privacy }}</p>
-  </div>
 </div>

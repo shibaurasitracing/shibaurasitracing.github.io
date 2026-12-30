@@ -69,7 +69,7 @@ collections:
             label: Googleフォーム
             widget: object
             fields:
-              - { name: join_url, label: 入部希望フォームのURL, widget: string, required: false }
+              - { name: join_url, label: 入部面談フォームのURL, widget: string, required: false }
               - { name: sponsor_url, label: 協賛お問い合わせフォームのURL, widget: string, required: false }
           - name: embeds
             label: 外部サービスの埋め込み
@@ -338,6 +338,7 @@ collections:
               - { name: title, label: イベント名, widget: string }
               - { name: img, label: 写真, widget: image, required: false }
               - { name: place, label: 場所, widget: string, required: false }
+              - { name: url, label: 場所のリンク, widget: string, required: false }
               - { name: text, label: 説明, widget: text, required: false }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
           - name: flow
@@ -345,7 +346,8 @@ collections:
             widget: list
             fields:
               - { name: title, label: 見出し, widget: string }
-              - { name: text, label: 説明, widget: string }
+              - { name: text, label: 説明, widget: text }
+              - { name: form, label: 面談予約ボタンを出す, widget: boolean, required: false }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
           - name: cost
             label: かかるお金の目安
@@ -415,10 +417,9 @@ collections:
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
 
       - name: join
-        label: 入部希望（新入生の方への中の欄）
+        label: 入部面談（注意書き）
         file: src/_data/join.yml
         fields:
-          - { name: lead, label: 案内文, widget: text }
           - { name: privacy, label: 個人情報の扱い, widget: text }
 
   - name: results
