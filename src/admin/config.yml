@@ -339,7 +339,6 @@ collections:
               - { name: place, label: 場所, widget: string, required: false }
               - { name: text, label: 説明, widget: text, required: false }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
-          - { name: flow_note, label: 入部までの流れの前文, widget: string }
           - name: flow
             label: 入部までの流れ
             widget: list
@@ -347,7 +346,6 @@ collections:
               - { name: title, label: 見出し, widget: string }
               - { name: text, label: 説明, widget: string }
               - { name: todo, label: 要確認メモ（決まったら消す）, widget: string, required: false }
-          - { name: cost_note, label: お金の目安の前文, widget: string }
           - name: cost
             label: かかるお金の目安
             widget: list

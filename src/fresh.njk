@@ -8,8 +8,12 @@ cap: "For Freshmen"
 <div class="container page">
   {% include "page-title.njk" %}
   <p class="lead">{{ fresh.lead }}</p>
-  {% set go = ["/fresh/#visit", "/fresh/#join"] %}{% set goLabel = "このページの中の案内" %}{% include "gocards.njk" %}
-  <ul class="plans four" style="list-style:none;padding:0;margin:28px 0 0">
+  <h3>入部を考えている方へ</h3>
+  <div class="fresh-cards">
+    {% set go = ["/competitions/", "/cars/", "/members/"] %}{% include "gocards.njk" %}
+    {% set go = ["/faq/", "/license/"] %}{% include "gocards.njk" %}
+  </div>
+  <ul class="plans" style="list-style:none;padding:0;margin:28px 0 0">
     {%- for p in fresh.points %}
     <li class="plan"><h4>{{ p.title }}</h4><p style="margin:8px 0 0">{{ p.text }}</p></li>
     {%- endfor %}
@@ -23,7 +27,7 @@ cap: "For Freshmen"
     <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
     {%- endif %}{% endfor %}
     {%- if site.contact.email %}<div><dt>メール</dt><dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd></div>{% endif %}
-    <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a>　DMでも受け付けています</dd></div>
+    <div><dt>SNS</dt><dd><a href="{{ site.sns.x }}" target="_blank" rel="noopener">X（@SIT_R）</a> ／ <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener">Instagram（@sit_racing）</a></dd></div>
     {%- if fresh.contact.line %}<div><dt>LINE</dt><dd>{{ fresh.contact.line.text }}{% if showTodo and fresh.contact.line.todo %}<span class="todo">{{ fresh.contact.line.todo }}</span>{% endif %}</dd></div>{% endif %}
   </dl>
   <div class="actions" style="margin-top:22px"><a class="btn fill" href="#join">入部希望の送り方へ <span class="chev">›</span></a></div>
@@ -39,7 +43,6 @@ cap: "For Freshmen"
 
   {% set fig_src = "/assets/uploads/photos/about-kart.webp" %}{% set fig_alt = "新歓カート大会のようす" %}{% include "figure.njk" %}
   <h3>入部までの流れ</h3>
-  <p class="note" style="margin:0 0 14px;max-width:40em">{{ fresh.flow_note }}</p>
   <ol class="steps">
     {%- for st in fresh.flow %}
     <li><b>{{ st.title }}</b>{{ st.text }}{% if showTodo and st.todo %}<span class="todo">{{ st.todo }}</span>{% endif %}</li>
@@ -47,7 +50,6 @@ cap: "For Freshmen"
   </ol>
 
   <h3>かかるお金の目安</h3>
-  <p class="note" style="margin:0 0 8px;max-width:40em">{{ fresh.cost_note }}</p>
   <dl class="facts" style="margin-top:12px">
     {%- for c in fresh.cost %}
     <div><dt>{{ c.label }}</dt><dd>{{ c.value }}{% if showTodo and c.todo %}<span class="todo">{{ c.todo }}</span>{% endif %}</dd></div>
@@ -64,7 +66,4 @@ cap: "For Freshmen"
     {%- endif %}
     <p class="privacy">{{ join.privacy }}</p>
   </div>
-
-  <h3>入部を考えている方へ</h3>
-  {% set go = ["/faq/", "/license/", "/competitions/", "/cars/", "/members/"] %}{% set goLabel = "" %}{% include "gocards.njk" %}
 </div>
