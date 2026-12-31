@@ -11,6 +11,8 @@ const arr = JSON.parse(raw.replace(/^window\.YTD\.tweets\.part0 = /, "")).map(a 
 const mdir = path.join(inbox, dir, "data", "tweets_media");
 const files = fs.readdirSync(mdir);
 const outImg = "src/assets/uploads/x"; fs.mkdirSync(outImg, { recursive: true });
+// 追加で苗字だけにする名前（[[フルネーム, 苗字], ...]）。名前は公開しないので Git 管理外に置く
+const fullNames = fs.existsSync(path.join(inbox, "full-names.json")) ? JSON.parse(fs.readFileSync(path.join(inbox, "full-names.json"), "utf8")) : [];
 const decode = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 const own = arr.filter(t => !/^RT @/.test(t.full_text) && !t.in_reply_to_status_id_str);
 const posts = [];
@@ -19,6 +21,7 @@ for (const t of own) {
   const j = new Date(new Date(t.created_at).getTime() + 9 * 3600e3).toISOString(); // JST
   let text = decode(t.full_text).replace(/https?:\/\/t\.co\/\w+/g, "").replace(/(^|\s)@\w+/g, "$1").replace(/[ \u3000]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   text = toSurname(text).replace(/聡悟朗/g, "部員");
+  for (const [a, b] of fullNames) text = text.split(a).join(b);
   const media = t.extended_entities?.media || t.entities?.media || [];
   const img = [];
   let n = 0;

@@ -40,11 +40,11 @@ events:
     alt: 2015年度全関練習会2
 - id: old-08
   fy: 2015
-  name: 全関練習会１
+  name: 全関練習会1
   date: 2015年4月25日
   photos:
   - file: /assets/uploads/photos/old-event-08.webp
-    alt: 2015年度全関練習会１
+    alt: 2015年度全関練習会1
 - id: old-11
   fy: 2014
   name: 春本合宿
@@ -117,18 +117,18 @@ events:
     alt: 2013年度夏合宿
 - id: old-23
   fy: 2013
-  name: 全日学生ジムカーナ選手権大会
+  name: 全日本学生ジムカーナ選手権大会
   date: 2013年8月23～25日
   photos:
   - file: /assets/uploads/photos/old-event-23.webp
-    alt: 2013年度全日学生ジムカーナ選手権大会
+    alt: 2013年度全日本学生ジムカーナ選手権大会
 - id: old-24
   fy: 2013
-  name: 全日練習１
+  name: 全日練習1
   date: 2013年7月7日
   photos:
   - file: /assets/uploads/photos/old-event-24.webp
-    alt: 2013年度全日練習１
+    alt: 2013年度全日練習1
 - id: old-25
   fy: 2013
   name: 全関東学生ジムカーナ選手権大会
@@ -152,15 +152,15 @@ events:
     alt: 2013年全関練習2
 - id: old-29
   fy: 2013
-  name: 全関練習１
+  name: 全関練習1
   date: 2013年4月13日
   photos:
   - file: /assets/uploads/photos/old-event-29.webp
-    alt: 2013年全関練習１
+    alt: 2013年全関練習1
 - id: old-30
   fy: 2013
   name: 新入生勧誘会
-  date: 2012年4月1日、4月3日
+  date: 2013年4月1日、4月3日
   photos:
   - file: /assets/uploads/photos/old-event-30.webp
     alt: 2013年新入生勧誘会
@@ -194,11 +194,11 @@ events:
     alt: 2012年度夏合宿
 - id: old-37
   fy: 2012
-  name: 全日本ジムカーナ選手権大会
+  name: 全日本学生ジムカーナ選手権大会
   date: 2012年8月24～8月27日
   photos:
   - file: /assets/uploads/photos/old-event-37.webp
-    alt: 2012年度全日本ジムカーナ選手権大会
+    alt: 2012年度全日本学生ジムカーナ選手権大会
 - id: old-38
   fy: 2012
   name: 全関ジムカーナ大会
